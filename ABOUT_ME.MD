@@ -97,8 +97,14 @@ Both. I build full-stack web apps in **React + TypeScript + Vite** (deployed on 
 Automated testing and strict guardrails: **50 `pytest` tests** on Roshan Pit, GitHub Actions CI gating merges on test + type + lint + build checks, retry logic on external API syncs, and `/health/ready` health endpoints for deployment verification.
 
 **Q: What certifications do you hold?**
-- **DataCamp:** Associate Data Engineer in SQL
-- **Cisco Networking Academy:** CCNA (Introduction to Networks; Switching, Routing, and Wireless Essentials), Introduction to Cybersecurity, and Junior Cybersecurity Analyst
+- **Cisco Networking Academy:**
+  - [Junior CyberSecurity Analyst](https://www.credly.com/badges/b7bd24a0-a428-4dac-9d4f-6bbd577d37bf) *(Issued Dec 2026)*
+  - [Introduction to Cybersecurity](https://www.credly.com/badges/d3c5aff1-6706-4f51-9407-e8489579becb) *(Issued Aug 2026)*
+  - [CCNA: Switching, Routing, and Wireless Essentials](https://www.credly.com/badges/5d187ea3-7a94-40d0-ac38-0558e02fd235) *(Issued Jan 2026)*
+  - [CCNA: Introduction to Networks](https://www.credly.com/badges/62f95328-cf60-4dfb-b381-94a02509d6a7) *(Issued May 2025)*
+- **DataCamp:** [Associate Data Engineer](https://www.datacamp.com/completed/statement-of-accomplishment/track/684fd7879027d9aa3e0bf97f8a5d36cd1afe5005) *(Issued Nov 2026 · Credential ID `684fd7879027d9aa3e0bf97f8a5d36cd1afe5005`)*
+- **NASA:** [NASA Space Apps Challenge 2026](https://www.spaceappschallenge.org/2026/find-a-team/space-mangoes/?tab=project) *(Issued Nov 2026)*
+- **Accenture:** [Skills To Succeed Academy](https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1/overlay/Certifications/761648430/treasury/?profileId=ACoAAEsLMDMBHJhJf5df9v4UOyKUH3gIwOtsIUM) *(Issued May 2025)*
 
 ---
 
