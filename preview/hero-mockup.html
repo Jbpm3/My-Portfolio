@@ -30,26 +30,37 @@
       --accent-400: #fb9d94;
       --accent-500: #fa8072;
 
-      /* Translucent Figma surface & border tokens */
+      /* Translucent Figma & iOS Liquid Glass surface & border tokens */
       --surface-projects: rgba(251, 157, 148, 0.20);
+      --surface-projects-glass: linear-gradient(160deg, rgba(251, 157, 148, 0.25) 0%, rgba(251, 157, 148, 0.14) 55%, rgba(29, 27, 23, 0.24) 100%);
       --surface-glass-cream: rgba(233, 226, 211, 0.20);
+      --surface-glass-bento: linear-gradient(160deg, rgba(244, 240, 234, 0.22) 0%, rgba(233, 226, 211, 0.12) 38%, rgba(29, 27, 23, 0.48) 100%);
       --surface-exp-drawer-start: rgba(180, 170, 151, 0.20);
       --surface-exp-drawer-end: rgba(78, 74, 65, 0.20);
-      --hairline-light: rgba(244, 240, 234, 0.14);
-      --hairline-strong: rgba(244, 240, 234, 0.24);
+      --surface-exp-liquid: linear-gradient(180deg, rgba(196, 186, 168, 0.24) 0%, rgba(62, 58, 50, 0.34) 100%);
+      --hairline-light: rgba(244, 240, 234, 0.16);
+      --hairline-strong: rgba(244, 240, 234, 0.28);
+      --hairline-specular: rgba(244, 240, 234, 0.38);
+      --liquid-sheen-glass: rgba(244, 240, 234, 0.22);
+      --liquid-sheen-solid: rgba(255, 252, 247, 0.30);
 
       /* Shadows */
-      --shadow-nav: 0 12px 20px rgba(0, 0, 0, 0.04);
-      --shadow-nav-stuck: 0 14px 34px rgba(0, 0, 0, 0.34);
+      --shadow-nav: inset 0 1px 0 rgba(244, 240, 234, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 12px 24px rgba(0, 0, 0, 0.16);
+      --shadow-nav-stuck: inset 0 1px 0 rgba(244, 240, 234, 0.34), inset 0 -1px 0 rgba(0, 0, 0, 0.34), 0 16px 38px rgba(0, 0, 0, 0.38);
+      --shadow-liquid-pill: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 10px rgba(0, 0, 0, 0.20);
+      --shadow-liquid-glass: inset 0 1px 0 rgba(244, 240, 234, 0.30), inset 0 -1px 0 rgba(29, 27, 23, 0.26), 0 18px 42px rgba(0, 0, 0, 0.28);
+      --shadow-bento-hover: inset 0 1px 0 rgba(244, 240, 234, 0.44), 0 24px 52px rgba(0, 0, 0, 0.38);
+      --shadow-well-inset: inset 0 1px 0 rgba(255, 255, 255, 0.44), inset 0 -1px 0 rgba(51, 48, 41, 0.16);
       --shadow-cta: 0 2px 21.6px 2px rgba(0, 0, 0, 0.25);
       --shadow-cta-hover: 0 10px 28px 2px rgba(0, 0, 0, 0.32);
       --shadow-card: 0 20px 44px rgba(0, 0, 0, 0.28);
       --shadow-card-hover: 0 28px 60px rgba(0, 0, 0, 0.42);
-      --shadow-panel: 0 20px 56px rgba(0, 0, 0, 0.48);
+      --shadow-panel: inset 0 1px 0 rgba(244, 240, 234, 0.30), 0 24px 64px rgba(0, 0, 0, 0.54);
 
       /* Showcase & modal derived tokens (zero raw hex/rgba below :root) */
       --stage-backdrop: #12110e;
-      --surface-nav-stuck: rgba(51, 48, 41, 0.86);
+      --surface-nav-glass: linear-gradient(180deg, rgba(64, 60, 52, 0.72) 0%, rgba(41, 38, 32, 0.84) 100%);
+      --surface-nav-stuck: linear-gradient(180deg, rgba(58, 54, 46, 0.80) 0%, rgba(33, 30, 25, 0.90) 100%);
       --surface-tile-1: linear-gradient(155deg, #4b463d 0%, #333029 52%, #1d1b17 100%);
       --surface-tile-2: linear-gradient(155deg, #635e52 0%, #333029 60%, #1d1b17 100%);
       --surface-tile-3: linear-gradient(155deg, #4b463d 0%, #2a2721 55%, #1d1b17 100%);
@@ -60,7 +71,7 @@
       --surface-device-dark: #25231e;
       --surface-device-card: #e9e2d3;
       --surface-modal-scrim: rgba(18, 17, 14, 0.76);
-      --surface-modal: #3a2d2a;
+      --surface-modal: linear-gradient(165deg, rgba(74, 58, 54, 0.86) 0%, rgba(44, 34, 31, 0.92) 100%);
       --surface-modal-nav: rgba(251, 157, 148, 0.14);
       --surface-modal-nav-hover: rgba(251, 157, 148, 0.22);
 
@@ -219,6 +230,16 @@
       min-height: calc(100vh - var(--toolbar-height));
     }
 
+    @media (max-width: 1472px) {
+      .preview-stage {
+        padding: 0 0 48px;
+      }
+
+      .preview-frame:not(.is-mobile) {
+        border-radius: 0;
+      }
+    }
+
     .preview-frame {
       position: relative;
       width: 100%;
@@ -232,6 +253,7 @@
     .preview-frame.is-mobile {
       max-width: var(--canvas-mobile);
       border-radius: 30px;
+      margin-top: 16px;
     }
 
     /* Unified :focus-visible ring across all interactive elements */
@@ -244,6 +266,7 @@
     .footer-bracket-link:focus-visible,
     .modal-close:focus-visible,
     .modal-ext-link:focus-visible,
+    .modal-repo-link:focus-visible,
     .modal-step-btn:focus-visible,
     .modal-more-btn:focus-visible,
     .dict-item:focus-visible {
@@ -451,72 +474,73 @@
     }
 
     .orbit-hero-rim {
-      animation: spotlight-shift 22s ease-in-out infinite;
+      animation: spotlight-shift 14s ease-in-out infinite;
     }
 
     .orbit-hero-core {
-      animation: ambient-drift 18s ease-in-out infinite;
+      animation: ambient-drift 11.5s ease-in-out infinite;
     }
 
     .orbit-mid-right {
-      animation: light-orbit 24s ease-in-out infinite;
+      animation: light-orbit 15s ease-in-out infinite;
     }
 
     .orbit-mid-left {
-      animation: ambient-drift-alt 28s ease-in-out infinite;
+      animation: ambient-drift-alt 17s ease-in-out infinite;
     }
 
     .orbit-mid-lower {
-      animation: light-orbit-alt 21s ease-in-out infinite;
+      animation: light-orbit-alt 13.5s ease-in-out infinite;
     }
 
     .orbit-footer-dome {
-      animation: spotlight-shift-alt 26s ease-in-out infinite;
+      animation: spotlight-shift-alt 16s ease-in-out infinite;
     }
 
     @keyframes ambient-drift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      25% { transform: translate3d(26px, -16px, 0) scale(1.03); }
-      50% { transform: translate3d(-18px, 14px, 0) scale(0.985); }
-      75% { transform: translate3d(-24px, -10px, 0) scale(1.02); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+      25% { transform: translate3d(72px, -42px, 0) scale(1.06, 0.96); }
+      50% { transform: translate3d(-56px, 34px, 0) scale(0.95, 1.05); }
+      75% { transform: translate3d(-68px, -28px, 0) scale(1.04, 1.02); }
     }
 
     @keyframes ambient-drift-alt {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      30% { transform: translate3d(38px, 26px, 0) scale(1.05); }
-      62% { transform: translate3d(-24px, -22px, 0) scale(0.97); }
-      84% { transform: translate3d(16px, -14px, 0) scale(1.025); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
+      30% { transform: translate3d(105px, 76px, 0) scale(1.08, 0.95) rotate(2.5deg); }
+      62% { transform: translate3d(-72px, -64px, 0) scale(0.94, 1.07) rotate(-2deg); }
+      84% { transform: translate3d(52px, -42px, 0) scale(1.04, 1.02) rotate(1.2deg); }
     }
 
     @keyframes light-orbit {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      25% { transform: translate3d(-34px, 24px, 0) scale(1.045); }
-      50% { transform: translate3d(-14px, -30px, 0) scale(0.98); }
-      75% { transform: translate3d(28px, -12px, 0) scale(1.035); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
+      25% { transform: translate3d(-108px, 68px, 0) scale(1.07, 0.96) rotate(-2.5deg); }
+      50% { transform: translate3d(-44px, -88px, 0) scale(0.95, 1.06) rotate(2deg); }
+      75% { transform: translate3d(84px, -36px, 0) scale(1.05, 1.03) rotate(1.5deg); }
     }
 
     @keyframes light-orbit-alt {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      33% { transform: translate3d(-32px, -22px, 0) scale(1.05); }
-      66% { transform: translate3d(22px, 28px, 0) scale(0.98); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
+      33% { transform: translate3d(-96px, -68px, 0) scale(1.08, 0.96) rotate(-2.2deg); }
+      66% { transform: translate3d(68px, 78px, 0) scale(0.95, 1.07) rotate(2deg); }
     }
 
     @keyframes spotlight-shift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      35% { transform: translate3d(-24px, 18px, 0) scale(1.04); }
-      70% { transform: translate3d(28px, -12px, 0) scale(0.99); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+      35% { transform: translate3d(-74px, 46px, 0) scale(1.07, 0.95); }
+      70% { transform: translate3d(82px, -34px, 0) scale(0.96, 1.06); }
     }
 
     @keyframes spotlight-shift-alt {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      40% { transform: translate3d(26px, -18px, 0) scale(1.045); }
-      75% { transform: translate3d(-22px, 12px, 0) scale(0.985); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+      40% { transform: translate3d(78px, -48px, 0) scale(1.07, 0.96); }
+      75% { transform: translate3d(-66px, 34px, 0) scale(0.96, 1.05); }
     }
 
-    /* Shared frosted glass surface (Figma translucent containers) */
+    /* Shared iOS Liquid Glass material (single backdrop-filter surface rule) */
     .frosted-glass {
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: var(--shadow-liquid-glass);
     }
 
     /* Apple-like scroll reveal (visible at rest without JS) */
@@ -559,18 +583,18 @@
       height: 56px;
       padding: 7px 8px;
       border-radius: 80px;
-      background: var(--primary-800);
-      border: 1px solid transparent;
+      background: var(--surface-nav-glass);
+      border: 1px solid var(--hairline-strong);
       box-shadow: var(--shadow-nav);
       transition:
-        background-color 240ms var(--ease-apple),
+        background 240ms var(--ease-apple),
         border-color 240ms var(--ease-apple),
         box-shadow 240ms var(--ease-apple);
     }
 
     .pill-nav.is-stuck {
       background: var(--surface-nav-stuck);
-      border-color: var(--hairline-light);
+      border-color: var(--hairline-specular);
       box-shadow: var(--shadow-nav-stuck);
     }
 
@@ -582,6 +606,7 @@
       width: calc((100% - 16px) / 4);
       border-radius: 80px;
       background: var(--primary-100);
+      box-shadow: var(--shadow-liquid-pill);
       transform: translate3d(8px, 0, 0);
       transform-origin: center;
       will-change: transform, width;
@@ -603,8 +628,12 @@
       letter-spacing: -0.01em;
       color: var(--primary-100);
       border-radius: 80px;
-      transition: color 180ms var(--ease-apple);
+      transition: color 180ms var(--ease-apple), transform 140ms var(--ease-apple);
       white-space: nowrap;
+    }
+
+    .nav-link:active {
+      transform: scale(0.96);
     }
 
     .nav-link:hover {
@@ -628,11 +657,15 @@
       margin: 0 auto;
     }
 
+    .hero-section .section-inner {
+      container-type: inline-size;
+    }
+
     .hero-heading {
       margin: 0;
       display: flex;
       flex-direction: column;
-      font-size: clamp(54px, 14.68vw, 211.5px);
+      font-size: clamp(48px, 17.2cqi, 211.5px);
       font-weight: 600;
       line-height: 0.9;
       letter-spacing: -0.02em;
@@ -642,18 +675,20 @@
 
     .hero-line-top {
       display: block;
+      white-space: nowrap;
     }
 
     .hero-line-bottom-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      gap: 20px;
+      flex-wrap: nowrap;
     }
 
     .hero-line-bottom {
       display: block;
+      white-space: nowrap;
     }
 
     /* Scroll Down CTA (1743:1043 — 248x76px coral pill) */
@@ -662,16 +697,16 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-width: 248px;
-      height: 76px;
-      padding: 0 32px;
+      min-width: clamp(188px, 20.4cqi, 248px);
+      height: clamp(58px, 6.25cqi, 76px);
+      padding: 0 clamp(22px, 2.6cqi, 32px);
       border-radius: 999px;
       background: var(--accent-500);
       color: var(--primary-800);
       box-shadow: var(--shadow-cta);
       text-decoration: none;
       text-transform: lowercase;
-      font-size: clamp(18px, 1.8vw, 26px);
+      font-size: clamp(18px, 2.13cqi, 26px);
       font-weight: 400;
       line-height: 1;
       letter-spacing: -0.01em;
@@ -690,6 +725,10 @@
       box-shadow: var(--shadow-cta-hover);
     }
 
+    .hero-cta:active {
+      transform: translateY(12px) scale(0.975);
+    }
+
     .hero-cta svg {
       width: 22px;
       height: 22px;
@@ -701,10 +740,10 @@
       transform: translateY(3px);
     }
 
-    /* Work Title (1703:236 — exact Figma coral var(--accent-500)) */
+    /* Work Title (1703:236 — exact Figma coral var(--accent-500), 20px top margin) */
     .hero-role {
-      margin: 34px 0 0;
-      font-size: clamp(22px, 2.22vw, 32px);
+      margin: 20px 0 0;
+      font-size: clamp(22px, 2.6cqi, 32px);
       font-weight: 400;
       line-height: 1.2;
       letter-spacing: -0.01em;
@@ -802,8 +841,8 @@
       width: 100%;
       border-radius: 88px;
       padding: 72px;
-      background: var(--surface-projects);
-      border: 1px solid var(--hairline-light);
+      background: var(--surface-projects-glass);
+      border: 1px solid var(--hairline-strong);
     }
 
     .projects-grid {
@@ -839,7 +878,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 38px 34px 0;
+      padding: 28px 34px 0;
       transition:
         transform 360ms var(--ease-apple),
         box-shadow 360ms var(--ease-apple),
@@ -862,14 +901,19 @@
     .project-card:hover .project-stage {
       transform: scale(1.015) translateY(-4px);
       box-shadow: var(--shadow-card-hover);
-      border-color: var(--hairline-strong);
+      border-color: var(--hairline-specular);
     }
 
-    /* Vector device showcase anchored to bottom edge of 60px tile (1:1 silhouette) */
+    .project-card:active .project-stage {
+      transform: scale(0.985) translateY(-1px);
+    }
+
+    /* Vector device showcase anchored to bottom edge of 60px tile (~86% portrait silhouette) */
     .device-svg {
       position: relative;
       z-index: 1;
-      width: 86%;
+      width: 82%;
+      max-height: 92%;
       height: auto;
       display: block;
       filter: drop-shadow(var(--shadow-nav-stuck));
@@ -922,6 +966,11 @@
     }
 
     .bento-card {
+      --mx: 50%;
+      --my: 50%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --lift-y: 0px;
       border-radius: 20px;
       padding: 26px 28px;
       display: flex;
@@ -929,22 +978,77 @@
       justify-content: space-between;
       position: relative;
       overflow: hidden;
+      transform: perspective(920px) translate3d(0, var(--lift-y), 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        transform 420ms var(--ease-spring-soft),
+        box-shadow 300ms var(--ease-apple),
+        border-color 260ms var(--ease-apple);
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), var(--liquid-sheen-glass), transparent 68%);
+      transition: opacity 280ms var(--ease-apple);
+    }
+
+    .bento-cream::before,
+    .bento-coral::before {
+      background: radial-gradient(360px circle at var(--mx) var(--my), var(--liquid-sheen-solid), transparent 68%);
+    }
+
+    .bento-card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .bento-glass {
-      background: var(--surface-glass-cream);
-      border: 1px solid var(--hairline-light);
+      background: var(--surface-glass-bento);
+      border: 1px solid var(--hairline-strong);
       color: var(--primary-50);
     }
 
     .bento-cream {
       background: var(--primary-100);
+      border: 1px solid var(--hairline-light);
       color: var(--primary-800);
+      box-shadow: var(--shadow-well-inset);
     }
 
     .bento-coral {
       background: var(--accent-500);
+      border: 1px solid var(--hairline-light);
       color: var(--primary-900);
+      box-shadow: var(--shadow-well-inset);
+    }
+
+    @media (pointer: fine) {
+      .bento-card:hover {
+        box-shadow: var(--shadow-bento-hover);
+        border-color: var(--hairline-specular);
+      }
+
+      .bento-card.is-tilting {
+        transition:
+          transform 85ms linear,
+          box-shadow 260ms var(--ease-apple),
+          border-color 220ms var(--ease-apple);
+      }
+
+      .bento-card:hover::before {
+        opacity: 1;
+      }
+
+      .bento-card:active {
+        transform: perspective(920px) translate3d(0, -1px, 0) scale(0.985);
+      }
     }
 
     .bento-card-title {
@@ -965,7 +1069,6 @@
       font-size: 16px;
       line-height: 1.45;
       max-width: 48ch;
-      opacity: 0.9;
     }
 
     .bento-icon-wrap {
@@ -1037,6 +1140,7 @@
       border-radius: 14px;
       background: var(--primary-200);
       color: var(--primary-800);
+      box-shadow: var(--shadow-well-inset);
       padding: 24px 28px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1084,7 +1188,8 @@
 
     .exp-item {
       border-radius: 21px;
-      background: linear-gradient(180deg, var(--surface-exp-drawer-start) 0%, var(--surface-exp-drawer-end) 100%);
+      background: var(--surface-exp-liquid);
+      border: 1px solid var(--hairline-strong);
       overflow: hidden;
     }
 
@@ -1104,11 +1209,16 @@
       font-family: var(--font-sans);
       text-align: left;
       cursor: pointer;
-      transition: background-color 200ms var(--ease-apple);
+      box-shadow: var(--shadow-well-inset);
+      transition: background-color 200ms var(--ease-apple), transform 140ms var(--ease-apple);
     }
 
     .exp-trigger:hover {
       background: var(--primary-700);
+    }
+
+    .exp-trigger:active {
+      transform: scale(0.99);
     }
 
     .exp-identity {
@@ -1326,7 +1436,7 @@
       overflow-y: auto;
       border-radius: 52px;
       background: var(--surface-modal);
-      border: 1px solid var(--hairline-light);
+      border: 1px solid var(--hairline-specular);
       box-shadow: var(--shadow-panel);
       padding: 44px 52px 48px;
       color: var(--primary-50);
@@ -1610,6 +1720,16 @@
       padding: 36px var(--gutter-mobile) 36px;
     }
 
+    .preview-frame.is-mobile .hero-spot-scale {
+      transform-origin: 720px 0px;
+      transform: scaleY(0.46) translateY(-54px);
+    }
+
+    .preview-frame.is-mobile .footer-spot-scale {
+      transform-origin: 720px 4711px;
+      transform: scaleY(0.48) translateY(96px);
+    }
+
     .preview-frame.is-mobile .projects-subtitle {
       font-size: 16px;
     }
@@ -1621,35 +1741,25 @@
     }
 
     .preview-frame.is-mobile .projects-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 28px;
     }
 
     .preview-frame.is-mobile .project-stage {
       border-radius: 28px;
-      padding: 22px 16px 0;
+      padding: 20px 16px 0;
     }
 
-    .preview-frame.is-mobile .device-frame {
-      width: 92%;
-      height: 90%;
-      border-radius: 26px 26px 0 0;
-      padding: 8px 8px 0;
-    }
-
-    .preview-frame.is-mobile .device-screen {
-      border-radius: 20px 20px 0 0;
-    }
-
-    .preview-frame.is-mobile .device-chart {
-      height: 56px;
+    .preview-frame.is-mobile .device-svg {
+      width: 78%;
+      max-height: 92%;
     }
 
     .preview-frame.is-mobile .bento-row-1,
     .preview-frame.is-mobile .bento-row-2,
     .preview-frame.is-mobile .bento-wide-well,
     .preview-frame.is-mobile .experience-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .preview-frame.is-mobile .bento-row-1,
@@ -1738,7 +1848,7 @@
       .bento-row-1,
       .bento-row-2,
       .experience-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .footer-section {
@@ -1755,7 +1865,20 @@
         padding-top: 24px;
       }
 
-      .hero-section,
+      .hero-spot-scale {
+        transform-origin: 720px 0px;
+        transform: scaleY(0.46) translateY(-54px);
+      }
+
+      .footer-spot-scale {
+        transform-origin: 720px 4711px;
+        transform: scaleY(0.48) translateY(96px);
+      }
+
+      .hero-section {
+        padding: 48px var(--gutter-mobile) 48px;
+      }
+
       .projects-section,
       .expertise-section,
       .experience-section {
@@ -1780,34 +1903,132 @@
 
       .nav-link {
         font-size: 14px;
+        height: 40px;
         min-height: 40px;
       }
 
       .hero-heading {
         font-size: 52px;
+        line-height: 0.94;
+      }
+
+      .hero-line-top,
+      .hero-line-bottom {
+        white-space: normal;
       }
 
       .hero-line-bottom-row {
         flex-direction: column;
         align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 18px;
       }
 
       .hero-cta {
         min-width: 0;
         height: 50px;
+        padding: 0 24px;
+        font-size: 18px;
         transform: none;
       }
 
+      .hero-role {
+        font-size: 20px;
+        margin-top: 18px;
+      }
+
+      .hero-meta-row {
+        margin-top: 22px;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .contact-label {
+        font-size: 20px;
+      }
+
+      .contact-email {
+        font-size: 16px;
+        min-height: 40px;
+      }
+
+      .intro-bio,
+      .projects-subtitle {
+        font-size: 16px;
+      }
+
       .projects-showcase {
+        margin-top: 28px;
         border-radius: 34px;
         padding: 20px;
       }
 
       .projects-grid,
+      .bento-row-1,
+      .bento-row-2,
       .bento-wide-well,
+      .experience-layout,
       .modal-hero-well,
       .modal-pager {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .projects-grid {
+        gap: 28px;
+      }
+
+      .project-stage {
+        border-radius: 28px;
+        padding: 20px 16px 0;
+      }
+
+      .device-svg {
+        width: 78%;
+        max-height: 92%;
+      }
+
+      .bento-row-1,
+      .bento-row-2,
+      .bento-row-3 {
+        min-height: 0;
+      }
+
+      .bento-card {
+        padding: 20px;
+      }
+
+      .bento-wide-heading {
+        font-size: 24px;
+      }
+
+      .exp-trigger {
+        flex-wrap: wrap;
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .exp-badge-mark {
+        width: 44px;
+        height: 46px;
+      }
+
+      .exp-org {
+        font-size: 19px;
+      }
+
+      .exp-role,
+      .exp-dates-loc {
+        font-size: 15px;
+      }
+
+      .exp-meta-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 64px;
+      }
+
+      .exp-panel-body {
+        padding: 18px 18px 20px;
       }
 
       .project-modal {
@@ -1815,8 +2036,29 @@
         padding: 24px 20px;
       }
 
+      .modal-ext-link,
+      .modal-repo-link,
+      .modal-more-btn,
+      .modal-close {
+        min-height: 40px;
+        min-width: 40px;
+      }
+
       .footer-section {
         padding: 96px var(--gutter-mobile) 56px;
+      }
+
+      .footer-headline {
+        font-size: 48px;
+      }
+
+      .footer-links {
+        font-size: 17px;
+        gap: 8px 10px;
+      }
+
+      .footer-copyright {
+        margin-top: 64px;
       }
     }
 
@@ -1825,7 +2067,10 @@
       .nav-link,
       .contact-email,
       .footer-bracket-link,
-      .modal-close {
+      .modal-close,
+      .modal-ext-link,
+      .modal-repo-link,
+      .modal-more-btn {
         min-height: 40px;
         min-width: 40px;
       }
@@ -1845,10 +2090,22 @@
       .nav-indicator,
       .hero-cta,
       .project-stage,
-      .device-frame,
+      .device-svg,
+      .bento-card,
+      .bento-card::before,
       .exp-panel,
+      .exp-icon .plus-v,
       .ambient-layer {
         transition: none !important;
+      }
+
+      .bento-card:hover,
+      .bento-card:active {
+        transform: none !important;
+      }
+
+      .bento-card:hover::before {
+        opacity: 0 !important;
       }
 
       .ambient-layer {
@@ -2021,30 +2278,33 @@
               <stop offset="100%" style="stop-color: var(--primary-100)" />
             </radialGradient>
             <radialGradient id="grad-side-coral" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" style="stop-color: var(--accent-300); stop-opacity: 0.72" />
-              <stop offset="100%" style="stop-color: var(--primary-700); stop-opacity: 0" />
+              <stop offset="0%" style="stop-color: var(--accent-300); stop-opacity: 0.96" />
+              <stop offset="44%" style="stop-color: var(--accent-300); stop-opacity: 0.72" />
+              <stop offset="76%" style="stop-color: var(--primary-700); stop-opacity: 0.88" />
+              <stop offset="100%" style="stop-color: var(--primary-900); stop-opacity: 0" />
             </radialGradient>
             <radialGradient id="grad-side-peach" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" style="stop-color: var(--accent-200); stop-opacity: 0.64" />
-              <stop offset="100%" style="stop-color: var(--primary-700); stop-opacity: 0" />
+              <stop offset="0%" style="stop-color: var(--accent-200); stop-opacity: 0.92" />
+              <stop offset="44%" style="stop-color: var(--accent-200); stop-opacity: 0.64" />
+              <stop offset="76%" style="stop-color: var(--primary-700); stop-opacity: 0.86" />
+              <stop offset="100%" style="stop-color: var(--primary-900); stop-opacity: 0" />
             </radialGradient>
           </defs>
 
           <rect width="1440" height="4711" fill="var(--primary-900)" />
 
-          <!-- Depth pools (Ellipse 6 top & bottom) -->
-          <ellipse cx="704" cy="525" rx="1159" ry="801.5" fill="url(#grad-depth)" filter="url(#blur-100)" />
-          <ellipse cx="720" cy="4365" rx="1159" ry="801.5" fill="url(#grad-depth)" filter="url(#blur-100)" />
-
-          <!-- Hero studio spotlight (Ellipse 2, Ellipse accent 1, Ellipse 7, Ellipse 1) -->
-          <g class="ambient-layer" id="ambient-hero-wrap">
-            <g class="orbit-hero-rim">
-              <ellipse cx="720" cy="-41" rx="793" ry="689" fill="var(--primary-600)" filter="url(#blur-100)" />
-              <ellipse cx="720" cy="535" rx="1010" ry="435" fill="var(--accent-400)" filter="url(#blur-100)" />
-            </g>
-            <g class="orbit-hero-core">
-              <ellipse cx="720" cy="256" rx="720" ry="221.5" fill="var(--primary-600)" filter="url(#blur-68)" />
-              <ellipse cx="720" cy="445" rx="970" ry="415" fill="url(#grad-hero-cream)" filter="url(#blur-100)" />
+          <!-- Hero depth pool + studio spotlight (scaled proportionally on <= 640px mobile) -->
+          <g class="hero-spot-scale">
+            <ellipse cx="704" cy="525" rx="1159" ry="801.5" fill="url(#grad-depth)" filter="url(#blur-100)" />
+            <g class="ambient-layer" id="ambient-hero-wrap">
+              <g class="orbit-hero-rim">
+                <ellipse cx="720" cy="-41" rx="793" ry="689" fill="var(--primary-600)" filter="url(#blur-100)" />
+                <ellipse cx="720" cy="535" rx="1010" ry="435" fill="var(--accent-400)" filter="url(#blur-100)" />
+              </g>
+              <g class="orbit-hero-core">
+                <ellipse cx="720" cy="256" rx="720" ry="221.5" fill="var(--primary-600)" filter="url(#blur-68)" />
+                <ellipse cx="720" cy="445" rx="970" ry="415" fill="url(#grad-hero-cream)" filter="url(#blur-100)" />
+              </g>
             </g>
           </g>
 
@@ -2065,11 +2325,14 @@
             </g>
           </g>
 
-          <!-- Footer sunrise bloom (Ellipse 5 coral dome + Ellipse 4 warm cream glow) -->
-          <g class="ambient-layer" id="ambient-footer-wrap">
-            <g class="orbit-footer-dome">
-              <ellipse cx="711" cy="4371" rx="614.5" ry="436.5" fill="var(--accent-300)" filter="url(#blur-100)" />
-              <ellipse cx="749" cy="4569" rx="793" ry="433.5" fill="var(--primary-100)" filter="url(#blur-100)" />
+          <!-- Footer depth pool + sunrise bloom (anchored to bottom on <= 640px mobile) -->
+          <g class="footer-spot-scale">
+            <ellipse cx="720" cy="4365" rx="1159" ry="801.5" fill="url(#grad-depth)" filter="url(#blur-100)" />
+            <g class="ambient-layer" id="ambient-footer-wrap">
+              <g class="orbit-footer-dome">
+                <ellipse cx="711" cy="4371" rx="614.5" ry="436.5" fill="var(--accent-300)" filter="url(#blur-100)" />
+                <ellipse cx="749" cy="4569" rx="793" ry="433.5" fill="var(--primary-100)" filter="url(#blur-100)" />
+              </g>
             </g>
           </g>
         </svg>
@@ -2186,18 +2449,18 @@
                   class="contact-block"
                   data-part="ContactBlock"
                   data-file="src/components/HeroSection.tsx"
-                  data-desc="Left contact stack: 'let's talk' (24px) and placeholder email hello@jbpm.com (20px) in --primary-800."
+                  data-desc="Left contact stack: 'let's talk' (24px) and email joshmags12@gmail.com (20px) in --primary-800."
                 >
                   <p class="contact-label">let's talk</p>
-                  <a class="contact-email" href="mailto:hello@jbpm.com">hello@jbpm.com</a>
+                  <a class="contact-email" href="mailto:joshmags12@gmail.com">joshmags12@gmail.com</a>
                 </div>
 
                 <p
                   class="intro-bio"
                   data-part="IntroBio"
                   data-file="src/components/HeroSection.tsx"
-                  data-desc="Right intro bio (max-width 447px, 20px / 1.4) using real owner framing from AGENTS.md and Jbpm3 profile."
-                >BS Computer Science student at the University of San Carlos building reliable data pipelines, FastAPI backends, and AI-assisted full-stack systems.</p>
+                  data-desc="Right intro bio (max-width 447px, 20px / 1.4) synced to ABOUT_ME.MD."
+                >Computer Science undergraduate at the University of San Carlos building production-deployed data pipelines, FastAPI backends, and full-stack analytics platforms.</p>
               </div>
             </div>
           </section>
@@ -2235,28 +2498,32 @@
                     data-desc="1:1 square rounded-60px tile for Roshan Pit (Dota 2 ETL + FastAPI + React). Opens project detail modal on click."
                   >
                     <div class="project-stage tone-1">
-                      <svg class="device-svg" viewBox="0 0 340 310" aria-hidden="true">
-                        <rect x="6" y="6" width="328" height="330" rx="44" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
-                        <rect x="18" y="18" width="304" height="318" rx="34" fill="var(--primary-50)" />
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
                         <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
                         <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">roshanpit</text>
                         <text x="256" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">50 tests</text>
-                        <text x="36" y="80" fill="var(--primary-600)" font-size="11" font-weight="500">opendota etl + neon postgres</text>
-                        <text x="36" y="102" fill="var(--primary-900)" font-size="17" font-weight="600">Match Analytics Pipeline</text>
-                        <rect x="36" y="118" width="268" height="84" rx="14" fill="var(--primary-100)" />
-                        <rect x="52" y="156" width="28" height="34" rx="5" fill="var(--primary-700)" />
-                        <rect x="92" y="144" width="28" height="46" rx="5" fill="var(--primary-700)" />
-                        <rect x="132" y="130" width="28" height="60" rx="5" fill="var(--accent-500)" />
-                        <rect x="172" y="150" width="28" height="40" rx="5" fill="var(--primary-700)" />
-                        <rect x="212" y="126" width="28" height="64" rx="5" fill="var(--accent-500)" />
-                        <rect x="252" y="138" width="28" height="52" rx="5" fill="var(--primary-700)" />
-                        <rect x="18" y="218" width="304" height="118" rx="26" fill="var(--surface-device-dark)" />
-                        <text x="36" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">100 / batch</text>
-                        <text x="36" y="270" fill="var(--primary-200)" font-size="11">sync locks</text>
-                        <text x="144" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">10 routes</text>
-                        <text x="144" y="270" fill="var(--primary-200)" font-size="11">fastapi sql</text>
-                        <text x="236" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">4 tabs</text>
-                        <text x="236" y="270" fill="var(--primary-200)" font-size="11">react 19</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">opendota etl + neon postgres</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">Match Analytics Pipeline</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="176" width="28" height="44" rx="5" fill="var(--primary-700)" />
+                        <rect x="92" y="160" width="28" height="60" rx="5" fill="var(--primary-700)" />
+                        <rect x="132" y="142" width="28" height="78" rx="5" fill="var(--accent-500)" />
+                        <rect x="172" y="168" width="28" height="52" rx="5" fill="var(--primary-700)" />
+                        <rect x="212" y="138" width="28" height="82" rx="5" fill="var(--accent-500)" />
+                        <rect x="252" y="154" width="28" height="66" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">24h ttl</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">sync locks</text>
+                        <text x="142" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">10 routes</text>
+                        <text x="142" y="306" fill="var(--primary-200)" font-size="11">fastapi sql</text>
+                        <text x="242" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">4 views</text>
+                        <text x="242" y="306" fill="var(--primary-200)" font-size="11">react + ts</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">/health/ready + LifoQueue pool</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">ON CONFLICT DO UPDATE upserts</text>
                       </svg>
                     </div>
                     <p class="project-caption">roshan pit</p>
@@ -2273,28 +2540,32 @@
                     data-desc="1:1 square rounded-60px tile for Olist E-Commerce Shipment Delay Analysis (PostgreSQL + pandas + Streamlit)."
                   >
                     <div class="project-stage tone-2">
-                      <svg class="device-svg" viewBox="0 0 340 310" aria-hidden="true">
-                        <rect x="6" y="6" width="328" height="330" rx="44" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
-                        <rect x="18" y="18" width="304" height="318" rx="34" fill="var(--primary-50)" />
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
                         <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
                         <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">streamlit</text>
                         <text x="252" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">27 states</text>
-                        <text x="36" y="80" fill="var(--primary-600)" font-size="11" font-weight="500">postgresql ctes + window sql</text>
-                        <text x="36" y="102" fill="var(--primary-900)" font-size="17" font-weight="600">Olist Delivery Delay Audit</text>
-                        <rect x="36" y="118" width="268" height="84" rx="14" fill="var(--primary-100)" />
-                        <rect x="52" y="164" width="28" height="26" rx="5" fill="var(--primary-700)" />
-                        <rect x="92" y="152" width="28" height="38" rx="5" fill="var(--primary-700)" />
-                        <rect x="132" y="142" width="28" height="48" rx="5" fill="var(--primary-700)" />
-                        <rect x="172" y="126" width="28" height="64" rx="5" fill="var(--accent-500)" />
-                        <rect x="212" y="148" width="28" height="42" rx="5" fill="var(--primary-700)" />
-                        <rect x="252" y="158" width="28" height="32" rx="5" fill="var(--primary-700)" />
-                        <rect x="18" y="218" width="304" height="118" rx="26" fill="var(--surface-device-dark)" />
-                        <text x="36" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">99,441</text>
-                        <text x="36" y="270" fill="var(--primary-200)" font-size="11">orders</text>
-                        <text x="136" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">23 months</text>
-                        <text x="136" y="270" fill="var(--primary-200)" font-size="11">cohort span</text>
-                        <text x="236" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">1,359</text>
-                        <text x="236" y="270" fill="var(--primary-200)" font-size="11">anomalies</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">postgresql ctes + window sql</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">Olist Delivery Delay Audit</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="184" width="28" height="36" rx="5" fill="var(--primary-700)" />
+                        <rect x="92" y="168" width="28" height="52" rx="5" fill="var(--primary-700)" />
+                        <rect x="132" y="156" width="28" height="64" rx="5" fill="var(--primary-700)" />
+                        <rect x="172" y="138" width="28" height="82" rx="5" fill="var(--accent-500)" />
+                        <rect x="212" y="162" width="28" height="58" rx="5" fill="var(--primary-700)" />
+                        <rect x="252" y="176" width="28" height="44" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">99,441</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">orders</text>
+                        <text x="136" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">96,470</text>
+                        <text x="136" y="306" fill="var(--primary-200)" font-size="11">delivered</text>
+                        <text x="238" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">27 states</text>
+                        <text x="238" y="306" fill="var(--primary-200)" font-size="11">sql audit</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">Multi-table joins + CTE cohorts</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">Automated anomaly checks in Python</text>
                       </svg>
                     </div>
                     <p class="project-caption">olist delay analysis</p>
@@ -2308,31 +2579,35 @@
                     data-project-index="2"
                     data-part="ProjectCardHubas"
                     data-file="src/components/ProjectCard.tsx"
-                    data-desc="1:1 square rounded-60px tile for Hubas (NASA Space Apps 2026 radar & soil-moisture platform with Team MangoSpace)."
+                    data-desc="1:1 square rounded-60px tile for Hubas (NASA Space Apps 2026 NISAR radar & soil-moisture platform)."
                   >
                     <div class="project-stage tone-3">
-                      <svg class="device-svg" viewBox="0 0 340 310" aria-hidden="true">
-                        <rect x="6" y="6" width="328" height="330" rx="44" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
-                        <rect x="18" y="18" width="304" height="318" rx="34" fill="var(--primary-50)" />
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
                         <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
                         <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">hubas</text>
                         <text x="246" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">nisar + sar</text>
-                        <text x="36" y="80" fill="var(--primary-600)" font-size="11" font-weight="500">cebu &amp; bohol radar observations</text>
-                        <text x="36" y="102" fill="var(--primary-900)" font-size="17" font-weight="600">Soil Moisture &amp; Dam SAR</text>
-                        <rect x="36" y="118" width="268" height="84" rx="14" fill="var(--primary-100)" />
-                        <rect x="52" y="132" width="28" height="58" rx="5" fill="var(--accent-500)" />
-                        <rect x="92" y="148" width="28" height="42" rx="5" fill="var(--primary-700)" />
-                        <rect x="132" y="140" width="28" height="50" rx="5" fill="var(--primary-700)" />
-                        <rect x="172" y="128" width="28" height="62" rx="5" fill="var(--accent-500)" />
-                        <rect x="212" y="152" width="28" height="38" rx="5" fill="var(--primary-700)" />
-                        <rect x="252" y="136" width="28" height="54" rx="5" fill="var(--primary-700)" />
-                        <rect x="18" y="218" width="304" height="118" rx="26" fill="var(--surface-device-dark)" />
-                        <text x="36" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">76 files</text>
-                        <text x="36" y="270" fill="var(--primary-200)" font-size="11">nisar check</text>
-                        <text x="136" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">6.35 GB</text>
-                        <text x="136" y="270" fill="var(--primary-200)" font-size="11">validated</text>
-                        <text x="232" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">52 jobs</text>
-                        <text x="232" y="270" fill="var(--primary-200)" font-size="11">asf hyp3</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">nasa space apps 2026</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">Soil Moisture &amp; Dam SAR</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="146" width="28" height="74" rx="5" fill="var(--accent-500)" />
+                        <rect x="92" y="166" width="28" height="54" rx="5" fill="var(--primary-700)" />
+                        <rect x="132" y="156" width="28" height="64" rx="5" fill="var(--primary-700)" />
+                        <rect x="172" y="140" width="28" height="80" rx="5" fill="var(--accent-500)" />
+                        <rect x="212" y="172" width="28" height="48" rx="5" fill="var(--primary-700)" />
+                        <rect x="252" y="152" width="28" height="68" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">76 files</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">hdf5 granules</text>
+                        <text x="138" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">6.35 GB</text>
+                        <text x="138" y="306" fill="var(--primary-200)" font-size="11">validated</text>
+                        <text x="236" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">ci / pr</text>
+                        <text x="236" y="306" fill="var(--primary-200)" font-size="11">team build</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">Python NISAR ingestion + QA</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">GitHub Actions CI + Shortcut</text>
                       </svg>
                     </div>
                     <p class="project-caption">hubas</p>
@@ -2349,28 +2624,32 @@
                     data-desc="1:1 square rounded-60px tile for DailyDish (AI-featured calorie-tracking mobile app in React Native + TypeScript)."
                   >
                     <div class="project-stage tone-4">
-                      <svg class="device-svg" viewBox="0 0 340 310" aria-hidden="true">
-                        <rect x="6" y="6" width="328" height="330" rx="44" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
-                        <rect x="18" y="18" width="304" height="318" rx="34" fill="var(--primary-50)" />
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
                         <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
                         <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">9:41</text>
                         <text x="256" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">expo ts</text>
-                        <text x="36" y="80" fill="var(--primary-600)" font-size="11" font-weight="500">ai-featured nutrition log</text>
-                        <text x="36" y="102" fill="var(--primary-900)" font-size="17" font-weight="600">DailyDish Mobile UI</text>
-                        <rect x="36" y="118" width="268" height="84" rx="14" fill="var(--primary-100)" />
-                        <rect x="52" y="152" width="28" height="38" rx="5" fill="var(--primary-700)" />
-                        <rect x="92" y="130" width="28" height="60" rx="5" fill="var(--accent-500)" />
-                        <rect x="132" y="144" width="28" height="46" rx="5" fill="var(--primary-700)" />
-                        <rect x="172" y="140" width="28" height="50" rx="5" fill="var(--primary-700)" />
-                        <rect x="212" y="128" width="28" height="62" rx="5" fill="var(--accent-500)" />
-                        <rect x="252" y="150" width="28" height="40" rx="5" fill="var(--primary-700)" />
-                        <rect x="18" y="218" width="304" height="118" rx="26" fill="var(--surface-device-dark)" />
-                        <text x="36" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">react</text>
-                        <text x="36" y="270" fill="var(--primary-200)" font-size="11">native ui</text>
-                        <text x="136" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">typed</text>
-                        <text x="136" y="270" fill="var(--primary-200)" font-size="11">ts state</text>
-                        <text x="236" y="250" fill="var(--accent-400)" font-size="15" font-weight="600">expo</text>
-                        <text x="236" y="270" fill="var(--primary-200)" font-size="11">mobile</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">ai-featured nutrition log</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">DailyDish Mobile UI</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="170" width="28" height="50" rx="5" fill="var(--primary-700)" />
+                        <rect x="92" y="144" width="28" height="76" rx="5" fill="var(--accent-500)" />
+                        <rect x="132" y="160" width="28" height="60" rx="5" fill="var(--primary-700)" />
+                        <rect x="172" y="154" width="28" height="66" rx="5" fill="var(--primary-700)" />
+                        <rect x="212" y="140" width="28" height="80" rx="5" fill="var(--accent-500)" />
+                        <rect x="252" y="166" width="28" height="54" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">react</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">native ui</text>
+                        <text x="136" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">typed</text>
+                        <text x="136" y="306" fill="var(--primary-200)" font-size="11">ts state</text>
+                        <text x="236" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">expo</text>
+                        <text x="236" y="306" fill="var(--primary-200)" font-size="11">mobile</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">Meal-logging views &amp; flows</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">Typed props &amp; component contracts</text>
                       </svg>
                     </div>
                     <p class="project-caption">dailydish</p>
@@ -2398,27 +2677,28 @@
                   <article
                     class="bento-card bento-glass frosted-glass reveal"
                     style="--delay: 0ms"
-                    data-part="BentoTile1Verification"
+                    data-part="BentoTile1Origin"
                     data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 1 frame 1 (280fr, frosted glass --surface-glass-cream + blur 20px): automated verification and CI quality gates."
+                    data-desc="Row 1 frame 1 (280fr, frosted glass): origin & trajectory synced to ABOUT_ME.MD."
                   >
                     <span class="bento-icon-wrap" aria-hidden="true">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 6 9 17l-5-5" />
+                        <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                        <circle cx="12" cy="11" r="2.2" />
                       </svg>
                     </span>
                     <div>
-                      <h3 class="bento-card-title">verification gates</h3>
-                      <p class="bento-card-copy">pytest suites, data assertions, and github actions checks.</p>
+                      <h3 class="bento-card-title">cebu to production</h3>
+                      <p class="bento-card-copy">BSCS at University of San Carlos (2024-2027). Started in industrial data analytics at Knowles Corp; now engineering fault-tolerant data and full-stack web systems.</p>
                     </div>
                   </article>
 
                   <article
                     class="bento-card bento-cream reveal"
                     style="--delay: 70ms"
-                    data-part="BentoTile2SQL"
+                    data-part="BentoTile2DataEng"
                     data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 1 frame 2 (396fr, solid cream --primary-100): PostgreSQL relational modeling, CTEs, and window analytics."
+                    data-desc="Row 1 frame 2 (396fr, solid cream --primary-100): PostgreSQL pipelines & analytical SQL synced to ABOUT_ME.MD."
                   >
                     <span class="bento-icon-wrap" aria-hidden="true">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2428,17 +2708,17 @@
                       </svg>
                     </span>
                     <div>
-                      <h3 class="bento-card-title">postgresql &amp; sql</h3>
-                      <p class="bento-card-copy">ctes, window functions, anomaly audits, and idempotent upserts.</p>
+                      <h3 class="bento-card-title">data engineering</h3>
+                      <p class="bento-card-copy">Idempotent PostgreSQL pipelines (ON CONFLICT, COALESCE, composite indexes), CTE and window-function analytics, and validation workflows across 99k+ orders and 6.35 GB of NASA satellite HDF5 data.</p>
                     </div>
                   </article>
 
                   <article
                     class="bento-card bento-coral reveal"
                     style="--delay: 140ms"
-                    data-part="BentoTile3AI"
+                    data-part="BentoTile3Backend"
                     data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 1 frame 3 (502fr, solid coral --accent-500): AI engineering foundations and spec-driven agentic workflows."
+                    data-desc="Row 1 frame 3 (502fr, solid coral --accent-500): FastAPI & Python backend services synced to ABOUT_ME.MD."
                   >
                     <span class="bento-icon-wrap" aria-hidden="true">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2447,8 +2727,8 @@
                       </svg>
                     </span>
                     <div>
-                      <h3 class="bento-card-title">ai &amp; agentic engineering</h3>
-                      <p class="bento-card-copy">typed fastapi boundaries, spec-driven codex workflows, and contract-tested services.</p>
+                      <h3 class="bento-card-title">backend &amp; apis</h3>
+                      <p class="bento-card-copy">FastAPI and Python services built for concurrency and safety: thread-safe pooling, per-account locking, 24h TTL caching, SQL allowlists, and /health/ready probes.</p>
                     </div>
                   </article>
                 </div>
@@ -2458,13 +2738,13 @@
                   <article
                     class="bento-card bento-coral reveal"
                     style="--delay: 40ms"
-                    data-part="BentoTile4DataPipelines"
+                    data-part="BentoTile4FullStack"
                     data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 2 frame 4 (696fr, h=381px, solid coral --accent-500): end-to-end Python & PostgreSQL ETL architecture."
+                    data-desc="Row 2 frame 4 (696fr, h=381px, solid coral --accent-500): full-stack analytics delivery synced to ABOUT_ME.MD."
                   >
                     <div>
-                      <h3 class="bento-card-title lg">data engineering pipelines</h3>
-                      <p class="bento-card-copy">Paginated ingestion with retry/backoff, per-account sync locks, atomic PostgreSQL upserts, and serverless connection pooling.</p>
+                      <h3 class="bento-card-title lg">full-stack analytics</h3>
+                      <p class="bento-card-copy">End-to-end delivery from raw ingestion to React, TypeScript (Vite), and Streamlit interfaces, deployed cleanly on Vercel and Neon PostgreSQL.</p>
                     </div>
                     <div class="bento-diagram" aria-label="ETL pipeline flow">
                       <span class="bento-diagram-step">external api</span>
@@ -2475,25 +2755,24 @@
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                       <span class="bento-diagram-step">fastapi + react</span>
                     </div>
-                    <p class="bento-card-copy">Proven across Roshan Pit, Olist (99,441 orders), and Hubas (76 NISAR granules).</p>
+                    <p class="bento-card-copy">Proven across Roshan Pit, Olist (99,441 orders), and Hubas (76 NISAR HDF5 granules).</p>
                   </article>
 
                   <article
                     class="bento-card bento-glass frosted-glass reveal"
                     style="--delay: 110ms"
-                    data-part="BentoTile5FullStack"
+                    data-part="BentoTile5TestingCICD"
                     data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 2 frame 5 (502fr, h=381px, frosted glass --surface-glass-cream): full-stack TypeScript & React web interfaces."
+                    data-desc="Row 2 frame 5 (502fr, h=381px, frosted glass): testing and CI/CD discipline synced to ABOUT_ME.MD."
                   >
                     <span class="bento-icon-wrap" aria-hidden="true">
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="16 18 22 12 16 6" />
-                        <polyline points="8 6 2 12 8 18" />
+                        <path d="M20 6 9 17l-5-5" />
                       </svg>
                     </span>
                     <div>
-                      <h3 class="bento-card-title lg">full-stack systems</h3>
-                      <p class="bento-card-copy">Zero-bloat React 19 + TypeScript frontends paired with parameterized REST endpoints, URL-synced views, and Streamlit analytics dashboards.</p>
+                      <h3 class="bento-card-title lg">testing &amp; ci/cd</h3>
+                      <p class="bento-card-copy">Production habits by default: 50+ pytest suites, GitHub Actions pipelines (tests, type-checks, oxlint, builds), pull request reviews, and Shortcut issue tracking.</p>
                     </div>
                   </article>
                 </div>
@@ -2501,26 +2780,26 @@
                 <!-- Row 3 (h=276px, full width frame 6) -->
                 <article
                   class="bento-card bento-glass frosted-glass bento-row-3 reveal"
-                  data-part="BentoTile6Toolchain"
+                  data-part="BentoTile6StackCredentials"
                   data-file="src/components/ExpertiseBento.tsx"
-                  data-desc="Row 3 frame 6 (full 1216px, h=276px): frosted outer frame with top label bar and inner rounded-14px --primary-200 panel."
+                  data-desc="Row 3 frame 6 (full 1216px, h=276px): core stack and verified certifications (DataCamp SQL, Cisco CCNA & Cybersecurity)."
                 >
                   <div class="bento-wide-top">
-                    <h3 class="bento-wide-heading">core toolchain</h3>
-                    <p class="bento-wide-meta">languages, data &amp; deployment</p>
+                    <h3 class="bento-wide-heading">core stack &amp; credentials</h3>
+                    <p class="bento-wide-meta">verified foundations</p>
                   </div>
                   <div class="bento-wide-well">
                     <div>
                       <h4 class="stack-col-title">data &amp; backend</h4>
-                      <p class="stack-col-list">python, postgresql, sql, psycopg 3, sqlalchemy, fastapi, pandas, numpy</p>
+                      <p class="stack-col-list">python, sql, postgresql, mysql, psycopg 3, sqlalchemy, fastapi, pandas, numpy</p>
                     </div>
                     <div>
-                      <h4 class="stack-col-title">frontend &amp; apps</h4>
-                      <p class="stack-col-list">typescript, react 19, vite, streamlit, javascript, java, php, html/css</p>
+                      <h4 class="stack-col-title">frontend &amp; ci/cd</h4>
+                      <p class="stack-col-list">typescript, react, vite, streamlit, github actions, vercel, neon postgres, pytest, oxlint</p>
                     </div>
                     <div>
-                      <h4 class="stack-col-title">infra &amp; workflow</h4>
-                      <p class="stack-col-list">git, github actions, vercel, neon postgres, asf hyp3, shortcut, codex</p>
+                      <h4 class="stack-col-title">certifications</h4>
+                      <p class="stack-col-list">DataCamp Associate Data Engineer in SQL; Cisco CCNA (Networks, Switching, Routing &amp; Wireless); Cisco Intro &amp; Junior Cybersecurity Analyst</p>
                     </div>
                   </div>
                 </article>
@@ -2541,12 +2820,12 @@
               <h2 class="section-title reveal" id="heading-experience">experience</h2>
 
               <div class="accordion-stack">
-                <!-- Item 1: Expanded by default -->
+                <!-- Item 1: Expanded by default (Knowles Corporation — Jan 2024 – Feb 2024) -->
                 <div
                   class="exp-item frosted-glass reveal"
-                  data-part="ExperienceItemUSC"
+                  data-part="ExperienceItemKnowles"
                   data-file="src/components/ExperienceAccordion.tsx"
-                  data-desc="Accordion item 1 (expanded by default): 92px --primary-600 header with 60x62px coral mark + blurred translucent drawer."
+                  data-desc="Accordion item 1 (expanded by default): Knowles Corporation Data Analytics Intern (Work Immersion), Jan 2024 - Feb 2024."
                 >
                   <button
                     type="button"
@@ -2558,14 +2837,14 @@
                     <span class="exp-identity">
                       <span class="exp-badge-mark" aria-hidden="true"></span>
                       <span>
-                        <span class="exp-org">university of san carlos</span>
-                        <span class="exp-role">bs computer science student</span>
+                        <span class="exp-org">knowles corporation</span>
+                        <span class="exp-role">data analytics intern (work immersion)</span>
                       </span>
                     </span>
                     <span class="exp-meta-right">
                       <span class="exp-dates-loc">
-                        <span>2023 - present</span>
-                        <span class="exp-loc">cebu, ph</span>
+                        <span>Jan 2024 - Feb 2024</span>
+                        <span class="exp-loc">lapu-lapu, ph</span>
                       </span>
                       <svg class="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
@@ -2578,25 +2857,25 @@
                   <div class="exp-panel is-open" id="exp-panel-0" role="region" aria-labelledby="exp-btn-0">
                     <div class="exp-panel-inner">
                       <div class="exp-panel-body">
-                        <p class="exp-summary">Focused on relational database modeling, Python ETL pipelines, typed FastAPI services, and full-stack software engineering. Shipped deployed portfolio systems including Roshan Pit (Neon PostgreSQL + FastAPI + React) and the Olist Shipment Delay Audit, alongside mobile and web coursework.</p>
+                        <p class="exp-summary">Completed Data Analytics Work Immersion analyzing electronics manufacturing datasets using Microsoft Excel PivotTables and charts to deliver decision-ready visual summary reports of key operational findings.</p>
                         <div class="exp-tags">
-                          <span class="coral-pill">postgresql</span>
-                          <span class="coral-pill">python</span>
-                          <span class="coral-pill">fastapi</span>
-                          <span class="coral-pill">typescript</span>
+                          <span class="coral-pill">microsoft excel</span>
+                          <span class="coral-pill">pivottables</span>
+                          <span class="coral-pill">data analytics</span>
+                          <span class="coral-pill">visual reporting</span>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Item 2: Collapsed by default -->
+                <!-- Item 2: Collapsed by default (University of San Carlos — Aug 2024 – Jun 2027) -->
                 <div
                   class="exp-item frosted-glass reveal"
                   style="--delay: 80ms"
-                  data-part="ExperienceItemSpaceApps"
+                  data-part="ExperienceItemUSC"
                   data-file="src/components/ExperienceAccordion.tsx"
-                  data-desc="Accordion item 2 (collapsed by default): NASA Space Apps 2026 Team MangoSpace data & radar ingestion work."
+                  data-desc="Accordion item 2 (collapsed by default): B.S. in Computer Science at University of San Carlos, Aug 2024 - Jun 2027."
                 >
                   <button
                     type="button"
@@ -2608,13 +2887,13 @@
                     <span class="exp-identity">
                       <span class="exp-badge-mark" aria-hidden="true"></span>
                       <span>
-                        <span class="exp-org">team mangospace (space apps)</span>
-                        <span class="exp-role">data &amp; ingestion contributor</span>
+                        <span class="exp-org">university of san carlos</span>
+                        <span class="exp-role">b.s. in computer science</span>
                       </span>
                     </span>
                     <span class="exp-meta-right">
                       <span class="exp-dates-loc">
-                        <span>2026</span>
+                        <span>Aug 2024 - Jun 2027</span>
                         <span class="exp-loc">cebu, ph</span>
                       </span>
                       <svg class="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -2628,12 +2907,12 @@
                   <div class="exp-panel" id="exp-panel-1" role="region" aria-labelledby="exp-btn-1">
                     <div class="exp-panel-inner">
                       <div class="exp-panel-body">
-                        <p class="exp-summary">Collaborated on Hubas for NASA Space Apps Challenge 2026 using an autonomous Codex-assisted workflow. Shipped pull requests for NISAR ingestion, file quality checks across 76 granules (~6.35 GB), and ASF HyP3 batch orchestration (52 Sentinel-1 terrain-correction jobs) with GitHub Actions CI.</p>
+                        <p class="exp-summary">Core coursework in Data Structures and Algorithms, Database Systems, Operating Systems, Software Engineering, and Computer Networks. Backed by DataCamp Associate Data Engineer in SQL and Cisco CCNA and Cybersecurity certifications.</p>
                         <div class="exp-tags">
-                          <span class="coral-pill">python</span>
-                          <span class="coral-pill">nisar sar</span>
-                          <span class="coral-pill">asf hyp3</span>
-                          <span class="coral-pill">github actions</span>
+                          <span class="coral-pill">database systems</span>
+                          <span class="coral-pill">algorithms</span>
+                          <span class="coral-pill">operating systems</span>
+                          <span class="coral-pill">computer networks</span>
                         </div>
                       </div>
                     </div>
@@ -2668,7 +2947,7 @@
                 data-file="src/components/FooterSection.tsx"
                 data-desc="36px Aspekta 500 bracketed links ([ email ] / [ resume ] / [ linkedin ] / [ github ]) in --primary-900."
               >
-                <a class="footer-bracket-link" href="mailto:hello@jbpm.com">[ email ]</a>
+                <a class="footer-bracket-link" href="mailto:joshmags12@gmail.com">[ email ]</a>
                 <span class="footer-slash" aria-hidden="true">/</span>
                 <a class="footer-bracket-link" href="#contact" id="link-resume">[ resume ]</a>
                 <span class="footer-slash" aria-hidden="true">/</span>
@@ -2682,7 +2961,7 @@
                 data-part="FooterCopyright"
                 data-file="src/components/FooterSection.tsx"
                 data-desc="Bottom copyright readout (14px --primary-800, 150px margin-top)."
-              >2026 &copy; Josh Bernard Magsipoc</p>
+              >2026 &copy; &mdash; Josh Bernard Magsipoc</p>
             </div>
           </footer>
         </div>
@@ -2693,7 +2972,7 @@
   <!-- Project Detail Modal (modeled 1:1 on Figma project frame-1 1809:353) -->
   <div class="modal-backdrop" id="project-modal-backdrop" hidden>
     <div
-      class="project-modal"
+      class="project-modal frosted-glass"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -2784,18 +3063,18 @@
     (function () {
       const PROJECTS = [
         {
-          category: 'full-stack data & analytics app',
+          category: 'full-stack data & analytics platform',
           name: 'roshan pit',
           liveUrl: 'https://roshanpit.vercel.app/',
           liveLabel: 'site',
           repoUrl: 'https://github.com/Jbpm3/roshanpit',
           metrics: [
-            { val: '100 / batch', lbl: 'Paginated OpenDota sync with retry & locks' },
-            { val: '10 routes', lbl: 'Parameterized FastAPI + PostgreSQL analytics' },
-            { val: '50 pytest', lbl: 'Automated backend & CI verification checks' }
+            { val: '24h ttl', lbl: 'Batch OpenDota sync with retry & LifoQueue pooling' },
+            { val: '10 routes', lbl: 'FastAPI endpoints with SQL allowlists & LAG() analytics' },
+            { val: '50 pytest', lbl: 'GitHub Actions CI with /health/ready readiness probes' }
           ],
-          tags: ['python', 'postgresql', 'psycopg 3', 'fastapi', 'react 19', 'typescript', 'vercel'],
-          desc: 'End-to-end Dota 2 player analytics pipeline and web application extracting match history from the OpenDota API into Neon PostgreSQL with idempotent ON CONFLICT upserts, LAG() streak analytics, and a 4-tab React TypeScript interface.'
+          tags: ['python', 'postgresql', 'psycopg 3', 'fastapi', 'react', 'typescript', 'vercel'],
+          desc: 'Full-stack Dota 2 analytics platform syncing OpenDota match history in batches with retry handling and 24-hour TTL caching. Engineered idempotent PostgreSQL upserts (ON CONFLICT DO UPDATE, COALESCE backfilling, RETURNING xmax), thread-safe LifoQueue pooling, per-account locking, composite indexing, and 10 parameterized REST endpoints powering Overview, Heroes, Matches, and Insights views on Vercel and Neon PostgreSQL.'
         },
         {
           category: 'sql & python analytics dashboard',
@@ -2804,26 +3083,26 @@
           liveLabel: 'site',
           repoUrl: 'https://github.com/Jbpm3/olist-shipment-delay-analysis',
           metrics: [
-            { val: '99,441', lbl: 'Brazilian e-commerce orders modeled in SQL' },
-            { val: '6.77%', lbl: 'Late-delivery rate across 96,470 eligible orders' },
-            { val: '1,359', lbl: 'Timestamp anomalies audited & documented' }
+            { val: '99,441', lbl: 'Brazilian e-commerce orders modeled in PostgreSQL' },
+            { val: '96,470', lbl: 'Delivered orders analyzed via CTEs & multi-table joins' },
+            { val: '6.77%', lbl: 'Late-delivery rate quantified with anomaly checks' }
           ],
           tags: ['postgresql', 'sql', 'python', 'pandas', 'sqlalchemy', 'streamlit'],
-          desc: 'Relational PostgreSQL investigation and deployed Streamlit dashboard analyzing shipment delays across 27 Brazilian states and 23 purchase months using CTEs, window functions, and assertion-checked Python extraction workflows.'
+          desc: 'Built and validated a PostgreSQL dataset of 99,441 e-commerce orders using multi-table joins, CTEs, aggregations, and anomaly checks. Analyzed 96,470 delivered orders to quantify a 6.77% late-delivery rate, automated Python workflows, and deployed an interactive Streamlit dashboard.'
         },
         {
-          category: 'nasa space apps 2026 (team mangospace)',
+          category: 'nasa space apps 2026',
           name: 'hubas',
           liveUrl: 'https://hubas.vercel.app/',
           liveLabel: 'site',
           repoUrl: 'https://github.com/watsonjph/MangoSpace',
           metrics: [
-            { val: '76 granules', lbl: 'NISAR satellite files (~6.35 GB) validated' },
-            { val: '52 jobs', lbl: 'ASF HyP3 Sentinel-1 terrain-correction runs' },
-            { val: 'cebu & bohol', lbl: 'Soil moisture, dam & rice-field SAR coverage' }
+            { val: '76 granules', lbl: 'NISAR satellite HDF5 files validated in Python' },
+            { val: '6.35 GB', lbl: 'Radar dataset powering web visualization' },
+            { val: 'ci & prs', lbl: 'GitHub Actions CI/testing & Shortcut tracking' }
           ],
-          tags: ['python', 'numpy', 'h5py', 'shapely', 'nasa earthdata', 'asf hyp3', 'typescript'],
-          desc: 'Collaborative NASA Space Apps 2026 web application for exploring radar soil moisture and dam conditions. Contributed autonomous Codex-assisted pull requests for NISAR data ingestion, file quality verification, and Sentinel-1 HyP3 orchestration.'
+          tags: ['python', 'hdf5', 'typescript', 'github actions', 'shortcut'],
+          desc: 'Built Python-based NISAR satellite ingestion and validation workflows across 76 HDF5 granules (6.35 GB) powering radar visualization in a team-built web app. Shipped with GitHub pull requests, GitHub Actions CI/testing, and Shortcut issue tracking.'
         },
         {
           category: 'mobile frontend contribution',
@@ -2860,11 +3139,11 @@
       const navIndicator = document.getElementById('nav-indicator');
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
       const ambientLayers = [
-        { el: document.getElementById('ambient-hero-wrap'), scrollOrigin: 0, scrollRate: 0.045, scrollClamp: 100, pointerX: 18, pointerY: 14, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-mid-a-wrap'), scrollOrigin: 1450, scrollRate: -0.065, scrollClamp: 145, pointerX: -26, pointerY: 20, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-mid-b-wrap'), scrollOrigin: 2550, scrollRate: 0.055, scrollClamp: 130, pointerX: 28, pointerY: -18, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-mid-c-wrap'), scrollOrigin: 3650, scrollRate: -0.07, scrollClamp: 140, pointerX: -22, pointerY: -22, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-footer-wrap'), scrollOrigin: 4150, scrollRate: 0.04, scrollClamp: 90, pointerX: 18, pointerY: 16, curX: 0, curY: 0 }
+        { el: document.getElementById('ambient-hero-wrap'), scrollOrigin: 0, scrollRate: 0.05, scrollClamp: 110, pointerX: 26, pointerY: 20, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-mid-a-wrap'), scrollOrigin: 1450, scrollRate: -0.075, scrollClamp: 165, pointerX: -36, pointerY: 28, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-mid-b-wrap'), scrollOrigin: 2550, scrollRate: 0.065, scrollClamp: 150, pointerX: 38, pointerY: -24, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-mid-c-wrap'), scrollOrigin: 3650, scrollRate: -0.08, scrollClamp: 155, pointerX: -32, pointerY: -28, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-footer-wrap'), scrollOrigin: 4150, scrollRate: 0.045, scrollClamp: 100, pointerX: 24, pointerY: 22, curX: 0, curY: 0 }
       ];
       const resumeLink = document.getElementById('link-resume');
 
@@ -3146,6 +3425,32 @@
 
       scheduleAmbientParallax();
 
+      // Alive Expertise Bento Tiles: pointer-tracked specular sheen + tactile micro-tilt (O-06)
+      document.querySelectorAll('.bento-card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          if (prefersReducedMotion() || inspectorEnabled || !(finePointerQuery && finePointerQuery.matches)) return;
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const tiltY = ((px - 0.5) * 6.0).toFixed(2);
+          const tiltX = ((0.5 - py) * 6.0).toFixed(2);
+          card.classList.add('is-tilting');
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          card.style.setProperty('--lift-y', '-5px');
+          card.style.setProperty('--tilt-x', tiltX + 'deg');
+          card.style.setProperty('--tilt-y', tiltY + 'deg');
+        }, { passive: true });
+
+        card.addEventListener('pointerleave', function () {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--lift-y', '0px');
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        }, { passive: true });
+      });
+
       // Experience accordion smooth expand/collapse
       document.querySelectorAll('.exp-trigger').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -3237,19 +3542,57 @@
         renderModalTags(proj.tags);
       }
 
+      const modalDialog = modalBackdrop.querySelector('.project-modal');
+      const modalBackgroundRegions = [
+        document.querySelector('.preview-toolbar'),
+        document.querySelector('.preview-stage'),
+        dictionary
+      ];
+
+      function setBackgroundInert(isInert) {
+        modalBackgroundRegions.forEach(function (el) {
+          if (el) el.inert = isInert;
+        });
+      }
+
+      function getModalFocusables() {
+        return Array.from(
+          modalDialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+          return !el.hidden && el.offsetParent !== null;
+        });
+      }
+
       function openModal(index, trigger) {
         lastTriggerEl = trigger || null;
         renderModal(index);
         modalBackdrop.hidden = false;
+        setBackgroundInert(true);
         modalClose.focus();
       }
 
       function closeModal() {
         modalBackdrop.hidden = true;
+        setBackgroundInert(false);
         if (lastTriggerEl) {
           lastTriggerEl.focus();
         }
       }
+
+      modalBackdrop.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab' || modalBackdrop.hidden) return;
+        const focusables = getModalFocusables();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
 
       document.querySelectorAll('.project-card').forEach(function (card) {
         card.addEventListener('click', function () {
