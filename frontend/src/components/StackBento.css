@@ -1,0 +1,508 @@
+.stack-section {
+  max-width: var(--canvas-desktop);
+  margin: 0 auto;
+  padding: 56px var(--gutter-desktop) 56px;
+  scroll-margin-top: 90px;
+}
+
+.stack-heading {
+  --hero-ink: var(--ink-display-light);
+  --hero-lit-ink: var(--accent-500);
+  --hero-lit-halo: var(--accent-400);
+  position: relative;
+  display: inline-block;
+  color: var(--ink-display-light);
+  text-shadow: var(--shadow-heading-halo);
+}
+
+.bento-stack {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: visible;
+}
+
+.bento-row-1 {
+  display: grid;
+  grid-template-columns: 280fr 396fr 502fr;
+  gap: 20px;
+  min-height: 223px;
+  overflow: visible;
+}
+
+.bento-row-2 {
+  display: grid;
+  grid-template-columns: 696fr 502fr;
+  gap: 20px;
+  min-height: 381px;
+  overflow: visible;
+}
+
+.bento-card {
+  --mx: 50%;
+  --my: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift-y: 0px;
+  --card-scale: 1;
+  --drag-x: 0px;
+  --drag-y: 0px;
+  --inner-x: 0px;
+  --inner-y: 0px;
+  border-radius: 20px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+  transform: perspective(920px)
+    translate3d(var(--drag-x), calc(var(--lift-y) + var(--drag-y)), 0)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y))
+    scale(var(--card-scale));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 480ms var(--ease-spring-lively),
+    box-shadow 300ms var(--ease-apple),
+    border-color 260ms var(--ease-apple);
+}
+
+.bento-card.is-active {
+  z-index: 6;
+}
+
+.bento-card.is-dragging-puzzle {
+  z-index: 20;
+  cursor: grabbing;
+  box-shadow: var(--shadow-drag-lifted);
+  border-color: var(--hairline-specular);
+  transition:
+    box-shadow 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple);
+}
+
+.bento-card.is-springing-back {
+  z-index: 18;
+  transition: none;
+}
+
+.bento-card.is-pressed {
+  transition:
+    transform 160ms var(--ease-apple),
+    box-shadow 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple);
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  background: radial-gradient(380px circle at var(--mx) var(--my), var(--liquid-sheen-glass), transparent 66%);
+  transition: opacity 260ms var(--ease-apple);
+}
+
+.bento-cream::before,
+.bento-coral::before {
+  background: radial-gradient(380px circle at var(--mx) var(--my), var(--liquid-sheen-solid), transparent 66%);
+}
+
+.bento-card > * {
+  position: relative;
+  z-index: 1;
+  transform: translate3d(var(--inner-x), var(--inner-y), 0);
+  transition: transform 320ms var(--ease-spring-soft);
+}
+
+.bento-card.is-tilting > * {
+  transition: transform 95ms linear;
+}
+
+.bento-glass {
+  background: var(--surface-glass-bento);
+  border: 1px solid var(--hairline-strong);
+  color: var(--primary-50);
+}
+
+.bento-cream {
+  background: var(--primary-100);
+  border: 1px solid var(--hairline-light);
+  color: var(--primary-800);
+  box-shadow: var(--shadow-well-inset);
+}
+
+.bento-coral {
+  background: var(--accent-500);
+  border: 1px solid var(--hairline-light);
+  color: var(--primary-900);
+  box-shadow: var(--shadow-well-inset);
+}
+
+.bento-card:focus-visible,
+.cred-mini-card:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 3px;
+}
+
+@media (pointer: fine) {
+  .bento-card:hover {
+    z-index: 6;
+    box-shadow: var(--shadow-bento-hover);
+    border-color: var(--hairline-specular);
+  }
+
+  .bento-card.is-tilting {
+    transition:
+      transform 80ms linear,
+      box-shadow 260ms var(--ease-apple),
+      border-color 220ms var(--ease-apple);
+  }
+
+  .bento-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.stack-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+
+.bento-glass .stack-label {
+  color: var(--primary-100);
+}
+
+.bento-cream .stack-label {
+  color: var(--primary-700);
+}
+
+.bento-coral .stack-label {
+  color: var(--primary-800);
+}
+
+.stack-items {
+  margin: 18px 0 0;
+  font-size: clamp(22px, 1.9vw, 27px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+
+.stack-items-hero {
+  margin: 24px 0 0;
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-transform: lowercase;
+  max-width: 16ch;
+}
+
+/* Row 3: Steady iOS App-Folder container for 7 mini certificate cards (O-24) */
+.bento-folder {
+  border-radius: 26px;
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  overflow: visible;
+}
+
+.bento-wide-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bento-wide-heading {
+  margin: 0;
+  font-size: 33px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  color: var(--primary-50);
+}
+
+.bento-wide-meta {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: lowercase;
+  color: var(--primary-100);
+}
+
+.cred-folder-well {
+  border-radius: 20px;
+  background: var(--surface-folder-well);
+  border: 1px solid var(--hairline-light);
+  padding: 18px;
+  overflow: visible;
+}
+
+.cred-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  overflow: visible;
+}
+
+.cred-mini-card {
+  --mx: 50%;
+  --my: 50%;
+  --cred-scale: 1;
+  --cred-lift: 0px;
+  --cred-tx: 0deg;
+  --cred-ty: 0deg;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 136px;
+  padding: 14px 15px 15px;
+  border-radius: 18px;
+  background: var(--surface-cred-card);
+  border: 1px solid var(--hairline-specular);
+  box-shadow: var(--shadow-well-inset);
+  color: var(--primary-900);
+  text-decoration: none;
+  overflow: hidden;
+  transform: perspective(760px)
+    translate3d(0, var(--cred-lift), 0)
+    rotateX(var(--cred-tx))
+    rotateY(var(--cred-ty))
+    scale(var(--cred-scale));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 460ms var(--ease-spring-lively),
+    box-shadow 260ms var(--ease-apple),
+    border-color 220ms var(--ease-apple);
+}
+
+.cred-mini-card.is-active {
+  z-index: 6;
+}
+
+.cred-mini-card.is-tilting {
+  transition:
+    transform 80ms linear,
+    box-shadow 240ms var(--ease-apple),
+    border-color 200ms var(--ease-apple);
+}
+
+.cred-mini-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  background: radial-gradient(220px circle at var(--mx) var(--my), var(--liquid-sheen-solid), transparent 66%);
+  transition: opacity 220ms var(--ease-apple);
+}
+
+@media (pointer: fine) {
+  .cred-mini-card:hover {
+    z-index: 6;
+    box-shadow: var(--shadow-bento-hover);
+    border-color: var(--accent-400);
+  }
+
+  .cred-mini-card:hover::before {
+    opacity: 1;
+  }
+
+  .cred-mini-card:hover .cred-ext-arrow {
+    color: var(--accent-500);
+    transform: translate(2px, -2px);
+  }
+}
+
+.cred-mini-top,
+.cred-mini-body {
+  position: relative;
+  z-index: 1;
+}
+
+.cred-mini-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cred-squircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-50);
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+
+.cred-squircle svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.cred-squircle.issuer-cisco {
+  background: var(--surface-cred-squircle-cisco);
+}
+
+.cred-squircle.issuer-nasa {
+  background: var(--surface-cred-squircle-nasa);
+}
+
+.cred-squircle.issuer-datacamp {
+  background: var(--surface-cred-squircle-datacamp);
+}
+
+.cred-squircle.issuer-accenture {
+  background: var(--surface-cred-squircle-accenture);
+}
+
+.cred-ext-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-700);
+  flex-shrink: 0;
+  transition:
+    color 180ms var(--ease-apple),
+    transform 320ms var(--ease-spring-lively);
+}
+
+.cred-mini-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cred-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--primary-900);
+}
+
+.cred-meta {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--primary-700);
+}
+
+@media (max-width: 1080px) {
+  .cred-folder-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .stack-section {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .bento-row-1,
+  .bento-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stack-section {
+    padding: 36px var(--gutter-mobile);
+  }
+
+  .bento-row-1,
+  .bento-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .bento-card {
+    padding: 20px;
+  }
+
+  .bento-folder {
+    padding: 18px 16px 18px;
+  }
+
+  .cred-folder-well {
+    padding: 12px;
+  }
+
+  .cred-folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cred-mini-card {
+    min-height: 126px;
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .cred-title {
+    font-size: 13px;
+  }
+
+  .cred-meta {
+    font-size: 11px;
+  }
+
+  .bento-wide-heading {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card,
+  .bento-card::before,
+  .bento-card > *,
+  .cred-mini-card,
+  .cred-mini-card::before,
+  .cred-ext-arrow {
+    transition: none !important;
+  }
+
+  .bento-card,
+  .bento-card > *,
+  .cred-mini-card,
+  .cred-mini-card:hover .cred-ext-arrow {
+    transform: none !important;
+  }
+
+  .bento-card:hover::before,
+  .cred-mini-card:hover::before {
+    opacity: 0 !important;
+  }
+}

@@ -1,0 +1,141 @@
+.ambient-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-hd-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
+.ambient-hd-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  transform: none;
+  animation: none;
+}
+
+.ambient-caustic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: soft-light;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.ambient-caustic-hero {
+  background: var(--caustic-hero);
+  animation: spotlight-shift 14s ease-in-out infinite;
+}
+
+.ambient-caustic-projects {
+  background: var(--caustic-projects);
+  animation: light-orbit 16s ease-in-out infinite;
+}
+
+.ambient-caustic-expertise {
+  background: var(--caustic-expertise);
+  animation: caustic-drift 18s ease-in-out infinite;
+}
+
+.ambient-caustic-footer {
+  background: var(--caustic-footer);
+  animation: sunrise-shimmer 15s ease-in-out infinite;
+}
+
+.ambient-mobile-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  background: var(--surface-mobile-scrim);
+}
+
+@keyframes spotlight-shift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  45% {
+    transform: translate3d(2.4%, 1.2%, 0) scale(1.04);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(-2.2%, -0.8%, 0) scale(0.97);
+    opacity: 0.62;
+  }
+}
+
+@keyframes light-orbit {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.68;
+  }
+  35% {
+    transform: translate3d(-3.2%, 1.8%, 0) scale(1.06);
+    opacity: 0.98;
+  }
+  70% {
+    transform: translate3d(2.6%, -2.0%, 0) scale(0.96);
+    opacity: 0.58;
+  }
+}
+
+@keyframes caustic-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.66;
+  }
+  40% {
+    transform: translate3d(3.0%, -1.8%, 0) scale(1.05);
+    opacity: 0.96;
+  }
+  75% {
+    transform: translate3d(-2.5%, 2.2%, 0) scale(0.96);
+    opacity: 0.56;
+  }
+}
+
+@keyframes sunrise-shimmer {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.70;
+  }
+  50% {
+    transform: translate3d(-2.0%, -1.4%, 0) scale(1.05);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .ambient-mobile-scrim {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-hd-img {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .ambient-caustic {
+    animation: none !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}

@@ -1,0 +1,163 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--primary-900);
+  color: var(--primary-50);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.landing-page {
+  position: relative;
+  width: 100%;
+  min-height: 4711px;
+  background-color: var(--primary-900);
+  color: var(--primary-50);
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 85px;
+  will-change: transform;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(34px, 3.33vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  color: var(--primary-50);
+}
+
+/* Shared iOS Liquid Glass material (single backdrop-filter surface rule) */
+.frosted-glass {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--shadow-liquid-glass);
+}
+
+.coral-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: var(--accent-500);
+  color: var(--primary-900);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: lowercase;
+}
+
+/* Subtle screen-reader & live toast status readout */
+.status-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 960;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface-toast);
+  border: 1px solid var(--hairline-strong);
+  color: var(--primary-50);
+  font-size: 13px;
+  line-height: 1.3;
+  box-shadow: var(--shadow-nav-stuck);
+  pointer-events: none;
+}
+
+.status-toast:empty {
+  display: none;
+}
+
+/* Scroll reveal (visible at rest without JS; tracked via data-revealed so React className updates never reset it) */
+@media (scripting: enabled) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 680ms var(--ease-apple) var(--delay, 0ms),
+      transform 680ms var(--ease-apple) var(--delay, 0ms);
+  }
+
+  .js .reveal[data-revealed='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Unified :focus-visible ring across all interactive elements */
+.nav-link:focus-visible,
+.hero-cta:focus-visible,
+.contact-email:focus-visible,
+.project-card:focus-visible,
+.exp-trigger:focus-visible,
+.footer-bracket-link:focus-visible,
+.modal-close:focus-visible,
+.modal-ext-link:focus-visible,
+.modal-repo-link:focus-visible,
+.modal-step-btn:focus-visible,
+.modal-more-btn:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .landing-page {
+    min-height: 0;
+  }
+
+  .landing-content {
+    padding-top: 24px;
+  }
+}
+
+@media (pointer: coarse) {
+  .nav-link,
+  .contact-email,
+  .footer-bracket-link,
+  .modal-close,
+  .modal-ext-link,
+  .modal-repo-link,
+  .modal-more-btn {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

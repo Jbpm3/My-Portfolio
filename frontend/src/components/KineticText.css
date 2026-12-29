@@ -1,0 +1,33 @@
+.kinetic-text {
+  display: inline-block;
+  cursor: default;
+}
+
+.kinetic-char {
+  --lit: 0;
+  --char-y: 0px;
+  --char-s: 1;
+  --char-r: 0deg;
+  display: inline-block;
+  will-change: transform;
+  color: color-mix(
+    in srgb,
+    var(--hero-lit-ink, var(--accent-500)) calc(var(--lit) * 100%),
+    var(--hero-ink, currentColor)
+  );
+  text-shadow: 0 0 22px
+    color-mix(in srgb, var(--hero-lit-halo, var(--accent-400)) calc(var(--lit) * 44%), transparent);
+  transform: translate3d(0, var(--char-y), 0) scale(var(--char-s)) rotate(var(--char-r));
+  transform-origin: center 75%;
+  transition:
+    transform 440ms var(--ease-spring-lively),
+    color 150ms var(--ease-apple),
+    text-shadow 180ms var(--ease-apple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-char {
+    transition: none !important;
+    transform: none !important;
+  }
+}
