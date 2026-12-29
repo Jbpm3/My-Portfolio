@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Desktop - 01 (1:1 Mockup) — Josh Bernard Magsipoc</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fa8072'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <script>
+    document.documentElement.classList.add('js');
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('is-embed');
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Aspekta';
+      src: url('https://cdn.jsdelivr.net/gh/ivodolenc/aspekta@main/packages/fonts/variable/AspektaVF.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      /* Extracted Figma color tokens (43:1063 / 4:19466 / 1743:1062) */
+      --primary-50: #f4f0ea;
+      --primary-100: #e9e2d3;
+      --primary-200: #d1c5af;
+      --primary-300: #b4aa97;
+      --primary-600: #635e52;
+      --primary-700: #4b463d;
+      --primary-800: #333029;
+      --primary-900: #1d1b17;
+      --accent-200: #fdcfcc;
+      --accent-300: #fbb5af;
+      --accent-400: #fb9d94;
+      --accent-500: #fa8072;
+
+      /* Translucent Figma & iOS Liquid Glass surface & border tokens */
+      --surface-projects: rgba(251, 157, 148, 0.20);
+      --surface-projects-glass: linear-gradient(160deg, rgba(251, 157, 148, 0.25) 0%, rgba(251, 157, 148, 0.14) 55%, rgba(29, 27, 23, 0.24) 100%);
+      --surface-glass-cream: rgba(233, 226, 211, 0.20);
+      --surface-glass-bento: linear-gradient(160deg, rgba(244, 240, 234, 0.22) 0%, rgba(233, 226, 211, 0.12) 38%, rgba(29, 27, 23, 0.48) 100%);
+      --surface-exp-drawer-start: rgba(180, 170, 151, 0.20);
+      --surface-exp-drawer-end: rgba(78, 74, 65, 0.20);
+      --surface-exp-liquid: linear-gradient(180deg, rgba(196, 186, 168, 0.24) 0%, rgba(62, 58, 50, 0.34) 100%);
+      --hairline-light: rgba(244, 240, 234, 0.16);
+      --hairline-strong: rgba(244, 240, 234, 0.28);
+      --hairline-specular: rgba(244, 240, 234, 0.38);
+      --liquid-sheen-glass: rgba(244, 240, 234, 0.22);
+      --liquid-sheen-solid: rgba(255, 252, 247, 0.30);
+
+      /* Shadows */
+      --shadow-nav: inset 0 1px 0 rgba(244, 240, 234, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 12px 24px rgba(0, 0, 0, 0.16);
+      --shadow-nav-stuck: inset 0 1px 0 rgba(244, 240, 234, 0.34), inset 0 -1px 0 rgba(0, 0, 0, 0.34), 0 16px 38px rgba(0, 0, 0, 0.38);
+      --shadow-liquid-pill: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 10px rgba(0, 0, 0, 0.20);
+      --shadow-liquid-glass: inset 0 1px 0 rgba(244, 240, 234, 0.30), inset 0 -1px 0 rgba(29, 27, 23, 0.26), 0 18px 42px rgba(0, 0, 0, 0.28);
+      --shadow-bento-hover: inset 0 1px 0 rgba(244, 240, 234, 0.44), 0 24px 52px rgba(0, 0, 0, 0.38);
+      --shadow-well-inset: inset 0 1px 0 rgba(255, 255, 255, 0.44), inset 0 -1px 0 rgba(51, 48, 41, 0.16);
+      --shadow-cta: 0 2px 21.6px 2px rgba(0, 0, 0, 0.25);
+      --shadow-cta-hover: 0 10px 28px 2px rgba(0, 0, 0, 0.32);
+      --shadow-card: 0 20px 44px rgba(0, 0, 0, 0.28);
+      --shadow-card-hover: 0 28px 60px rgba(0, 0, 0, 0.42);
+      --shadow-panel: inset 0 1px 0 rgba(244, 240, 234, 0.30), 0 24px 64px rgba(0, 0, 0, 0.54);
+
+      /* Showcase & modal derived tokens (zero raw hex/rgba below :root) */
+      --stage-backdrop: #12110e;
+      --surface-nav-glass: linear-gradient(180deg, rgba(64, 60, 52, 0.72) 0%, rgba(41, 38, 32, 0.84) 100%);
+      --surface-nav-stuck: linear-gradient(180deg, rgba(58, 54, 46, 0.80) 0%, rgba(33, 30, 25, 0.90) 100%);
+      --surface-tile-1: linear-gradient(155deg, #4b463d 0%, #333029 52%, #1d1b17 100%);
+      --surface-tile-2: linear-gradient(155deg, #635e52 0%, #333029 60%, #1d1b17 100%);
+      --surface-tile-3: linear-gradient(155deg, #4b463d 0%, #2a2721 55%, #1d1b17 100%);
+      --surface-tile-4: linear-gradient(155deg, #574b43 0%, #333029 58%, #1d1b17 100%);
+      --surface-tile-glow: radial-gradient(circle at 50% 18%, rgba(250, 128, 114, 0.30) 0%, transparent 66%);
+      --surface-device-bezel: #171512;
+      --surface-device-screen: #f4f0ea;
+      --surface-device-dark: #25231e;
+      --surface-device-card: #e9e2d3;
+      --surface-modal-scrim: rgba(18, 17, 14, 0.76);
+      --surface-modal: linear-gradient(165deg, rgba(74, 58, 54, 0.86) 0%, rgba(44, 34, 31, 0.92) 100%);
+      --surface-modal-nav: rgba(251, 157, 148, 0.14);
+      --surface-modal-nav-hover: rgba(251, 157, 148, 0.22);
+
+      /* Haptic Touch press-and-hold & HD dynamic background caustic tokens */
+      --surface-haptic-wash: linear-gradient(180deg, rgba(253, 207, 204, 0.78) 0%, rgba(250, 128, 114, 0.56) 46%, rgba(251, 157, 148, 0.34) 100%);
+      --haptic-crest: rgba(255, 248, 244, 0.88);
+      --shadow-haptic-crest: inset 0 2px 12px rgba(255, 252, 247, 0.68), 0 -4px 18px rgba(244, 240, 234, 0.28);
+      --caustic-hero: radial-gradient(ellipse 68% 15% at 50% 8%, rgba(255, 248, 240, 0.34) 0%, rgba(251, 157, 148, 0.14) 48%, transparent 74%);
+      --caustic-projects: radial-gradient(ellipse 52% 20% at 84% 33%, rgba(251, 181, 175, 0.34) 0%, rgba(250, 128, 114, 0.12) 48%, transparent 74%);
+      --caustic-expertise: radial-gradient(ellipse 52% 20% at 14% 62%, rgba(253, 207, 204, 0.30) 0%, rgba(233, 226, 211, 0.10) 48%, transparent 74%);
+      --caustic-footer: radial-gradient(ellipse 72% 16% at 50% 94%, rgba(251, 157, 148, 0.32) 0%, rgba(253, 207, 204, 0.16) 46%, transparent 74%);
+      --surface-mobile-scrim: linear-gradient(180deg, transparent 0px, transparent 445px, rgba(29, 27, 23, 0.90) 575px, rgba(29, 27, 23, 0.74) 87%, transparent 94.5%);
+
+      /* Preview chrome derived tokens */
+      --surface-chrome: rgba(29, 27, 23, 0.94);
+      --surface-chrome-border: rgba(233, 226, 211, 0.16);
+      --surface-chrome-control: rgba(233, 226, 211, 0.08);
+      --surface-chrome-control-hover: rgba(233, 226, 211, 0.16);
+      --surface-inspector: rgba(29, 27, 23, 0.97);
+      --outline-inspect: rgba(250, 128, 114, 0.90);
+      --outline-inspect-fill: rgba(250, 128, 114, 0.12);
+
+      /* Typography & timing */
+      --font-sans: 'Aspekta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+      --ease-spring-soft: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+      /* Layout metrics */
+      --canvas-desktop: 1440px;
+      --canvas-mobile: 375px;
+      --content-max: 1216px;
+      --gutter-desktop: 112px;
+      --gutter-mobile: 20px;
+      --toolbar-height: 52px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--stage-backdrop);
+      color: var(--primary-50);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .is-embed .preview-toolbar {
+      display: none !important;
+    }
+
+    .is-embed .preview-stage {
+      padding: 0 !important;
+      min-height: 0 !important;
+    }
+
+    .is-embed .preview-frame {
+      max-width: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      margin-top: 0 !important;
+    }
+
+    .is-embed .nav-sticky-shell {
+      top: 16px !important;
+    }
+
+    .before-embed {
+      width: 100%;
+      height: calc(100vh - var(--toolbar-height) - 36px);
+      min-height: 820px;
+      border: 0;
+      display: block;
+      background: var(--primary-900);
+    }
+
+    .before-embed[hidden],
+    .landing-page[hidden] {
+      display: none;
+    }
+
+    /* =====================================================================
+       Preview Chrome (Sticky Toolbar, Stage, Dictionary, Inspector Tooltip)
+       ===================================================================== */
+    .preview-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      min-height: var(--toolbar-height);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 8px 16px;
+      background: var(--surface-chrome);
+      border-bottom: 1px solid var(--surface-chrome-border);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary-50);
+      margin-right: 4px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-chrome-control);
+      border: 1px solid var(--surface-chrome-border);
+      gap: 2px;
+    }
+
+    .tool-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--primary-100);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      min-height: 30px;
+      min-width: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ease-apple), color 150ms var(--ease-apple), border-color 150ms var(--ease-apple);
+    }
+
+    .tool-btn:hover {
+      background: var(--surface-chrome-control-hover);
+      color: var(--primary-50);
+    }
+
+    .tool-btn[aria-pressed='true'] {
+      background: var(--primary-100);
+      color: var(--primary-900);
+    }
+
+    .tool-btn.outline {
+      border-color: var(--surface-chrome-border);
+      background: var(--surface-chrome-control);
+    }
+
+    .tool-btn.outline[aria-pressed='true'] {
+      background: var(--accent-500);
+      border-color: var(--accent-500);
+      color: var(--primary-900);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      opacity: 0.8;
+    }
+
+    .copy-status {
+      font-size: 12px;
+      color: var(--accent-200);
+    }
+
+    .preview-stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 16px 48px;
+      min-height: calc(100vh - var(--toolbar-height));
+    }
+
+    @media (max-width: 1472px) {
+      .preview-stage {
+        padding: 0 0 48px;
+      }
+
+      .preview-frame:not(.is-mobile) {
+        border-radius: 0;
+      }
+    }
+
+    .preview-frame {
+      position: relative;
+      width: 100%;
+      max-width: var(--canvas-desktop);
+      border-radius: 18px;
+      box-shadow: var(--shadow-panel);
+      transition: max-width 280ms var(--ease-apple);
+      overflow: clip;
+    }
+
+    .preview-frame.is-mobile {
+      max-width: var(--canvas-mobile);
+      border-radius: 30px;
+      margin-top: 16px;
+    }
+
+    /* Unified :focus-visible ring across all interactive elements */
+    .tool-btn:focus-visible,
+    .nav-link:focus-visible,
+    .hero-cta:focus-visible,
+    .contact-email:focus-visible,
+    .project-card:focus-visible,
+    .exp-trigger:focus-visible,
+    .footer-bracket-link:focus-visible,
+    .modal-close:focus-visible,
+    .modal-ext-link:focus-visible,
+    .modal-repo-link:focus-visible,
+    .modal-step-btn:focus-visible,
+    .modal-more-btn:focus-visible,
+    .dict-item:focus-visible {
+      outline: 2px solid var(--accent-500);
+      outline-offset: 3px;
+    }
+
+    /* =====================================================================
+       Component Dictionary Drawer & Deep-Hover Inspector
+       ===================================================================== */
+    .dictionary-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 920;
+      width: min(390px, calc(100vw - 32px));
+      max-height: min(64vh, 540px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-inspector);
+      border: 1px solid var(--surface-chrome-border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
+    }
+
+    .dictionary-drawer[hidden] {
+      display: none;
+    }
+
+    .dictionary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--surface-chrome-border);
+    }
+
+    .dictionary-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-50);
+    }
+
+    .dictionary-list {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dict-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--primary-100);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: var(--font-sans);
+    }
+
+    .dict-item:hover {
+      background: var(--surface-chrome-control-hover);
+      border-color: var(--surface-chrome-border);
+    }
+
+    .dict-item-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-300);
+    }
+
+    .dict-item-file {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--primary-300);
+    }
+
+    .dict-item-desc {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--primary-100);
+    }
+
+    .inspector-active [data-part] {
+      cursor: crosshair;
+    }
+
+    .inspect-highlight {
+      outline: 2px dashed var(--outline-inspect) !important;
+      outline-offset: -2px;
+      box-shadow: inset 0 0 0 9999px var(--outline-inspect-fill);
+    }
+
+    .inspector-tooltip {
+      position: fixed;
+      z-index: 999;
+      pointer-events: none;
+      max-width: 320px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-inspector);
+      border: 1px solid var(--outline-inspect);
+      box-shadow: var(--shadow-panel);
+      color: var(--primary-50);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .inspector-tooltip[hidden] {
+      display: none;
+    }
+
+    .tip-part {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-300);
+      margin-bottom: 2px;
+    }
+
+    .tip-file {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--primary-300);
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    .tip-desc {
+      font-size: 12px;
+      color: var(--primary-100);
+      margin-bottom: 6px;
+    }
+
+    .tip-hint {
+      font-size: 11px;
+      color: var(--primary-200);
+    }
+
+    /* =====================================================================
+       0. Continuous Dynamic HD Atmospheric Background (preview/assets/bg-hd.jpg)
+       ===================================================================== */
+    .landing-page {
+      position: relative;
+      width: 100%;
+      min-height: 4711px;
+      background-color: var(--primary-900);
+      color: var(--primary-50);
+      isolation: isolate;
+      overflow-x: clip;
+    }
+
+    .ambient-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-hd-parallax {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: none;
+    }
+
+    .ambient-hd-img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      transform: none;
+      animation: none;
+    }
+
+    .ambient-caustic {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: soft-light;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .ambient-caustic-hero {
+      background: var(--caustic-hero);
+      animation: spotlight-shift 14s ease-in-out infinite;
+    }
+
+    .ambient-caustic-projects {
+      background: var(--caustic-projects);
+      animation: light-orbit 16s ease-in-out infinite;
+    }
+
+    .ambient-caustic-expertise {
+      background: var(--caustic-expertise);
+      animation: caustic-drift 18s ease-in-out infinite;
+    }
+
+    .ambient-caustic-footer {
+      background: var(--caustic-footer);
+      animation: sunrise-shimmer 15s ease-in-out infinite;
+    }
+
+    .ambient-mobile-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background: var(--surface-mobile-scrim);
+    }
+
+    .landing-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 85px;
+    }
+
+    @keyframes spotlight-shift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+      45% { transform: translate3d(2.4%, 1.2%, 0) scale(1.04); opacity: 1; }
+      75% { transform: translate3d(-2.2%, -0.8%, 0) scale(0.97); opacity: 0.62; }
+    }
+
+    @keyframes light-orbit {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.68; }
+      35% { transform: translate3d(-3.2%, 1.8%, 0) scale(1.06); opacity: 0.98; }
+      70% { transform: translate3d(2.6%, -2.0%, 0) scale(0.96); opacity: 0.58; }
+    }
+
+    @keyframes caustic-drift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.66; }
+      40% { transform: translate3d(3.0%, -1.8%, 0) scale(1.05); opacity: 0.96; }
+      75% { transform: translate3d(-2.5%, 2.2%, 0) scale(0.96); opacity: 0.56; }
+    }
+
+    @keyframes sunrise-shimmer {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.70; }
+      50% { transform: translate3d(-2.0%, -1.4%, 0) scale(1.05); opacity: 1; }
+    }
+
+    /* Shared iOS Liquid Glass material (single backdrop-filter surface rule) */
+    .frosted-glass {
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: var(--shadow-liquid-glass);
+    }
+
+    /* Apple-like scroll reveal (visible at rest without JS) */
+    @media (scripting: enabled) {
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 680ms var(--ease-apple) var(--delay, 0ms),
+          transform 680ms var(--ease-apple) var(--delay, 0ms);
+      }
+
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       1. Sticky Floating Pill Navigation (1743:997 / 1743:831) & Hero (#home)
+       ===================================================================== */
+    .nav-sticky-shell {
+      position: sticky;
+      top: calc(var(--toolbar-height) + 16px);
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      padding: 0 var(--gutter-desktop);
+      pointer-events: none;
+    }
+
+    .pill-nav {
+      pointer-events: auto;
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      width: 430px;
+      max-width: 100%;
+      height: 56px;
+      padding: 7px 8px;
+      border-radius: 80px;
+      background: var(--surface-nav-glass);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-nav);
+      transition:
+        background 240ms var(--ease-apple),
+        border-color 240ms var(--ease-apple),
+        box-shadow 240ms var(--ease-apple);
+    }
+
+    .pill-nav.is-stuck {
+      background: var(--surface-nav-stuck);
+      border-color: var(--hairline-specular);
+      box-shadow: var(--shadow-nav-stuck);
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 6.5px;
+      left: 0;
+      height: 41px;
+      width: calc((100% - 16px) / 4);
+      border-radius: 80px;
+      background: var(--primary-100);
+      box-shadow: var(--shadow-liquid-pill);
+      transform: translate3d(8px, 0, 0);
+      transform-origin: center;
+      will-change: transform, width;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      z-index: 1;
+      height: 41px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      text-transform: lowercase;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--primary-100);
+      border-radius: 80px;
+      transition: color 180ms var(--ease-apple), transform 140ms var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .nav-link:active {
+      transform: scale(0.96);
+    }
+
+    .nav-link:hover {
+      color: var(--primary-50);
+    }
+
+    .nav-link[aria-current='page'] {
+      color: var(--primary-800);
+      font-weight: 500;
+    }
+
+    .hero-section {
+      max-width: var(--canvas-desktop);
+      margin: 0 auto;
+      padding: 62px var(--gutter-desktop) 76px;
+    }
+
+    .section-inner {
+      width: 100%;
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+
+    .hero-section .section-inner {
+      container-type: inline-size;
+    }
+
+    .hero-heading {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-size: clamp(48px, 17.2cqi, 211.5px);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      color: var(--primary-700);
+    }
+
+    .hero-line-top {
+      display: block;
+      white-space: nowrap;
+      margin-left: 0.063em;
+    }
+
+    .hero-line-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+
+    .hero-line-bottom {
+      display: block;
+      white-space: nowrap;
+      margin-left: -0.048em;
+    }
+
+    /* Scroll Down CTA (1743:1043 — 248x76px coral pill, centered on magsipoc x-height midline) */
+    .hero-cta {
+      --cta-y: clamp(12px, 2.16cqi, 26px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: clamp(188px, 20.4cqi, 248px);
+      height: clamp(58px, 6.25cqi, 76px);
+      padding: 0 clamp(22px, 2.6cqi, 32px);
+      border-radius: 999px;
+      background: var(--accent-500);
+      color: var(--primary-800);
+      box-shadow: var(--shadow-cta);
+      text-decoration: none;
+      text-transform: lowercase;
+      font-size: clamp(18px, 2.13cqi, 26px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transform: translateY(var(--cta-y));
+      transition:
+        transform 220ms var(--ease-apple),
+        background-color 220ms var(--ease-apple),
+        box-shadow 220ms var(--ease-apple);
+    }
+
+    .hero-cta:hover {
+      background: var(--accent-400);
+      transform: translateY(calc(var(--cta-y) + 3px));
+      box-shadow: var(--shadow-cta-hover);
+    }
+
+    .hero-cta:active {
+      transform: translateY(calc(var(--cta-y) + 2px)) scale(0.975);
+    }
+
+    .hero-cta svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-apple);
+    }
+
+    .hero-cta:hover svg {
+      transform: translateY(3px);
+    }
+
+    /* Work Title (1703:236 — exact Figma coral var(--accent-500), 20px top margin) */
+    .hero-role {
+      margin: 20px 0 0;
+      font-size: clamp(22px, 2.6cqi, 32px);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+      color: var(--accent-500);
+    }
+
+    /* Contact & Intro Row (43:1074 — tight 28px margin-top per Figma 1:1) */
+    .hero-meta-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px 48px;
+      flex-wrap: wrap;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-label {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+      color: var(--primary-800);
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--primary-800);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease-apple), color 180ms var(--ease-apple);
+    }
+
+    .contact-email:hover {
+      color: var(--primary-900);
+      border-bottom-color: var(--primary-800);
+    }
+
+    .intro-bio {
+      margin: 0;
+      max-width: 447px;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--primary-800);
+    }
+
+    /* =====================================================================
+       2. Projects Section (#projects, y=908..2333)
+       ===================================================================== */
+    .projects-section {
+      max-width: var(--canvas-desktop);
+      margin: 0 auto;
+      padding: 64px var(--gutter-desktop) 56px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(34px, 3.33vw, 48px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      color: var(--primary-50);
+    }
+
+    .projects-subtitle {
+      margin: 14px 0 0;
+      max-width: 392px;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--primary-50);
+    }
+
+    .projects-showcase {
+      margin-top: 48px;
+      width: 100%;
+      border-radius: 88px;
+      padding: 72px;
+      background: var(--surface-projects-glass);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 70px;
+    }
+
+    .project-card {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      text-align: center;
+      color: var(--primary-50);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-y;
+    }
+
+    .project-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 60px;
+      overflow: hidden;
+      border: 1px solid var(--hairline-light);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 28px 34px 0;
+      transition:
+        transform 360ms var(--ease-apple),
+        box-shadow 360ms var(--ease-apple),
+        border-color 360ms var(--ease-apple);
+    }
+
+    .project-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--surface-tile-glow);
+      pointer-events: none;
+    }
+
+    .haptic-wash {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .haptic-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-haptic-wash);
+      border-top: 2px solid var(--haptic-crest);
+      box-shadow: var(--shadow-haptic-crest);
+      transform-origin: bottom center;
+      transform: scaleY(var(--hold-p, 0));
+      opacity: var(--hold-vis, 0);
+      will-change: transform, opacity;
+    }
+
+    .project-card.is-draining .haptic-fill {
+      transition: transform 280ms var(--ease-apple), opacity 240ms var(--ease-apple);
+    }
+
+    .project-stage.tone-1 { background: var(--surface-tile-1); }
+    .project-stage.tone-2 { background: var(--surface-tile-2); }
+    .project-stage.tone-3 { background: var(--surface-tile-3); }
+    .project-stage.tone-4 { background: var(--surface-tile-4); }
+
+    .project-card:hover .project-stage {
+      transform: scale(1.015) translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--hairline-specular);
+    }
+
+    .project-card.is-holding .project-stage {
+      transform: scale(0.975);
+      border-color: var(--hairline-specular);
+      box-shadow: var(--shadow-card);
+      transition: transform 180ms var(--ease-apple), border-color 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple);
+    }
+
+    .project-card.is-popped .project-stage {
+      transform: scale(1.03);
+      transition: transform 160ms var(--ease-spring);
+    }
+
+    /* Vector device showcase anchored to bottom edge of 60px tile (~86% portrait silhouette) */
+    .device-svg {
+      position: relative;
+      z-index: 1;
+      width: 82%;
+      max-height: 92%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(var(--shadow-nav-stuck));
+      transition: transform 360ms var(--ease-apple);
+    }
+
+    .project-card:hover .device-svg {
+      transform: translateY(-5px);
+    }
+
+    .project-caption {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+      color: var(--primary-50);
+    }
+
+    /* =====================================================================
+       3. Expertise Bento Grid (#about, y=2408..3422)
+       ===================================================================== */
+    .expertise-section {
+      max-width: var(--canvas-desktop);
+      margin: 0 auto;
+      padding: 56px var(--gutter-desktop) 56px;
+      scroll-margin-top: 90px;
+    }
+
+    .bento-stack {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bento-row-1 {
+      display: grid;
+      grid-template-columns: 280fr 396fr 502fr;
+      gap: 20px;
+      min-height: 223px;
+    }
+
+    .bento-row-2 {
+      display: grid;
+      grid-template-columns: 696fr 502fr;
+      gap: 20px;
+      min-height: 381px;
+    }
+
+    .bento-card {
+      --mx: 50%;
+      --my: 50%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --lift-y: 0px;
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transform: perspective(920px) translate3d(0, var(--lift-y), 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        transform 420ms var(--ease-spring-soft),
+        box-shadow 300ms var(--ease-apple),
+        border-color 260ms var(--ease-apple);
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), var(--liquid-sheen-glass), transparent 68%);
+      transition: opacity 280ms var(--ease-apple);
+    }
+
+    .bento-cream::before,
+    .bento-coral::before {
+      background: radial-gradient(360px circle at var(--mx) var(--my), var(--liquid-sheen-solid), transparent 68%);
+    }
+
+    .bento-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bento-glass {
+      background: var(--surface-glass-bento);
+      border: 1px solid var(--hairline-strong);
+      color: var(--primary-50);
+    }
+
+    .bento-cream {
+      background: var(--primary-100);
+      border: 1px solid var(--hairline-light);
+      color: var(--primary-800);
+      box-shadow: var(--shadow-well-inset);
+    }
+
+    .bento-coral {
+      background: var(--accent-500);
+      border: 1px solid var(--hairline-light);
+      color: var(--primary-900);
+      box-shadow: var(--shadow-well-inset);
+    }
+
+    @media (pointer: fine) {
+      .bento-card:hover {
+        box-shadow: var(--shadow-bento-hover);
+        border-color: var(--hairline-specular);
+      }
+
+      .bento-card.is-tilting {
+        transition:
+          transform 85ms linear,
+          box-shadow 260ms var(--ease-apple),
+          border-color 220ms var(--ease-apple);
+      }
+
+      .bento-card:hover::before {
+        opacity: 1;
+      }
+
+      .bento-card:active {
+        transform: perspective(920px) translate3d(0, -1px, 0) scale(0.985);
+      }
+    }
+
+    .bento-card-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+    }
+
+    .bento-card-title.lg {
+      font-size: 32px;
+    }
+
+    .bento-card-copy {
+      margin: 10px 0 0;
+      font-size: 16px;
+      line-height: 1.45;
+      max-width: 48ch;
+    }
+
+    .bento-diagram {
+      margin: 18px 0;
+      padding: 14px 0;
+      border-top: 1px solid var(--primary-800);
+      border-bottom: 1px solid var(--primary-800);
+      color: var(--primary-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .bento-diagram-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Row 3 full-width card (frame 6 — h=276px) */
+    .bento-row-3 {
+      min-height: 276px;
+      padding: 20px 24px 24px;
+      gap: 16px;
+    }
+
+    .bento-wide-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bento-wide-heading {
+      margin: 0;
+      font-size: 33px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+      color: var(--primary-50);
+    }
+
+    .bento-wide-meta {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 400;
+      text-transform: lowercase;
+      color: var(--primary-50);
+    }
+
+    .bento-wide-well {
+      min-height: 179px;
+      border-radius: 14px;
+      background: var(--primary-200);
+      color: var(--primary-800);
+      box-shadow: var(--shadow-well-inset);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 28px;
+      align-content: center;
+    }
+
+    .stack-col-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: lowercase;
+      color: var(--primary-900);
+    }
+
+    .stack-col-list {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--primary-800);
+      text-transform: lowercase;
+    }
+
+    /* =====================================================================
+       4. Experience Accordion (y=3498..3872)
+       ===================================================================== */
+    .experience-section {
+      max-width: var(--canvas-desktop);
+      margin: 0 auto;
+      padding: 56px var(--gutter-desktop) 56px;
+    }
+
+    .experience-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .exp-item {
+      border-radius: 21px;
+      background: var(--surface-exp-liquid);
+      border: 1px solid var(--hairline-strong);
+      overflow: hidden;
+    }
+
+    .exp-trigger {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      min-height: 92px;
+      border-radius: 21px;
+      background: var(--primary-600);
+      color: var(--primary-50);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-well-inset);
+      transition: background-color 200ms var(--ease-apple), transform 140ms var(--ease-apple);
+    }
+
+    .exp-trigger:hover {
+      background: var(--primary-700);
+    }
+
+    .exp-trigger:active {
+      transform: scale(0.99);
+    }
+
+    .exp-identity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .exp-badge-mark {
+      width: 60px;
+      height: 62px;
+      border-radius: 3px;
+      background: var(--accent-500);
+      flex-shrink: 0;
+    }
+
+    .exp-org {
+      display: block;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+      color: var(--primary-50);
+    }
+
+    .exp-role {
+      display: block;
+      margin-top: 2px;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 1.2;
+      text-transform: lowercase;
+      color: var(--primary-100);
+    }
+
+    .exp-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .exp-dates-loc {
+      text-align: left;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 1.22;
+      color: var(--primary-50);
+    }
+
+    .exp-loc {
+      display: block;
+      text-transform: lowercase;
+      color: var(--primary-100);
+    }
+
+    .exp-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--primary-50);
+      flex-shrink: 0;
+    }
+
+    .exp-icon .plus-v {
+      transition: transform 260ms var(--ease-apple), opacity 220ms var(--ease-apple);
+      transform-origin: 12px 12px;
+    }
+
+    .exp-trigger[aria-expanded='true'] .exp-icon .plus-v {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+
+    .exp-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 340ms var(--ease-apple),
+        opacity 260ms var(--ease-apple);
+    }
+
+    .exp-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .exp-panel-inner {
+      overflow: hidden;
+    }
+
+    .exp-panel-body {
+      padding: 24px 28px 26px;
+    }
+
+    .exp-summary {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--primary-50);
+      max-width: 78ch;
+    }
+
+    .exp-tags {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .coral-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: var(--accent-500);
+      color: var(--primary-900);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-transform: lowercase;
+    }
+
+    /* =====================================================================
+       5. Get in Touch Sunrise Footer (#contact, y=4149..4594)
+       ===================================================================== */
+    .footer-section {
+      max-width: var(--canvas-desktop);
+      margin: 0 auto;
+      padding: 240px var(--gutter-desktop) 84px;
+      text-align: center;
+      scroll-margin-top: 90px;
+    }
+
+    .footer-headline {
+      margin: 0;
+      font-size: clamp(54px, 11.11vw, 160px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      color: var(--primary-800);
+    }
+
+    .footer-links {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
+      font-size: clamp(18px, 2.5vw, 36px);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--primary-900);
+    }
+
+    .footer-bracket-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--primary-900);
+      text-decoration: none;
+      text-transform: lowercase;
+      border-radius: 8px;
+      transition: color 180ms var(--ease-apple);
+    }
+
+    .footer-bracket-link:hover {
+      color: var(--primary-600);
+    }
+
+    .footer-slash {
+      color: var(--primary-800);
+      user-select: none;
+    }
+
+    .footer-copyright {
+      margin: 150px 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: -0.01em;
+      color: var(--primary-800);
+    }
+
+    /* =====================================================================
+       Project Detail Modal (1:1 modeled on project frame-1 1809:353)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: var(--surface-modal-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .project-modal {
+      position: relative;
+      width: min(1040px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      border-radius: 52px;
+      background: var(--surface-modal);
+      border: 1px solid var(--hairline-specular);
+      box-shadow: var(--shadow-panel);
+      padding: 44px 52px 48px;
+      color: var(--primary-50);
+    }
+
+    .modal-top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .modal-category {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: lowercase;
+      color: var(--primary-200);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: clamp(30px, 3.3vw, 48px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      color: var(--primary-50);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .modal-ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--primary-50);
+      text-decoration: none;
+      text-transform: lowercase;
+      transition: color 160ms var(--ease-apple);
+    }
+
+    .modal-ext-link:hover {
+      color: var(--accent-300);
+    }
+
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--hairline-light);
+      background: var(--surface-chrome-control);
+      color: var(--primary-50);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-apple);
+    }
+
+    .modal-close:hover {
+      background: var(--surface-chrome-control-hover);
+    }
+
+    .modal-hero-well {
+      margin-top: 24px;
+      border-radius: 20px;
+      background: var(--primary-100);
+      color: var(--primary-900);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .modal-metric-box {
+      padding: 8px 4px;
+    }
+
+    .modal-metric-val {
+      display: block;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--primary-900);
+    }
+
+    .modal-metric-lbl {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--primary-700);
+    }
+
+    .modal-tags-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-more-btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .modal-desc {
+      margin: 20px 0 0;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--primary-50);
+    }
+
+    .modal-divider-row {
+      margin-top: 28px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline-strong);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .modal-repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      font-size: 15px;
+      color: var(--accent-400);
+      text-decoration: none;
+      text-transform: lowercase;
+    }
+
+    .modal-repo-link:hover {
+      color: var(--accent-200);
+    }
+
+    .modal-pager {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .modal-step-btn {
+      appearance: none;
+      border: 1px solid var(--hairline-light);
+      border-radius: 18px;
+      background: var(--surface-modal-nav);
+      color: var(--primary-50);
+      padding: 18px 22px;
+      min-height: 84px;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      transition: background-color 180ms var(--ease-apple), border-color 180ms var(--ease-apple);
+    }
+
+    .modal-step-btn.next {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .modal-step-btn:hover {
+      background: var(--surface-modal-nav-hover);
+      border-color: var(--hairline-strong);
+    }
+
+    .modal-step-kicker {
+      display: block;
+      font-size: 14px;
+      color: var(--accent-400);
+    }
+
+    .modal-step-name {
+      display: block;
+      margin-top: 2px;
+      font-size: 20px;
+      font-weight: 500;
+      text-transform: lowercase;
+      color: var(--primary-50);
+    }
+
+    /* =====================================================================
+       Mobile Viewport (375px simulator class + responsive @media queries)
+       ===================================================================== */
+    .preview-frame.is-mobile .landing-page {
+      min-height: 0;
+    }
+
+    .preview-frame.is-mobile .landing-content {
+      padding-top: 24px;
+    }
+
+    .preview-frame.is-mobile .nav-sticky-shell {
+      padding: 0 var(--gutter-mobile);
+    }
+
+    .preview-frame.is-mobile .pill-nav {
+      width: 100%;
+      height: 50px;
+      padding: 4px 6px;
+    }
+
+    .preview-frame.is-mobile .nav-indicator {
+      top: 4px;
+      left: 0;
+      height: 40px;
+    }
+
+    .preview-frame.is-mobile .nav-link {
+      font-size: 14px;
+      height: 40px;
+      min-height: 40px;
+    }
+
+    .preview-frame.is-mobile .hero-section {
+      padding: 48px var(--gutter-mobile) 48px;
+    }
+
+    .preview-frame.is-mobile .hero-heading {
+      font-size: 52px;
+      line-height: 0.94;
+    }
+
+    .preview-frame.is-mobile .hero-line-bottom-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .preview-frame.is-mobile .hero-cta {
+      min-width: 0;
+      height: 50px;
+      padding: 0 24px;
+      font-size: 18px;
+      transform: none;
+    }
+
+    .preview-frame.is-mobile .hero-role {
+      font-size: 20px;
+      margin-top: 18px;
+    }
+
+    .preview-frame.is-mobile .hero-meta-row {
+      margin-top: 22px;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .preview-frame.is-mobile .contact-label {
+      font-size: 20px;
+    }
+
+    .preview-frame.is-mobile .contact-email {
+      font-size: 16px;
+      min-height: 40px;
+    }
+
+    .preview-frame.is-mobile .intro-bio {
+      font-size: 16px;
+    }
+
+    .preview-frame.is-mobile .projects-section,
+    .preview-frame.is-mobile .expertise-section,
+    .preview-frame.is-mobile .experience-section {
+      padding: 36px var(--gutter-mobile) 36px;
+    }
+
+    .preview-frame.is-mobile .ambient-mobile-scrim {
+      display: block;
+    }
+
+    .preview-frame.is-mobile .projects-subtitle {
+      font-size: 16px;
+    }
+
+    .preview-frame.is-mobile .projects-showcase {
+      margin-top: 28px;
+      border-radius: 34px;
+      padding: 20px;
+    }
+
+    .preview-frame.is-mobile .projects-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .preview-frame.is-mobile .project-stage {
+      border-radius: 28px;
+      padding: 20px 16px 0;
+    }
+
+    .preview-frame.is-mobile .device-svg {
+      width: 78%;
+      max-height: 92%;
+    }
+
+    .preview-frame.is-mobile .bento-row-1,
+    .preview-frame.is-mobile .bento-row-2,
+    .preview-frame.is-mobile .bento-wide-well,
+    .preview-frame.is-mobile .experience-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .preview-frame.is-mobile .bento-row-1,
+    .preview-frame.is-mobile .bento-row-2,
+    .preview-frame.is-mobile .bento-row-3 {
+      min-height: 0;
+    }
+
+    .preview-frame.is-mobile .bento-card {
+      padding: 20px;
+    }
+
+    .preview-frame.is-mobile .bento-wide-heading {
+      font-size: 24px;
+    }
+
+    .preview-frame.is-mobile .exp-trigger {
+      flex-wrap: wrap;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .preview-frame.is-mobile .exp-badge-mark {
+      width: 44px;
+      height: 46px;
+    }
+
+    .preview-frame.is-mobile .exp-org {
+      font-size: 19px;
+    }
+
+    .preview-frame.is-mobile .exp-role,
+    .preview-frame.is-mobile .exp-dates-loc {
+      font-size: 15px;
+    }
+
+    .preview-frame.is-mobile .exp-meta-right {
+      width: 100%;
+      justify-content: space-between;
+      padding-left: 64px;
+    }
+
+    .preview-frame.is-mobile .exp-panel-body {
+      padding: 18px 18px 20px;
+    }
+
+    .preview-frame.is-mobile .footer-section {
+      padding: 96px var(--gutter-mobile) 56px;
+    }
+
+    .preview-frame.is-mobile .footer-headline {
+      font-size: 48px;
+    }
+
+    .preview-frame.is-mobile .footer-links {
+      font-size: 17px;
+      gap: 8px 10px;
+    }
+
+    .preview-frame.is-mobile .footer-copyright {
+      margin-top: 64px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-section,
+      .projects-section,
+      .expertise-section,
+      .experience-section {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .nav-sticky-shell {
+        padding: 0 32px;
+      }
+
+      .projects-showcase {
+        border-radius: 48px;
+        padding: 36px;
+      }
+
+      .projects-grid {
+        gap: 36px;
+      }
+
+      .bento-row-1,
+      .bento-row-2,
+      .experience-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-section {
+        padding: 140px 32px 64px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .landing-page {
+        min-height: 0;
+      }
+
+      .landing-content {
+        padding-top: 24px;
+      }
+
+      .ambient-mobile-scrim {
+        display: block;
+      }
+
+      .hero-section {
+        padding: 48px var(--gutter-mobile) 48px;
+      }
+
+      .projects-section,
+      .expertise-section,
+      .experience-section {
+        padding: 36px var(--gutter-mobile);
+      }
+
+      .nav-sticky-shell {
+        padding: 0 var(--gutter-mobile);
+      }
+
+      .pill-nav {
+        width: 100%;
+        height: 50px;
+        padding: 4px 6px;
+      }
+
+      .nav-indicator {
+        top: 4px;
+        left: 0;
+        height: 40px;
+      }
+
+      .nav-link {
+        font-size: 14px;
+        height: 40px;
+        min-height: 40px;
+      }
+
+      .hero-heading {
+        font-size: 52px;
+        line-height: 0.94;
+      }
+
+      .hero-line-top,
+      .hero-line-bottom {
+        white-space: normal;
+      }
+
+      .hero-line-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .hero-cta {
+        min-width: 0;
+        height: 50px;
+        padding: 0 24px;
+        font-size: 18px;
+        transform: none;
+      }
+
+      .hero-role {
+        font-size: 20px;
+        margin-top: 18px;
+      }
+
+      .hero-meta-row {
+        margin-top: 22px;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .contact-label {
+        font-size: 20px;
+      }
+
+      .contact-email {
+        font-size: 16px;
+        min-height: 40px;
+      }
+
+      .intro-bio,
+      .projects-subtitle {
+        font-size: 16px;
+      }
+
+      .projects-showcase {
+        margin-top: 28px;
+        border-radius: 34px;
+        padding: 20px;
+      }
+
+      .projects-grid,
+      .bento-row-1,
+      .bento-row-2,
+      .bento-wide-well,
+      .experience-layout,
+      .modal-hero-well,
+      .modal-pager {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .projects-grid {
+        gap: 28px;
+      }
+
+      .project-stage {
+        border-radius: 28px;
+        padding: 20px 16px 0;
+      }
+
+      .device-svg {
+        width: 78%;
+        max-height: 92%;
+      }
+
+      .bento-row-1,
+      .bento-row-2,
+      .bento-row-3 {
+        min-height: 0;
+      }
+
+      .bento-card {
+        padding: 20px;
+      }
+
+      .bento-wide-heading {
+        font-size: 24px;
+      }
+
+      .exp-trigger {
+        flex-wrap: wrap;
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .exp-badge-mark {
+        width: 44px;
+        height: 46px;
+      }
+
+      .exp-org {
+        font-size: 19px;
+      }
+
+      .exp-role,
+      .exp-dates-loc {
+        font-size: 15px;
+      }
+
+      .exp-meta-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 64px;
+      }
+
+      .exp-panel-body {
+        padding: 18px 18px 20px;
+      }
+
+      .project-modal {
+        border-radius: 28px;
+        padding: 24px 20px;
+      }
+
+      .modal-ext-link,
+      .modal-repo-link,
+      .modal-more-btn,
+      .modal-close {
+        min-height: 40px;
+        min-width: 40px;
+      }
+
+      .footer-section {
+        padding: 96px var(--gutter-mobile) 56px;
+      }
+
+      .footer-headline {
+        font-size: 48px;
+      }
+
+      .footer-links {
+        font-size: 17px;
+        gap: 8px 10px;
+      }
+
+      .footer-copyright {
+        margin-top: 64px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .tool-btn,
+      .nav-link,
+      .contact-email,
+      .footer-bracket-link,
+      .modal-close,
+      .modal-ext-link,
+      .modal-repo-link,
+      .modal-more-btn {
+        min-height: 40px;
+        min-width: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .nav-indicator,
+      .hero-cta,
+      .project-stage,
+      .haptic-fill,
+      .device-svg,
+      .bento-card,
+      .bento-card::before,
+      .exp-panel,
+      .exp-icon .plus-v,
+      .ambient-hd-parallax {
+        transition: none !important;
+      }
+
+      .bento-card:hover,
+      .bento-card:active {
+        transform: none !important;
+      }
+
+      .bento-card:hover::before {
+        opacity: 0 !important;
+      }
+
+      .ambient-hd-parallax {
+        transform: none !important;
+      }
+
+      .ambient-hd-img {
+        animation: none !important;
+        transform: none !important;
+      }
+
+      .ambient-caustic {
+        animation: none !important;
+        transform: none !important;
+        translate: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-toolbar" role="region" aria-label="Preview controls">
+    <div class="toolbar-group">
+      <span class="toolbar-title">Home - Desktop - 01 (1:1)</span>
+
+      <div class="segmented" role="group" aria-label="Before and after view switcher">
+        <button type="button" class="tool-btn" id="btn-before" aria-pressed="false">Before (prev)</button>
+        <button type="button" class="tool-btn" id="btn-after" aria-pressed="true">After (current)</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Viewport size switcher">
+        <button type="button" class="tool-btn" id="btn-desktop" aria-pressed="true">Desktop 1440px</button>
+        <button type="button" class="tool-btn" id="btn-mobile" aria-pressed="false">Mobile 375px</button>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn outline" id="btn-inspector" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        Inspector <span class="kbd">I</span>
+      </button>
+
+      <button type="button" class="tool-btn outline" id="btn-dictionary" aria-pressed="false" aria-controls="component-dictionary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        Dictionary
+      </button>
+
+      <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="preview-frame" id="preview-frame">
+      <iframe
+        class="before-embed"
+        id="before-embed"
+        title="Previous iteration preview"
+        src="./hero-mockup-prev.html?embed=1"
+        hidden
+      ></iframe>
+
+      <div
+        class="landing-page"
+        id="landing-page"
+        data-part="LandingCanvas"
+        data-file="src/App.tsx"
+        data-desc="Figma 43:1063 (1440x4711) dark-canvas (#1d1b17) full 5-section landing page with HD dynamic backdrop."
+      >
+        <!-- 0. Exact 1:1 HD Atmospheric Background + 4-Zone Living Light Shimmer (O-09) -->
+        <div
+          class="ambient-stage"
+          aria-hidden="true"
+          data-part="AmbientBackdropHD"
+          data-file="src/components/AmbientGlowBackground.tsx"
+          data-desc="Exact 1:1 edge-to-edge HD backdrop (preview/assets/bg-hd.jpg, zero overscan/crop) topped with 4 translucent living light shimmer zones reacting to scroll and fine pointer."
+        >
+          <div class="ambient-hd-parallax" id="ambient-hd-parallax">
+            <img
+              class="ambient-hd-img"
+              src="./assets/bg-hd.jpg"
+              alt=""
+              width="611"
+              height="2000"
+              decoding="async"
+            />
+          </div>
+          <div class="ambient-caustic ambient-caustic-hero" id="ambient-caustic-hero"></div>
+          <div class="ambient-caustic ambient-caustic-projects" id="ambient-caustic-projects"></div>
+          <div class="ambient-caustic ambient-caustic-expertise" id="ambient-caustic-expertise"></div>
+          <div class="ambient-caustic ambient-caustic-footer" id="ambient-caustic-footer"></div>
+          <div class="ambient-mobile-scrim"></div>
+        </div>
+
+        <div class="landing-content">
+          <!-- Sticky Floating Pill Navigation (1743:997 / 1743:831 — no logo or wordmark) -->
+          <div class="nav-sticky-shell">
+            <nav
+              class="pill-nav frosted-glass"
+              id="pill-nav"
+              aria-label="Primary"
+              data-part="FloatingPillNav"
+              data-file="src/components/FloatingPillNav.tsx"
+              data-desc="Figma 1743:997 / 1743:831 — centered 430x56px floating pill nav in --primary-800, sticky on scroll with IntersectionObserver active section tracking."
+            >
+              <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+              <a
+                href="#home"
+                class="nav-link"
+                data-nav-index="0"
+                data-section="home"
+                aria-current="page"
+                data-part="NavLinkHome"
+                data-file="src/components/FloatingPillNav.tsx"
+                data-desc="Lowercase 'home' nav item (20px) with sliding --primary-100 active pill."
+              >home</a>
+              <a
+                href="#projects"
+                class="nav-link"
+                data-nav-index="1"
+                data-section="projects"
+                data-part="NavLinkProjects"
+                data-file="src/components/FloatingPillNav.tsx"
+                data-desc="Lowercase 'projects' nav item scrolling smoothly to #projects."
+              >projects</a>
+              <a
+                href="#about"
+                class="nav-link"
+                data-nav-index="2"
+                data-section="about"
+                data-part="NavLinkAbout"
+                data-file="src/components/FloatingPillNav.tsx"
+                data-desc="Lowercase 'about' nav item scrolling smoothly to Expertise and Experience."
+              >about</a>
+              <a
+                href="#contact"
+                class="nav-link"
+                data-nav-index="3"
+                data-section="contact"
+                data-part="NavLinkContact"
+                data-file="src/components/FloatingPillNav.tsx"
+                data-desc="Lowercase 'contact' nav item scrolling smoothly to Get in Touch footer."
+              >contact</a>
+            </nav>
+          </div>
+
+          <!-- 1. Hero Section (#home, y=0..890) -->
+          <section
+            class="hero-section"
+            id="home"
+            aria-label="Hero"
+            data-part="HeroSection"
+            data-file="src/components/HeroSection.tsx"
+            data-desc="Figma 43:1063 Hero (y=0..890) — 1216px container centered over the warm cream studio spotlight and coral lower halo."
+          >
+            <div class="section-inner">
+              <h1
+                class="hero-heading reveal is-visible"
+                data-part="HeroDisplayName"
+                data-file="src/components/HeroSection.tsx"
+                data-desc="Figma 43:1080 / 1743:634 — stacked lowercase Aspekta 600 display name (up to 211.5px, line-height 0.9, -0.02em) in --primary-700."
+              >
+                <span class="hero-line-top">josh bernard</span>
+                <span class="hero-line-bottom-row">
+                  <span class="hero-line-bottom">magsipoc</span>
+                  <a
+                    href="#projects"
+                    class="hero-cta"
+                    data-part="ScrollDownCTA"
+                    data-file="src/components/ScrollDownCTA.tsx"
+                    data-desc="Figma 1743:1043 — 248x76px coral pill CTA (--accent-500, --shadow-cta) inline beside 'magsipoc' with inline SVG down arrow."
+                  >
+                    scroll down
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 5v14" />
+                      <path d="m19 12-7 7-7-7" />
+                    </svg>
+                  </a>
+                </span>
+              </h1>
+
+              <p
+                class="hero-role reveal is-visible"
+                data-part="WorkTitle"
+                data-file="src/components/HeroSection.tsx"
+                data-desc="Figma 1703:236 — 32px Aspekta 400 lowercase work title in exact Figma coral --accent-500 (#fa8072), 20px below display name."
+              >ai, data &amp; full-stack engineer</p>
+
+              <div
+                class="hero-meta-row reveal is-visible"
+                data-part="ContactIntroRow"
+                data-file="src/components/HeroSection.tsx"
+                data-desc="Figma 43:1074 — tight 28px margin-top justify-between row pairing 'let's talk' + email on the left and 447px intro bio on the right."
+              >
+                <div
+                  class="contact-block"
+                  data-part="ContactBlock"
+                  data-file="src/components/HeroSection.tsx"
+                  data-desc="Left contact stack: 'let's talk' (24px) and email joshmags12@gmail.com (20px) in --primary-800."
+                >
+                  <p class="contact-label">let's talk</p>
+                  <a class="contact-email" href="mailto:joshmags12@gmail.com">joshmags12@gmail.com</a>
+                </div>
+
+                <p
+                  class="intro-bio"
+                  data-part="IntroBio"
+                  data-file="src/components/HeroSection.tsx"
+                  data-desc="Right intro bio (max-width 447px, 20px / 1.4) synced to ABOUT_ME.MD."
+                >Computer Science undergraduate at the University of San Carlos building production-deployed data pipelines, FastAPI backends, and full-stack analytics platforms.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Projects Section (#projects, y=908..2333) -->
+          <section
+            class="projects-section"
+            id="projects"
+            aria-labelledby="heading-projects"
+            data-part="ProjectsSection"
+            data-file="src/components/ProjectsSection.tsx"
+            data-desc="Figma 1743:1352 (y=908..2333) — header + frosted coral-tinted 88px-radius showcase housing a 2x2 grid of verifiable Jbpm3 projects."
+          >
+            <div class="section-inner">
+              <div class="reveal">
+                <h2 class="section-title" id="heading-projects">projects</h2>
+                <p class="projects-subtitle">Deployed pipelines, SQL investigations, and full-stack applications backed by tests and public repositories.</p>
+              </div>
+
+              <div
+                class="projects-showcase frosted-glass reveal"
+                data-part="ProjectsGlassShowcase"
+                data-file="src/components/ProjectsSection.tsx"
+                data-desc="Outer 1216px frosted container (radius 88px, padding 72px, --surface-projects, blur 20px, 1px --hairline-light border)."
+              >
+                <div class="projects-grid">
+                  <!-- Tile 1: Roshan Pit -->
+                  <button
+                    type="button"
+                    class="project-card reveal"
+                    style="--delay: 40ms"
+                    data-project-index="0"
+                    data-part="ProjectCardRoshanPit"
+                    data-file="src/components/ProjectCard.tsx"
+                    data-desc="1:1 square rounded-60px tile for Roshan Pit (Dota 2 ETL + FastAPI + React). Opens project detail modal on click."
+                  >
+                    <div class="project-stage tone-1">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
+                        <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
+                        <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">roshanpit</text>
+                        <text x="256" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">50 tests</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">opendota etl + neon postgres</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">Match Analytics Pipeline</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="176" width="28" height="44" rx="5" fill="var(--primary-700)" />
+                        <rect x="92" y="160" width="28" height="60" rx="5" fill="var(--primary-700)" />
+                        <rect x="132" y="142" width="28" height="78" rx="5" fill="var(--accent-500)" />
+                        <rect x="172" y="168" width="28" height="52" rx="5" fill="var(--primary-700)" />
+                        <rect x="212" y="138" width="28" height="82" rx="5" fill="var(--accent-500)" />
+                        <rect x="252" y="154" width="28" height="66" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">24h ttl</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">sync locks</text>
+                        <text x="142" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">10 routes</text>
+                        <text x="142" y="306" fill="var(--primary-200)" font-size="11">fastapi sql</text>
+                        <text x="242" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">4 views</text>
+                        <text x="242" y="306" fill="var(--primary-200)" font-size="11">react + ts</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">/health/ready + LifoQueue pool</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">ON CONFLICT DO UPDATE upserts</text>
+                      </svg>
+                    </div>
+                    <p class="project-caption">roshan pit</p>
+                  </button>
+
+                  <!-- Tile 2: Olist Shipment Delay Analysis -->
+                  <button
+                    type="button"
+                    class="project-card reveal"
+                    style="--delay: 110ms"
+                    data-project-index="1"
+                    data-part="ProjectCardOlist"
+                    data-file="src/components/ProjectCard.tsx"
+                    data-desc="1:1 square rounded-60px tile for Olist E-Commerce Shipment Delay Analysis (PostgreSQL + pandas + Streamlit)."
+                  >
+                    <div class="project-stage tone-2">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
+                        <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
+                        <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">streamlit</text>
+                        <text x="252" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">27 states</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">postgresql ctes + window sql</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">Olist Delivery Delay Audit</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="184" width="28" height="36" rx="5" fill="var(--primary-700)" />
+                        <rect x="92" y="168" width="28" height="52" rx="5" fill="var(--primary-700)" />
+                        <rect x="132" y="156" width="28" height="64" rx="5" fill="var(--primary-700)" />
+                        <rect x="172" y="138" width="28" height="82" rx="5" fill="var(--accent-500)" />
+                        <rect x="212" y="162" width="28" height="58" rx="5" fill="var(--primary-700)" />
+                        <rect x="252" y="176" width="28" height="44" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">99,441</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">orders</text>
+                        <text x="136" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">96,470</text>
+                        <text x="136" y="306" fill="var(--primary-200)" font-size="11">delivered</text>
+                        <text x="238" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">27 states</text>
+                        <text x="238" y="306" fill="var(--primary-200)" font-size="11">sql audit</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">Multi-table joins + CTE cohorts</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">Automated anomaly checks in Python</text>
+                      </svg>
+                    </div>
+                    <p class="project-caption">olist delay analysis</p>
+                  </button>
+
+                  <!-- Tile 3: Hubas (NASA Space Apps 2026) -->
+                  <button
+                    type="button"
+                    class="project-card reveal"
+                    style="--delay: 40ms"
+                    data-project-index="2"
+                    data-part="ProjectCardHubas"
+                    data-file="src/components/ProjectCard.tsx"
+                    data-desc="1:1 square rounded-60px tile for Hubas (NASA Space Apps 2026 NISAR radar & soil-moisture platform)."
+                  >
+                    <div class="project-stage tone-3">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
+                        <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
+                        <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">hubas</text>
+                        <text x="246" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">nisar + sar</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">nasa space apps 2026</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">Soil Moisture &amp; Dam SAR</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="146" width="28" height="74" rx="5" fill="var(--accent-500)" />
+                        <rect x="92" y="166" width="28" height="54" rx="5" fill="var(--primary-700)" />
+                        <rect x="132" y="156" width="28" height="64" rx="5" fill="var(--primary-700)" />
+                        <rect x="172" y="140" width="28" height="80" rx="5" fill="var(--accent-500)" />
+                        <rect x="212" y="172" width="28" height="48" rx="5" fill="var(--primary-700)" />
+                        <rect x="252" y="152" width="28" height="68" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">76 files</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">hdf5 granules</text>
+                        <text x="138" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">6.35 GB</text>
+                        <text x="138" y="306" fill="var(--primary-200)" font-size="11">validated</text>
+                        <text x="236" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">ci / pr</text>
+                        <text x="236" y="306" fill="var(--primary-200)" font-size="11">team build</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">Python NISAR ingestion + QA</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">GitHub Actions CI + Shortcut</text>
+                      </svg>
+                    </div>
+                    <p class="project-caption">hubas</p>
+                  </button>
+
+                  <!-- Tile 4: DailyDish -->
+                  <button
+                    type="button"
+                    class="project-card reveal"
+                    style="--delay: 110ms"
+                    data-project-index="3"
+                    data-part="ProjectCardDailyDish"
+                    data-file="src/components/ProjectCard.tsx"
+                    data-desc="1:1 square rounded-60px tile for DailyDish (AI-featured calorie-tracking mobile app in React Native + TypeScript)."
+                  >
+                    <div class="project-stage tone-4">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
+                      <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
+                        <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
+                        <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
+                        <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
+                        <text x="36" y="42" fill="var(--primary-800)" font-size="11" font-weight="600">9:41</text>
+                        <text x="256" y="42" fill="var(--primary-600)" font-size="11" font-weight="600">expo ts</text>
+                        <text x="36" y="84" fill="var(--primary-600)" font-size="11" font-weight="500">ai-featured nutrition log</text>
+                        <text x="36" y="108" fill="var(--primary-900)" font-size="18" font-weight="600">DailyDish Mobile UI</text>
+                        <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+                        <rect x="52" y="170" width="28" height="50" rx="5" fill="var(--primary-700)" />
+                        <rect x="92" y="144" width="28" height="76" rx="5" fill="var(--accent-500)" />
+                        <rect x="132" y="160" width="28" height="60" rx="5" fill="var(--primary-700)" />
+                        <rect x="172" y="154" width="28" height="66" rx="5" fill="var(--primary-700)" />
+                        <rect x="212" y="140" width="28" height="80" rx="5" fill="var(--accent-500)" />
+                        <rect x="252" y="166" width="28" height="54" rx="5" fill="var(--primary-700)" />
+                        <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+                        <text x="36" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">react</text>
+                        <text x="36" y="306" fill="var(--primary-200)" font-size="11">native ui</text>
+                        <text x="136" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">typed</text>
+                        <text x="136" y="306" fill="var(--primary-200)" font-size="11">ts state</text>
+                        <text x="236" y="286" fill="var(--accent-400)" font-size="16" font-weight="600">expo</text>
+                        <text x="236" y="306" fill="var(--primary-200)" font-size="11">mobile</text>
+                        <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="351" fill="var(--primary-100)" font-size="12" font-weight="500">Meal-logging views &amp; flows</text>
+                        <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+                        <text x="50" y="395" fill="var(--primary-200)" font-size="12">Typed props &amp; component contracts</text>
+                      </svg>
+                    </div>
+                    <p class="project-caption">dailydish</p>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Expertise Bento Grid (#about, y=2408..3422) -->
+          <section
+            class="expertise-section"
+            id="about"
+            aria-labelledby="heading-expertise"
+            data-part="ExpertiseSection"
+            data-file="src/components/ExpertiseBento.tsx"
+            data-desc="Figma 1743:1413 (y=2408..3422) — 3-row 6-tile bento grid matching exact Figma column ratios (280:396:502, 696:502, full-width)."
+          >
+            <div class="section-inner">
+              <h2 class="section-title reveal" id="heading-expertise">expertise</h2>
+
+              <div class="bento-stack">
+                <!-- Row 1 (h=223px, 280fr : 396fr : 502fr) -->
+                <div class="bento-row-1">
+                  <article
+                    class="bento-card bento-glass frosted-glass reveal"
+                    style="--delay: 0ms"
+                    data-part="BentoTile1Origin"
+                    data-file="src/components/ExpertiseBento.tsx"
+                    data-desc="Row 1 frame 1 (280fr, frosted glass): origin & trajectory synced to ABOUT_ME.MD."
+                  >
+                    <div>
+                      <h3 class="bento-card-title">cebu to production</h3>
+                      <p class="bento-card-copy">BSCS at University of San Carlos (2024-2027). Started in industrial data analytics at Knowles Corp; now engineering fault-tolerant data and full-stack web systems.</p>
+                    </div>
+                  </article>
+
+                  <article
+                    class="bento-card bento-cream reveal"
+                    style="--delay: 70ms"
+                    data-part="BentoTile2DataEng"
+                    data-file="src/components/ExpertiseBento.tsx"
+                    data-desc="Row 1 frame 2 (396fr, solid cream --primary-100): PostgreSQL pipelines & analytical SQL synced to ABOUT_ME.MD."
+                  >
+                    <div>
+                      <h3 class="bento-card-title">data engineering</h3>
+                      <p class="bento-card-copy">Idempotent PostgreSQL pipelines (ON CONFLICT, COALESCE, composite indexes), CTE and window-function analytics, and validation workflows across 99k+ orders and 6.35 GB of NASA satellite HDF5 data.</p>
+                    </div>
+                  </article>
+
+                  <article
+                    class="bento-card bento-coral reveal"
+                    style="--delay: 140ms"
+                    data-part="BentoTile3Backend"
+                    data-file="src/components/ExpertiseBento.tsx"
+                    data-desc="Row 1 frame 3 (502fr, solid coral --accent-500): FastAPI & Python backend services synced to ABOUT_ME.MD."
+                  >
+                    <div>
+                      <h3 class="bento-card-title">backend &amp; apis</h3>
+                      <p class="bento-card-copy">FastAPI and Python services built for concurrency and safety: thread-safe pooling, per-account locking, 24h TTL caching, SQL allowlists, and /health/ready probes.</p>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Row 2 (h=381px, 696fr : 502fr) -->
+                <div class="bento-row-2">
+                  <article
+                    class="bento-card bento-coral reveal"
+                    style="--delay: 40ms"
+                    data-part="BentoTile4FullStack"
+                    data-file="src/components/ExpertiseBento.tsx"
+                    data-desc="Row 2 frame 4 (696fr, h=381px, solid coral --accent-500): full-stack analytics delivery synced to ABOUT_ME.MD."
+                  >
+                    <div>
+                      <h3 class="bento-card-title lg">full-stack analytics</h3>
+                      <p class="bento-card-copy">End-to-end delivery from raw ingestion to React, TypeScript (Vite), and Streamlit interfaces, deployed cleanly on Vercel and Neon PostgreSQL.</p>
+                    </div>
+                    <div class="bento-diagram" aria-label="ETL pipeline flow">
+                      <span class="bento-diagram-step">external api</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <span class="bento-diagram-step">python + psycopg 3</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <span class="bento-diagram-step">neon postgres</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                      <span class="bento-diagram-step">fastapi + react</span>
+                    </div>
+                    <p class="bento-card-copy">Proven across Roshan Pit, Olist (99,441 orders), and Hubas (76 NISAR HDF5 granules).</p>
+                  </article>
+
+                  <article
+                    class="bento-card bento-glass frosted-glass reveal"
+                    style="--delay: 110ms"
+                    data-part="BentoTile5TestingCICD"
+                    data-file="src/components/ExpertiseBento.tsx"
+                    data-desc="Row 2 frame 5 (502fr, h=381px, frosted glass): testing and CI/CD discipline synced to ABOUT_ME.MD."
+                  >
+                    <div>
+                      <h3 class="bento-card-title lg">testing &amp; ci/cd</h3>
+                      <p class="bento-card-copy">Production habits by default: 50+ pytest suites, GitHub Actions pipelines (tests, type-checks, oxlint, builds), pull request reviews, and Shortcut issue tracking.</p>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Row 3 (h=276px, full width frame 6) -->
+                <article
+                  class="bento-card bento-glass frosted-glass bento-row-3 reveal"
+                  data-part="BentoTile6StackCredentials"
+                  data-file="src/components/ExpertiseBento.tsx"
+                  data-desc="Row 3 frame 6 (full 1216px, h=276px): core stack and verified certifications (DataCamp SQL, Cisco CCNA & Cybersecurity)."
+                >
+                  <div class="bento-wide-top">
+                    <h3 class="bento-wide-heading">core stack &amp; credentials</h3>
+                    <p class="bento-wide-meta">verified foundations</p>
+                  </div>
+                  <div class="bento-wide-well">
+                    <div>
+                      <h4 class="stack-col-title">data &amp; backend</h4>
+                      <p class="stack-col-list">python, sql, postgresql, mysql, psycopg 3, sqlalchemy, fastapi, pandas, numpy</p>
+                    </div>
+                    <div>
+                      <h4 class="stack-col-title">frontend &amp; ci/cd</h4>
+                      <p class="stack-col-list">typescript, react, vite, streamlit, github actions, vercel, neon postgres, pytest, oxlint</p>
+                    </div>
+                    <div>
+                      <h4 class="stack-col-title">certifications</h4>
+                      <p class="stack-col-list">DataCamp Associate Data Engineer in SQL; Cisco CCNA (Networks, Switching, Routing &amp; Wireless); Cisco Intro &amp; Junior Cybersecurity Analyst</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Experience Accordion Section (y=3498..3872) -->
+          <section
+            class="experience-section"
+            id="experience"
+            aria-labelledby="heading-experience"
+            data-part="ExperienceSection"
+            data-file="src/components/ExperienceAccordion.tsx"
+            data-desc="Figma 1743:707 (y=3498..3872) — 2-column layout with 260px 'experience' heading on left and 936px accordion stack on right."
+          >
+            <div class="section-inner experience-layout">
+              <h2 class="section-title reveal" id="heading-experience">experience</h2>
+
+              <div class="accordion-stack">
+                <!-- Item 1: Expanded by default (Knowles Corporation — Jan 2024 – Feb 2024) -->
+                <div
+                  class="exp-item frosted-glass reveal"
+                  data-part="ExperienceItemKnowles"
+                  data-file="src/components/ExperienceAccordion.tsx"
+                  data-desc="Accordion item 1 (expanded by default): Knowles Corporation Data Analytics Intern (Work Immersion), Jan 2024 - Feb 2024."
+                >
+                  <button
+                    type="button"
+                    class="exp-trigger"
+                    aria-expanded="true"
+                    aria-controls="exp-panel-0"
+                    id="exp-btn-0"
+                  >
+                    <span class="exp-identity">
+                      <span class="exp-badge-mark" aria-hidden="true"></span>
+                      <span>
+                        <span class="exp-org">knowles corporation</span>
+                        <span class="exp-role">data analytics intern (work immersion)</span>
+                      </span>
+                    </span>
+                    <span class="exp-meta-right">
+                      <span class="exp-dates-loc">
+                        <span>Jan 2024 - Feb 2024</span>
+                        <span class="exp-loc">lapu-lapu, ph</span>
+                      </span>
+                      <svg class="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="8" y1="12" x2="16" y2="12" />
+                        <line class="plus-v" x1="12" y1="8" x2="12" y2="16" />
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div class="exp-panel is-open" id="exp-panel-0" role="region" aria-labelledby="exp-btn-0">
+                    <div class="exp-panel-inner">
+                      <div class="exp-panel-body">
+                        <p class="exp-summary">Completed Data Analytics Work Immersion analyzing electronics manufacturing datasets using Microsoft Excel PivotTables and charts to deliver decision-ready visual summary reports of key operational findings.</p>
+                        <div class="exp-tags">
+                          <span class="coral-pill">microsoft excel</span>
+                          <span class="coral-pill">pivottables</span>
+                          <span class="coral-pill">data analytics</span>
+                          <span class="coral-pill">visual reporting</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 2: Collapsed by default (University of San Carlos — Aug 2024 – Jun 2027) -->
+                <div
+                  class="exp-item frosted-glass reveal"
+                  style="--delay: 80ms"
+                  data-part="ExperienceItemUSC"
+                  data-file="src/components/ExperienceAccordion.tsx"
+                  data-desc="Accordion item 2 (collapsed by default): B.S. in Computer Science at University of San Carlos, Aug 2024 - Jun 2027."
+                >
+                  <button
+                    type="button"
+                    class="exp-trigger"
+                    aria-expanded="false"
+                    aria-controls="exp-panel-1"
+                    id="exp-btn-1"
+                  >
+                    <span class="exp-identity">
+                      <span class="exp-badge-mark" aria-hidden="true"></span>
+                      <span>
+                        <span class="exp-org">university of san carlos</span>
+                        <span class="exp-role">b.s. in computer science</span>
+                      </span>
+                    </span>
+                    <span class="exp-meta-right">
+                      <span class="exp-dates-loc">
+                        <span>Aug 2024 - Jun 2027</span>
+                        <span class="exp-loc">cebu, ph</span>
+                      </span>
+                      <svg class="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="8" y1="12" x2="16" y2="12" />
+                        <line class="plus-v" x1="12" y1="8" x2="12" y2="16" />
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div class="exp-panel" id="exp-panel-1" role="region" aria-labelledby="exp-btn-1">
+                    <div class="exp-panel-inner">
+                      <div class="exp-panel-body">
+                        <p class="exp-summary">Core coursework in Data Structures and Algorithms, Database Systems, Operating Systems, Software Engineering, and Computer Networks. Backed by DataCamp Associate Data Engineer in SQL and Cisco CCNA and Cybersecurity certifications.</p>
+                        <div class="exp-tags">
+                          <span class="coral-pill">database systems</span>
+                          <span class="coral-pill">algorithms</span>
+                          <span class="coral-pill">operating systems</span>
+                          <span class="coral-pill">computer networks</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Get in Touch Sunrise Footer (#contact, y=4149..4594) -->
+          <footer
+            class="footer-section"
+            id="contact"
+            aria-labelledby="heading-contact"
+            data-part="GetInTouchFooter"
+            data-file="src/components/FooterSection.tsx"
+            data-desc="Figma 43:1139 (y=4149..4594) — centered over the warm sunrise dome (Ellipse 5 + Ellipse 4) with 160px headline and bracketed links."
+          >
+            <div class="section-inner reveal">
+              <h2
+                class="footer-headline"
+                id="heading-contact"
+                data-part="FooterHeadline"
+                data-file="src/components/FooterSection.tsx"
+                data-desc="160px Aspekta 500 lowercase 'get in touch' in --primary-800."
+              >get in touch</h2>
+
+              <nav
+                class="footer-links"
+                aria-label="Contact and profile links"
+                data-part="FooterBracketLinks"
+                data-file="src/components/FooterSection.tsx"
+                data-desc="36px Aspekta 500 bracketed links ([ email ] / [ resume ] / [ linkedin ] / [ github ]) in --primary-900."
+              >
+                <a class="footer-bracket-link" href="mailto:joshmags12@gmail.com">[ email ]</a>
+                <span class="footer-slash" aria-hidden="true">/</span>
+                <a class="footer-bracket-link" href="#contact" id="link-resume">[ resume ]</a>
+                <span class="footer-slash" aria-hidden="true">/</span>
+                <a class="footer-bracket-link" href="https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+                <span class="footer-slash" aria-hidden="true">/</span>
+                <a class="footer-bracket-link" href="https://github.com/Jbpm3" target="_blank" rel="noopener noreferrer">[ github ]</a>
+              </nav>
+
+              <p
+                class="footer-copyright"
+                data-part="FooterCopyright"
+                data-file="src/components/FooterSection.tsx"
+                data-desc="Bottom copyright readout (14px --primary-800, 150px margin-top)."
+              >2026 &copy; &mdash; Josh Bernard Magsipoc</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Project Detail Modal (modeled 1:1 on Figma project frame-1 1809:353) -->
+  <div class="modal-backdrop" id="project-modal-backdrop" hidden>
+    <div
+      class="project-modal frosted-glass"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      data-part="ProjectDetailModal"
+      data-file="src/components/ProjectModal.tsx"
+      data-desc="Figma 1809:353 (project frame-1) — rounded modal with category, title, live link, cream metrics stage, coral tech tags, and prev/next navigation."
+    >
+      <div class="modal-top-bar">
+        <div>
+          <p class="modal-category" id="modal-category"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <div class="modal-actions">
+          <a class="modal-ext-link" id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="modal-live-label">site</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-hero-well" id="modal-metrics"></div>
+
+      <div class="modal-tags-row" id="modal-tags"></div>
+
+      <p class="modal-desc" id="modal-desc"></p>
+
+      <div class="modal-divider-row">
+        <a class="modal-repo-link" id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer">
+          <span>view repository</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="modal-pager">
+        <button type="button" class="modal-step-btn prev" id="modal-prev">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+          </svg>
+          <span>
+            <span class="modal-step-kicker">Previous Project</span>
+            <span class="modal-step-name" id="modal-prev-name"></span>
+          </span>
+        </button>
+
+        <button type="button" class="modal-step-btn next" id="modal-next">
+          <span>
+            <span class="modal-step-kicker">Next Project</span>
+            <span class="modal-step-name" id="modal-next-name"></span>
+          </span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 14 5-5-5-5" />
+            <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Component Dictionary Drawer -->
+  <aside class="dictionary-drawer" id="component-dictionary" aria-label="Component dictionary" hidden>
+    <div class="dictionary-header">
+      <h2 class="dictionary-title">Component dictionary</h2>
+      <button type="button" class="tool-btn outline" id="btn-dict-close" aria-label="Close component dictionary">Close</button>
+    </div>
+    <div class="dictionary-list" id="dictionary-list"></div>
+  </aside>
+
+  <!-- Deep-Hover Inspector Tooltip -->
+  <div class="inspector-tooltip" id="inspector-tooltip" role="tooltip" hidden>
+    <div class="tip-part" id="tip-part"></div>
+    <div class="tip-file" id="tip-file"></div>
+    <div class="tip-desc" id="tip-desc"></div>
+    <div class="tip-hint">Press C to copy name</div>
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = [
+        {
+          category: 'full-stack data & analytics platform',
+          name: 'roshan pit',
+          liveUrl: 'https://roshanpit.vercel.app/',
+          liveLabel: 'site',
+          repoUrl: 'https://github.com/Jbpm3/roshanpit',
+          metrics: [
+            { val: '24h ttl', lbl: 'Batch OpenDota sync with retry & LifoQueue pooling' },
+            { val: '10 routes', lbl: 'FastAPI endpoints with SQL allowlists & LAG() analytics' },
+            { val: '50 pytest', lbl: 'GitHub Actions CI with /health/ready readiness probes' }
+          ],
+          tags: ['python', 'postgresql', 'psycopg 3', 'fastapi', 'react', 'typescript', 'vercel'],
+          desc: 'Full-stack Dota 2 analytics platform syncing OpenDota match history in batches with retry handling and 24-hour TTL caching. Engineered idempotent PostgreSQL upserts (ON CONFLICT DO UPDATE, COALESCE backfilling, RETURNING xmax), thread-safe LifoQueue pooling, per-account locking, composite indexing, and 10 parameterized REST endpoints powering Overview, Heroes, Matches, and Insights views on Vercel and Neon PostgreSQL.'
+        },
+        {
+          category: 'sql & python analytics dashboard',
+          name: 'olist delay analysis',
+          liveUrl: 'https://olist-shipment-delay-analysis.streamlit.app/',
+          liveLabel: 'site',
+          repoUrl: 'https://github.com/Jbpm3/olist-shipment-delay-analysis',
+          metrics: [
+            { val: '99,441', lbl: 'Brazilian e-commerce orders modeled in PostgreSQL' },
+            { val: '96,470', lbl: 'Delivered orders analyzed via CTEs & multi-table joins' },
+            { val: '6.77%', lbl: 'Late-delivery rate quantified with anomaly checks' }
+          ],
+          tags: ['postgresql', 'sql', 'python', 'pandas', 'sqlalchemy', 'streamlit'],
+          desc: 'Built and validated a PostgreSQL dataset of 99,441 e-commerce orders using multi-table joins, CTEs, aggregations, and anomaly checks. Analyzed 96,470 delivered orders to quantify a 6.77% late-delivery rate, automated Python workflows, and deployed an interactive Streamlit dashboard.'
+        },
+        {
+          category: 'nasa space apps 2026',
+          name: 'hubas',
+          liveUrl: 'https://hubas.vercel.app/',
+          liveLabel: 'site',
+          repoUrl: 'https://github.com/watsonjph/MangoSpace',
+          metrics: [
+            { val: '76 granules', lbl: 'NISAR satellite HDF5 files validated in Python' },
+            { val: '6.35 GB', lbl: 'Radar dataset powering web visualization' },
+            { val: 'ci & prs', lbl: 'GitHub Actions CI/testing & Shortcut tracking' }
+          ],
+          tags: ['python', 'hdf5', 'typescript', 'github actions', 'shortcut'],
+          desc: 'Built Python-based NISAR satellite ingestion and validation workflows across 76 HDF5 granules (6.35 GB) powering radar visualization in a team-built web app. Shipped with GitHub pull requests, GitHub Actions CI/testing, and Shortcut issue tracking.'
+        },
+        {
+          category: 'mobile frontend contribution',
+          name: 'dailydish',
+          liveUrl: 'https://github.com/Jbpm3/DailyDish',
+          liveLabel: 'repo',
+          repoUrl: 'https://github.com/Jbpm3/DailyDish',
+          metrics: [
+            { val: 'react native', lbl: 'Cross-platform mobile UI screens & flows' },
+            { val: 'typescript', lbl: 'Typed component props & state contracts' },
+            { val: 'expo', lbl: 'AI-featured calorie & nutrition tracking workflow' }
+          ],
+          tags: ['react native', 'typescript', 'expo', 'mobile ui'],
+          desc: 'Team-built AI-featured calorie-tracking mobile application developed for coursework, contributing typed React Native + Expo frontend views and meal-logging interaction flows.'
+        }
+      ];
+
+      const frame = document.getElementById('preview-frame');
+      const beforeEmbed = document.getElementById('before-embed');
+      const landingPage = document.getElementById('landing-page');
+      const btnBefore = document.getElementById('btn-before');
+      const btnAfter = document.getElementById('btn-after');
+      const btnDesktop = document.getElementById('btn-desktop');
+      const btnMobile = document.getElementById('btn-mobile');
+      const btnInspector = document.getElementById('btn-inspector');
+      const btnDictionary = document.getElementById('btn-dictionary');
+      const btnDictClose = document.getElementById('btn-dict-close');
+      const dictionary = document.getElementById('component-dictionary');
+      const dictionaryList = document.getElementById('dictionary-list');
+      const tooltip = document.getElementById('inspector-tooltip');
+      const tipPart = document.getElementById('tip-part');
+      const tipFile = document.getElementById('tip-file');
+      const tipDesc = document.getElementById('tip-desc');
+      const copyStatus = document.getElementById('copy-status');
+      const pillNav = document.getElementById('pill-nav');
+      const navIndicator = document.getElementById('nav-indicator');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const ambientLayers = [
+        { el: document.getElementById('ambient-caustic-hero'), scrollOrigin: 350, scrollRate: -0.035, scrollClamp: 64, pointerX: 28, pointerY: 20, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-caustic-projects'), scrollOrigin: 1550, scrollRate: -0.048, scrollClamp: 96, pointerX: -36, pointerY: 24, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-caustic-expertise'), scrollOrigin: 2850, scrollRate: 0.046, scrollClamp: 92, pointerX: 34, pointerY: -22, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-caustic-footer'), scrollOrigin: 4300, scrollRate: -0.032, scrollClamp: 68, pointerX: -24, pointerY: -18, curX: 0, curY: 0 }
+      ];
+      const resumeLink = document.getElementById('link-resume');
+
+      let inspectorEnabled = false;
+      let activePartEl = null;
+      let statusTimer = null;
+      let activeModalIdx = 0;
+      let expandedModalTags = false;
+      let lastTriggerEl = null;
+
+      function announce(msg) {
+        copyStatus.textContent = msg;
+        if (statusTimer) clearTimeout(statusTimer);
+        statusTimer = setTimeout(function () {
+          copyStatus.textContent = '';
+        }, 2400);
+      }
+
+      // Before (actual previous iteration iframe) / After switcher (O-10)
+      function setViewMode(mode) {
+        const isBefore = mode === 'before';
+        beforeEmbed.hidden = !isBefore;
+        landingPage.hidden = isBefore;
+        btnBefore.setAttribute('aria-pressed', String(isBefore));
+        btnAfter.setAttribute('aria-pressed', String(!isBefore));
+        if (!isBefore) {
+          window.requestAnimationFrame(function () {
+            snapNavIndicator(activeNavIndex);
+          });
+        }
+      }
+
+      btnBefore.addEventListener('click', function () { setViewMode('before'); });
+      btnAfter.addEventListener('click', function () { setViewMode('after'); });
+
+      // Desktop (1440px) / Mobile (375px) switcher
+      function setViewport(mode) {
+        const isMobile = mode === 'mobile';
+        frame.classList.toggle('is-mobile', isMobile);
+        btnMobile.setAttribute('aria-pressed', String(isMobile));
+        btnDesktop.setAttribute('aria-pressed', String(!isMobile));
+        window.requestAnimationFrame(function () {
+          snapNavIndicator(activeNavIndex);
+        });
+      }
+
+      btnDesktop.addEventListener('click', function () { setViewport('desktop'); });
+      btnMobile.addEventListener('click', function () { setViewport('mobile'); });
+
+      // Sticky pill nav active indicator with Apple-style damped spring overshoot (O-04)
+      const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      const finePointerQuery = window.matchMedia ? window.matchMedia('(pointer: fine)') : null;
+      function prefersReducedMotion() {
+        return Boolean(reduceMotionQuery && reduceMotionQuery.matches);
+      }
+
+      let activeNavIndex = 0;
+      const pillSpring = {
+        x: 8,
+        vx: 0,
+        targetX: 8,
+        w: 103.5,
+        vw: 0,
+        targetW: 103.5,
+        rafId: 0,
+        lastTime: 0
+      };
+
+      function measureNavTab(index) {
+        const link = navLinks[index] || navLinks[0];
+        return { x: link.offsetLeft, w: link.offsetWidth };
+      }
+
+      function applyNavIndicator(x, w, vx) {
+        const speed = Math.abs(vx);
+        const stretchX = 1 + Math.min(0.11, speed * 0.00018);
+        const squeezeY = 1 - Math.min(0.055, speed * 0.00009);
+        navIndicator.style.width = w.toFixed(2) + 'px';
+        navIndicator.style.transform =
+          'translate3d(' + x.toFixed(2) + 'px, 0, 0) scale(' + stretchX.toFixed(4) + ', ' + squeezeY.toFixed(4) + ')';
+      }
+
+      function snapNavIndicator(index) {
+        if (pillSpring.rafId) {
+          window.cancelAnimationFrame(pillSpring.rafId);
+          pillSpring.rafId = 0;
+        }
+        const m = measureNavTab(index);
+        pillSpring.x = m.x;
+        pillSpring.targetX = m.x;
+        pillSpring.vx = 0;
+        pillSpring.w = m.w;
+        pillSpring.targetW = m.w;
+        pillSpring.vw = 0;
+        applyNavIndicator(m.x, m.w, 0);
+      }
+
+      function stepNavSpring(now) {
+        const dt = pillSpring.lastTime ? Math.min(0.032, (now - pillSpring.lastTime) / 1000) : 0.016;
+        pillSpring.lastTime = now;
+
+        // Underdamped spring (k=280, c=19 -> lively ~12% overshoot, crisp settle)
+        const kPos = 280;
+        const cPos = 19;
+        const ax = (pillSpring.targetX - pillSpring.x) * kPos - pillSpring.vx * cPos;
+        pillSpring.vx += ax * dt;
+        pillSpring.x += pillSpring.vx * dt;
+
+        const kWidth = 260;
+        const cWidth = 22;
+        const aw = (pillSpring.targetW - pillSpring.w) * kWidth - pillSpring.vw * cWidth;
+        pillSpring.vw += aw * dt;
+        pillSpring.w += pillSpring.vw * dt;
+
+        const settled =
+          Math.abs(pillSpring.targetX - pillSpring.x) < 0.15 &&
+          Math.abs(pillSpring.vx) < 0.5 &&
+          Math.abs(pillSpring.targetW - pillSpring.w) < 0.15 &&
+          Math.abs(pillSpring.vw) < 0.5;
+
+        if (settled) {
+          pillSpring.x = pillSpring.targetX;
+          pillSpring.vx = 0;
+          pillSpring.w = pillSpring.targetW;
+          pillSpring.vw = 0;
+          pillSpring.rafId = 0;
+          pillSpring.lastTime = 0;
+          applyNavIndicator(pillSpring.x, pillSpring.w, 0);
+          return;
+        }
+
+        applyNavIndicator(pillSpring.x, pillSpring.w, pillSpring.vx);
+        pillSpring.rafId = window.requestAnimationFrame(stepNavSpring);
+      }
+
+      function setActiveNav(index) {
+        const nextIndex = Math.max(0, Math.min(navLinks.length - 1, index));
+        const changed = nextIndex !== activeNavIndex;
+        activeNavIndex = nextIndex;
+        navLinks.forEach(function (link, idx) {
+          if (idx === activeNavIndex) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        const m = measureNavTab(activeNavIndex);
+        if (prefersReducedMotion()) {
+          snapNavIndicator(activeNavIndex);
+          return;
+        }
+
+        pillSpring.targetX = m.x;
+        pillSpring.targetW = m.w;
+        if (!pillSpring.rafId && (changed || Math.abs(pillSpring.targetX - pillSpring.x) > 0.25)) {
+          pillSpring.lastTime = 0;
+          pillSpring.rafId = window.requestAnimationFrame(stepNavSpring);
+        }
+      }
+
+      snapNavIndicator(0);
+      if ('ResizeObserver' in window && pillNav) {
+        const navResizeObserver = new ResizeObserver(function () {
+          snapNavIndicator(activeNavIndex);
+        });
+        navResizeObserver.observe(pillNav);
+      }
+
+      let navClickLockUntil = 0;
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navClickLockUntil = performance.now() + 750;
+          setActiveNav(Number(link.dataset.navIndex || 0));
+        });
+      });
+
+      const sectionToIndex = { home: 0, projects: 1, about: 2, experience: 2, contact: 3 };
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(
+          function (entries) {
+            if (performance.now() < navClickLockUntil) return;
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && entry.target.id in sectionToIndex) {
+                setActiveNav(sectionToIndex[entry.target.id]);
+              }
+            });
+          },
+          { rootMargin: '-32% 0px -52% 0px', threshold: 0 }
+        );
+
+        ['home', 'projects', 'about', 'experience', 'contact'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) navObserver.observe(el);
+        });
+
+        const revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // Sticky nav elevation + depth-layered scroll & pointer-reactive ambient light parallax (O-05)
+      let targetScrollY = window.scrollY || 0;
+      let pointerNX = 0;
+      let pointerNY = 0;
+      let ambientRafId = 0;
+
+      function stepAmbientParallax() {
+        if (prefersReducedMotion()) {
+          ambientRafId = 0;
+          return;
+        }
+        const usePointer = Boolean(finePointerQuery && finePointerQuery.matches);
+        let moving = false;
+
+        for (let i = 0; i < ambientLayers.length; i += 1) {
+          const layer = ambientLayers[i];
+          if (!layer.el) continue;
+
+          const rawScroll = (targetScrollY - layer.scrollOrigin) * layer.scrollRate;
+          const scrollShift = Math.max(-layer.scrollClamp, Math.min(layer.scrollClamp, rawScroll));
+          const tx = usePointer ? pointerNX * layer.pointerX : 0;
+          const ty = scrollShift + (usePointer ? pointerNY * layer.pointerY : 0);
+
+          layer.curX += (tx - layer.curX) * 0.085;
+          layer.curY += (ty - layer.curY) * 0.085;
+
+          if (Math.abs(tx - layer.curX) > 0.08 || Math.abs(ty - layer.curY) > 0.08) {
+            moving = true;
+          } else {
+            layer.curX = tx;
+            layer.curY = ty;
+          }
+
+          layer.el.style.translate = layer.curX.toFixed(2) + 'px ' + layer.curY.toFixed(2) + 'px';
+        }
+
+        if (moving) {
+          ambientRafId = window.requestAnimationFrame(stepAmbientParallax);
+        } else {
+          ambientRafId = 0;
+        }
+      }
+
+      function scheduleAmbientParallax() {
+        if (prefersReducedMotion() || ambientRafId) return;
+        ambientRafId = window.requestAnimationFrame(stepAmbientParallax);
+      }
+
+      window.addEventListener('scroll', function () {
+        targetScrollY = window.scrollY || 0;
+        pillNav.classList.toggle('is-stuck', targetScrollY > 95);
+        scheduleAmbientParallax();
+      }, { passive: true });
+
+      window.addEventListener('pointermove', function (e) {
+        if (prefersReducedMotion() || !(finePointerQuery && finePointerQuery.matches)) return;
+        pointerNX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        pointerNY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        scheduleAmbientParallax();
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', function () {
+        pointerNX = 0;
+        pointerNY = 0;
+        scheduleAmbientParallax();
+      }, { passive: true });
+
+      scheduleAmbientParallax();
+
+      // Alive Expertise Bento Tiles: pointer-tracked specular sheen + tactile micro-tilt (O-06)
+      document.querySelectorAll('.bento-card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          if (prefersReducedMotion() || inspectorEnabled || !(finePointerQuery && finePointerQuery.matches)) return;
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const tiltY = ((px - 0.5) * 6.0).toFixed(2);
+          const tiltX = ((0.5 - py) * 6.0).toFixed(2);
+          card.classList.add('is-tilting');
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          card.style.setProperty('--lift-y', '-5px');
+          card.style.setProperty('--tilt-x', tiltX + 'deg');
+          card.style.setProperty('--tilt-y', tiltY + 'deg');
+        }, { passive: true });
+
+        card.addEventListener('pointerleave', function () {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--lift-y', '0px');
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        }, { passive: true });
+      });
+
+      // Experience accordion smooth expand/collapse
+      document.querySelectorAll('.exp-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            panel.classList.toggle('is-open', !expanded);
+          }
+        });
+      });
+
+      // Resume placeholder announcement
+      resumeLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        announce('Resume PDF URL pending owner confirmation in P1-3');
+      });
+
+      // Project Detail Modal (1809:353)
+      const modalBackdrop = document.getElementById('project-modal-backdrop');
+      const modalClose = document.getElementById('modal-close');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTitle = document.getElementById('modal-title');
+      const modalLiveLink = document.getElementById('modal-live-link');
+      const modalLiveLabel = document.getElementById('modal-live-label');
+      const modalMetrics = document.getElementById('modal-metrics');
+      const modalTags = document.getElementById('modal-tags');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalRepoLink = document.getElementById('modal-repo-link');
+      const modalPrev = document.getElementById('modal-prev');
+      const modalNext = document.getElementById('modal-next');
+      const modalPrevName = document.getElementById('modal-prev-name');
+      const modalNextName = document.getElementById('modal-next-name');
+
+      function renderModalTags(tags) {
+        modalTags.textContent = '';
+        const limit = expandedModalTags ? tags.length : Math.min(3, tags.length);
+        for (let i = 0; i < limit; i += 1) {
+          const pill = document.createElement('span');
+          pill.className = 'coral-pill';
+          pill.textContent = tags[i];
+          modalTags.appendChild(pill);
+        }
+        if (tags.length > 3 && !expandedModalTags) {
+          const moreBtn = document.createElement('button');
+          moreBtn.type = 'button';
+          moreBtn.className = 'coral-pill modal-more-btn';
+          moreBtn.textContent = '+' + (tags.length - 3) + ' more';
+          moreBtn.addEventListener('click', function () {
+            expandedModalTags = true;
+            renderModalTags(tags);
+          });
+          modalTags.appendChild(moreBtn);
+        }
+      }
+
+      function renderModal(index) {
+        activeModalIdx = (index + PROJECTS.length) % PROJECTS.length;
+        const proj = PROJECTS[activeModalIdx];
+        const prevProj = PROJECTS[(activeModalIdx - 1 + PROJECTS.length) % PROJECTS.length];
+        const nextProj = PROJECTS[(activeModalIdx + 1) % PROJECTS.length];
+
+        modalCategory.textContent = proj.category;
+        modalTitle.textContent = proj.name;
+        modalLiveLink.href = proj.liveUrl;
+        modalLiveLabel.textContent = proj.liveLabel;
+        modalRepoLink.href = proj.repoUrl;
+        modalDesc.textContent = proj.desc;
+        modalPrevName.textContent = prevProj.name;
+        modalNextName.textContent = nextProj.name;
+
+        modalMetrics.textContent = '';
+        proj.metrics.forEach(function (m) {
+          const box = document.createElement('div');
+          box.className = 'modal-metric-box';
+          const v = document.createElement('span');
+          v.className = 'modal-metric-val';
+          v.textContent = m.val;
+          const l = document.createElement('span');
+          l.className = 'modal-metric-lbl';
+          l.textContent = m.lbl;
+          box.appendChild(v);
+          box.appendChild(l);
+          modalMetrics.appendChild(box);
+        });
+
+        expandedModalTags = false;
+        renderModalTags(proj.tags);
+      }
+
+      const modalDialog = modalBackdrop.querySelector('.project-modal');
+      const modalBackgroundRegions = [
+        document.querySelector('.preview-toolbar'),
+        document.querySelector('.preview-stage'),
+        dictionary
+      ];
+
+      function setBackgroundInert(isInert) {
+        modalBackgroundRegions.forEach(function (el) {
+          if (el) el.inert = isInert;
+        });
+      }
+
+      function getModalFocusables() {
+        return Array.from(
+          modalDialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+          return !el.hidden && el.offsetParent !== null;
+        });
+      }
+
+      function openModal(index, trigger) {
+        lastTriggerEl = trigger || null;
+        renderModal(index);
+        modalBackdrop.hidden = false;
+        setBackgroundInert(true);
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.hidden = true;
+        setBackgroundInert(false);
+        if (lastTriggerEl) {
+          lastTriggerEl.focus();
+        }
+      }
+
+      modalBackdrop.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab' || modalBackdrop.hidden) return;
+        const focusables = getModalFocusables();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      // iOS Haptic Touch press-and-hold on ProjectsGlassShowcase cards (O-08)
+      const HOLD_DURATION_MS = 550;
+      const HOLD_MOVE_LIMIT_PX = 10;
+      const QUICK_TAP_MS = 220;
+
+      document.querySelectorAll('.project-card').forEach(function (card) {
+        let holding = false;
+        let completed = false;
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let rafId = 0;
+        let nudgeTimer = 0;
+        let popTimer = 0;
+
+        function setFill(progress, visible) {
+          card.style.setProperty('--hold-p', String(progress));
+          card.style.setProperty('--hold-vis', visible ? '1' : '0');
+        }
+
+        function drainFill() {
+          card.classList.remove('is-holding');
+          card.classList.add('is-draining');
+          setFill(0, false);
+        }
+
+        function cancelHold(allowNudge) {
+          if (!holding) return;
+          const elapsed = performance.now() - startTime;
+          holding = false;
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (allowNudge && !completed && elapsed < QUICK_TAP_MS && !prefersReducedMotion()) {
+            card.classList.remove('is-holding');
+            card.classList.add('is-draining');
+            setFill(0.24, true);
+            announce('Press and hold card briefly to open details (or press Enter)');
+            if (nudgeTimer) clearTimeout(nudgeTimer);
+            nudgeTimer = setTimeout(function () {
+              setFill(0, false);
+            }, 180);
+            return;
+          }
+          drainFill();
+        }
+
+        function stepHold(now) {
+          if (!holding) return;
+          const raw = Math.min(1, (now - startTime) / HOLD_DURATION_MS);
+          const eased = 1 - Math.pow(1 - raw, 1.45);
+          setFill(eased.toFixed(4), true);
+
+          if (raw >= 1) {
+            holding = false;
+            completed = true;
+            rafId = 0;
+            card.classList.remove('is-holding');
+            card.classList.add('is-popped');
+            if (navigator.vibrate) {
+              try { navigator.vibrate(12); } catch (err) { /* ignore unsupported */ }
+            }
+            openModal(Number(card.dataset.projectIndex || 0), card);
+            if (popTimer) clearTimeout(popTimer);
+            popTimer = setTimeout(function () {
+              card.classList.remove('is-popped');
+              drainFill();
+            }, 220);
+            return;
+          }
+          rafId = window.requestAnimationFrame(stepHold);
+        }
+
+        card.addEventListener('pointerdown', function (e) {
+          if (inspectorEnabled || e.button !== 0) return;
+          if (nudgeTimer) clearTimeout(nudgeTimer);
+          if (popTimer) clearTimeout(popTimer);
+
+          if (prefersReducedMotion()) {
+            completed = true;
+            openModal(Number(card.dataset.projectIndex || 0), card);
+            return;
+          }
+
+          holding = true;
+          completed = false;
+          pointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          startTime = performance.now();
+          card.classList.remove('is-draining', 'is-popped');
+          card.classList.add('is-holding');
+          setFill(0.02, true);
+          if (card.setPointerCapture) {
+            try { card.setPointerCapture(pointerId); } catch (err) { /* ignore */ }
+          }
+          rafId = window.requestAnimationFrame(stepHold);
+        });
+
+        card.addEventListener('pointermove', function (e) {
+          if (!holding || e.pointerId !== pointerId) return;
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > HOLD_MOVE_LIMIT_PX) {
+            cancelHold(false);
+          }
+        });
+
+        card.addEventListener('pointerup', function (e) {
+          if (e.pointerId !== pointerId) return;
+          cancelHold(true);
+        });
+
+        card.addEventListener('pointercancel', function () {
+          cancelHold(false);
+        });
+
+        card.addEventListener('keydown', function (e) {
+          if (inspectorEnabled) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(Number(card.dataset.projectIndex || 0), card);
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalPrev.addEventListener('click', function () { renderModal(activeModalIdx - 1); });
+      modalNext.addEventListener('click', function () { renderModal(activeModalIdx + 1); });
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      // Deep-hover component inspector + keyboard shortcuts (I / C / Escape)
+      function clearHighlight() {
+        if (activePartEl) {
+          activePartEl.classList.remove('inspect-highlight');
+          activePartEl = null;
+        }
+        tooltip.hidden = true;
+      }
+
+      function highlightElement(el, clientX, clientY) {
+        if (activePartEl && activePartEl !== el) {
+          activePartEl.classList.remove('inspect-highlight');
+        }
+        activePartEl = el;
+        activePartEl.classList.add('inspect-highlight');
+
+        tipPart.textContent = el.dataset.part || '';
+        tipFile.textContent = el.dataset.file || '';
+        tipDesc.textContent = el.dataset.desc || '';
+        tooltip.hidden = false;
+
+        if (typeof clientX === 'number' && typeof clientY === 'number') {
+          const pad = 14;
+          const rect = tooltip.getBoundingClientRect();
+          const left = Math.min(window.innerWidth - rect.width - pad, clientX + pad);
+          const top = Math.min(window.innerHeight - rect.height - pad, clientY + pad);
+          tooltip.style.left = Math.max(pad, left) + 'px';
+          tooltip.style.top = Math.max(pad, top) + 'px';
+        }
+      }
+
+      function setInspector(enabled) {
+        inspectorEnabled = enabled;
+        document.body.classList.toggle('inspector-active', enabled);
+        btnInspector.setAttribute('aria-pressed', String(enabled));
+        if (!enabled) {
+          clearHighlight();
+          announce('Inspector off');
+        } else {
+          announce('Inspector on: hover parts, press C to copy');
+        }
+      }
+
+      btnInspector.addEventListener('click', function () {
+        setInspector(!inspectorEnabled);
+      });
+
+      document.addEventListener('pointermove', function (e) {
+        if (!inspectorEnabled) return;
+        const target = e.target.closest('[data-part]');
+        if (!target) {
+          clearHighlight();
+          return;
+        }
+        highlightElement(target, e.clientX, e.clientY);
+      });
+
+      function copyPartName(el) {
+        if (!el || !el.dataset.part) return;
+        const name = el.dataset.part;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(name).then(function () {
+            announce('Copied ' + name);
+          }).catch(function () {
+            announce('Selected ' + name);
+          });
+        } else {
+          announce('Selected ' + name);
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'escape') {
+          if (!modalBackdrop.hidden) {
+            closeModal();
+          } else if (!dictionary.hidden) {
+            dictionary.hidden = true;
+            btnDictionary.setAttribute('aria-pressed', 'false');
+          } else if (inspectorEnabled) {
+            setInspector(false);
+          }
+          return;
+        }
+
+        if (key === 'i') {
+          setInspector(!inspectorEnabled);
+        } else if (key === 'c' && activePartEl) {
+          copyPartName(activePartEl);
+        }
+      });
+
+      // Populate Component Dictionary from all [data-part] elements
+      const partNodes = Array.from(document.querySelectorAll('[data-part]'));
+      partNodes.forEach(function (el) {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'dict-item';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'dict-item-name';
+        nameEl.textContent = el.dataset.part || '';
+
+        const fileEl = document.createElement('span');
+        fileEl.className = 'dict-item-file';
+        fileEl.textContent = el.dataset.file || '';
+
+        const descEl = document.createElement('span');
+        descEl.className = 'dict-item-desc';
+        descEl.textContent = el.dataset.desc || '';
+
+        item.appendChild(nameEl);
+        item.appendChild(fileEl);
+        item.appendChild(descEl);
+
+        item.addEventListener('mouseenter', function () {
+          if (activePartEl && activePartEl !== el) {
+            activePartEl.classList.remove('inspect-highlight');
+          }
+          activePartEl = el;
+          el.classList.add('inspect-highlight');
+        });
+
+        item.addEventListener('mouseleave', function () {
+          if (!inspectorEnabled) clearHighlight();
+        });
+
+        item.addEventListener('click', function () {
+          setInspector(true);
+          if (el.id !== 'project-modal-backdrop' && !el.closest('#project-modal-backdrop')) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          const r = el.getBoundingClientRect();
+          highlightElement(el, r.left + 20, r.top + 20);
+          copyPartName(el);
+        });
+
+        dictionaryList.appendChild(item);
+      });
+
+      function setDictionary(open) {
+        dictionary.hidden = !open;
+        btnDictionary.setAttribute('aria-pressed', String(open));
+      }
+
+      btnDictionary.addEventListener('click', function () {
+        setDictionary(dictionary.hidden);
+      });
+
+      btnDictClose.addEventListener('click', function () {
+        setDictionary(false);
+      });
+    })();
+  </script>
+</body>
+</html>

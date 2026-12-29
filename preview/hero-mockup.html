@@ -6,7 +6,12 @@
   <title>Home - Desktop - 01 (1:1 Mockup) — Josh Bernard Magsipoc</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fa8072'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('is-embed');
+    }
+  </script>
   <style>
     @font-face {
       font-family: 'Aspekta';
@@ -34,7 +39,9 @@
       --surface-projects: rgba(251, 157, 148, 0.20);
       --surface-projects-glass: linear-gradient(160deg, rgba(251, 157, 148, 0.25) 0%, rgba(251, 157, 148, 0.14) 55%, rgba(29, 27, 23, 0.24) 100%);
       --surface-glass-cream: rgba(233, 226, 211, 0.20);
-      --surface-glass-bento: linear-gradient(160deg, rgba(244, 240, 234, 0.22) 0%, rgba(233, 226, 211, 0.12) 38%, rgba(29, 27, 23, 0.48) 100%);
+      --surface-glass-bento: linear-gradient(165deg, rgba(44, 39, 34, 0.64) 0%, rgba(29, 27, 23, 0.72) 100%);
+      --surface-heading-scrim: radial-gradient(ellipse 76% 86% at 42% 52%, rgba(29, 27, 23, 0.70) 0%, rgba(29, 27, 23, 0.42) 56%, transparent 86%);
+      --shadow-heading-halo: 0 2px 20px rgba(29, 27, 23, 0.78);
       --surface-exp-drawer-start: rgba(180, 170, 151, 0.20);
       --surface-exp-drawer-end: rgba(78, 74, 65, 0.20);
       --surface-exp-liquid: linear-gradient(180deg, rgba(196, 186, 168, 0.24) 0%, rgba(62, 58, 50, 0.34) 100%);
@@ -75,7 +82,17 @@
       --surface-modal-nav: rgba(251, 157, 148, 0.14);
       --surface-modal-nav-hover: rgba(251, 157, 148, 0.22);
 
-      /* Preview chrome & wireframe derived tokens */
+      /* Haptic Touch press-and-hold & HD dynamic background caustic tokens */
+      --surface-haptic-wash: linear-gradient(180deg, rgba(253, 207, 204, 0.78) 0%, rgba(250, 128, 114, 0.56) 46%, rgba(251, 157, 148, 0.34) 100%);
+      --haptic-crest: rgba(255, 248, 244, 0.88);
+      --shadow-haptic-crest: inset 0 2px 12px rgba(255, 252, 247, 0.68), 0 -4px 18px rgba(244, 240, 234, 0.28);
+      --caustic-hero: radial-gradient(ellipse 68% 15% at 50% 8%, rgba(255, 248, 240, 0.34) 0%, rgba(251, 157, 148, 0.14) 48%, transparent 74%);
+      --caustic-projects: radial-gradient(ellipse 52% 20% at 84% 33%, rgba(251, 181, 175, 0.34) 0%, rgba(250, 128, 114, 0.12) 48%, transparent 74%);
+      --caustic-expertise: radial-gradient(ellipse 52% 20% at 14% 62%, rgba(253, 207, 204, 0.30) 0%, rgba(233, 226, 211, 0.10) 48%, transparent 74%);
+      --caustic-footer: radial-gradient(ellipse 72% 16% at 50% 94%, rgba(251, 157, 148, 0.32) 0%, rgba(253, 207, 204, 0.16) 46%, transparent 74%);
+      --surface-mobile-scrim: linear-gradient(180deg, transparent 0px, transparent 505px, rgba(29, 27, 23, 0.90) 542px, rgba(29, 27, 23, 0.74) 87%, transparent 94.5%);
+
+      /* Preview chrome derived tokens */
       --surface-chrome: rgba(29, 27, 23, 0.94);
       --surface-chrome-border: rgba(233, 226, 211, 0.16);
       --surface-chrome-control: rgba(233, 226, 211, 0.08);
@@ -83,11 +100,6 @@
       --surface-inspector: rgba(29, 27, 23, 0.97);
       --outline-inspect: rgba(250, 128, 114, 0.90);
       --outline-inspect-fill: rgba(250, 128, 114, 0.12);
-      --wireframe-bg: #e9e2d3;
-      --wireframe-surface: #f4f0ea;
-      --wireframe-stroke: rgba(75, 70, 61, 0.38);
-      --wireframe-hatch: rgba(75, 70, 61, 0.07);
-      --noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 
       /* Typography & timing */
       --font-sans: 'Aspekta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -95,6 +107,7 @@
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
       --ease-spring-soft: cubic-bezier(0.34, 1.32, 0.64, 1);
+      --ease-spring-exp: cubic-bezier(0.34, 1.42, 0.64, 1);
 
       /* Layout metrics */
       --canvas-desktop: 1440px;
@@ -123,6 +136,40 @@
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+    }
+
+    .is-embed .preview-toolbar {
+      display: none !important;
+    }
+
+    .is-embed .preview-stage {
+      padding: 0 !important;
+      min-height: 0 !important;
+    }
+
+    .is-embed .preview-frame {
+      max-width: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      margin-top: 0 !important;
+    }
+
+    .is-embed .nav-sticky-shell {
+      top: 16px !important;
+    }
+
+    .before-embed {
+      width: 100%;
+      height: calc(100vh - var(--toolbar-height) - 36px);
+      min-height: 820px;
+      border: 0;
+      display: block;
+      background: var(--primary-900);
+    }
+
+    .before-embed[hidden],
+    .landing-page[hidden] {
+      display: none;
     }
 
     /* =====================================================================
@@ -417,7 +464,7 @@
     }
 
     /* =====================================================================
-       0. Continuous Atmospheric Canvas & Blurred SVG Ellipse Stack (1743:1062)
+       0. Continuous Dynamic HD Atmospheric Background (preview/assets/bg-hd.jpg)
        ===================================================================== */
     .landing-page {
       position: relative;
@@ -429,26 +476,67 @@
       overflow-x: clip;
     }
 
-    .ambient-bg {
+    .ambient-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-hd-parallax {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      display: block;
+      transform: none;
     }
 
-    .ambient-grain {
+    .ambient-hd-img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      transform: none;
+      animation: none;
+    }
+
+    .ambient-caustic {
       position: absolute;
       inset: 0;
-      z-index: 1;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: soft-light;
+      will-change: transform, opacity;
       pointer-events: none;
-      background-image: var(--noise-svg);
-      background-repeat: repeat;
-      background-size: 220px 220px;
-      mix-blend-mode: overlay;
-      opacity: 0.34;
+    }
+
+    .ambient-caustic-hero {
+      background: var(--caustic-hero);
+      animation: spotlight-shift 14s ease-in-out infinite;
+    }
+
+    .ambient-caustic-projects {
+      background: var(--caustic-projects);
+      animation: light-orbit 16s ease-in-out infinite;
+    }
+
+    .ambient-caustic-expertise {
+      background: var(--caustic-expertise);
+      animation: caustic-drift 18s ease-in-out infinite;
+    }
+
+    .ambient-caustic-footer {
+      background: var(--caustic-footer);
+      animation: sunrise-shimmer 15s ease-in-out infinite;
+    }
+
+    .ambient-mobile-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background: var(--surface-mobile-scrim);
     }
 
     .landing-content {
@@ -458,82 +546,27 @@
       padding-top: 85px;
     }
 
-    .ambient-layer {
-      will-change: transform;
-    }
-
-    .orbit-hero-rim,
-    .orbit-hero-core,
-    .orbit-mid-right,
-    .orbit-mid-left,
-    .orbit-mid-lower,
-    .orbit-footer-dome {
-      transform-box: fill-box;
-      transform-origin: center;
-      will-change: transform;
-    }
-
-    .orbit-hero-rim {
-      animation: spotlight-shift 14s ease-in-out infinite;
-    }
-
-    .orbit-hero-core {
-      animation: ambient-drift 11.5s ease-in-out infinite;
-    }
-
-    .orbit-mid-right {
-      animation: light-orbit 15s ease-in-out infinite;
-    }
-
-    .orbit-mid-left {
-      animation: ambient-drift-alt 17s ease-in-out infinite;
-    }
-
-    .orbit-mid-lower {
-      animation: light-orbit-alt 13.5s ease-in-out infinite;
-    }
-
-    .orbit-footer-dome {
-      animation: spotlight-shift-alt 16s ease-in-out infinite;
-    }
-
-    @keyframes ambient-drift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
-      25% { transform: translate3d(72px, -42px, 0) scale(1.06, 0.96); }
-      50% { transform: translate3d(-56px, 34px, 0) scale(0.95, 1.05); }
-      75% { transform: translate3d(-68px, -28px, 0) scale(1.04, 1.02); }
-    }
-
-    @keyframes ambient-drift-alt {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
-      30% { transform: translate3d(105px, 76px, 0) scale(1.08, 0.95) rotate(2.5deg); }
-      62% { transform: translate3d(-72px, -64px, 0) scale(0.94, 1.07) rotate(-2deg); }
-      84% { transform: translate3d(52px, -42px, 0) scale(1.04, 1.02) rotate(1.2deg); }
+    @keyframes spotlight-shift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+      45% { transform: translate3d(2.4%, 1.2%, 0) scale(1.04); opacity: 1; }
+      75% { transform: translate3d(-2.2%, -0.8%, 0) scale(0.97); opacity: 0.62; }
     }
 
     @keyframes light-orbit {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
-      25% { transform: translate3d(-108px, 68px, 0) scale(1.07, 0.96) rotate(-2.5deg); }
-      50% { transform: translate3d(-44px, -88px, 0) scale(0.95, 1.06) rotate(2deg); }
-      75% { transform: translate3d(84px, -36px, 0) scale(1.05, 1.03) rotate(1.5deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.68; }
+      35% { transform: translate3d(-3.2%, 1.8%, 0) scale(1.06); opacity: 0.98; }
+      70% { transform: translate3d(2.6%, -2.0%, 0) scale(0.96); opacity: 0.58; }
     }
 
-    @keyframes light-orbit-alt {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
-      33% { transform: translate3d(-96px, -68px, 0) scale(1.08, 0.96) rotate(-2.2deg); }
-      66% { transform: translate3d(68px, 78px, 0) scale(0.95, 1.07) rotate(2deg); }
+    @keyframes caustic-drift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.66; }
+      40% { transform: translate3d(3.0%, -1.8%, 0) scale(1.05); opacity: 0.96; }
+      75% { transform: translate3d(-2.5%, 2.2%, 0) scale(0.96); opacity: 0.56; }
     }
 
-    @keyframes spotlight-shift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
-      35% { transform: translate3d(-74px, 46px, 0) scale(1.07, 0.95); }
-      70% { transform: translate3d(82px, -34px, 0) scale(0.96, 1.06); }
-    }
-
-    @keyframes spotlight-shift-alt {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
-      40% { transform: translate3d(78px, -48px, 0) scale(1.07, 0.96); }
-      75% { transform: translate3d(-66px, 34px, 0) scale(0.96, 1.05); }
+    @keyframes sunrise-shimmer {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.70; }
+      50% { transform: translate3d(-2.0%, -1.4%, 0) scale(1.05); opacity: 1; }
     }
 
     /* Shared iOS Liquid Glass material (single backdrop-filter surface rule) */
@@ -676,6 +709,7 @@
     .hero-line-top {
       display: block;
       white-space: nowrap;
+      margin-left: 0.063em;
     }
 
     .hero-line-bottom-row {
@@ -689,14 +723,18 @@
     .hero-line-bottom {
       display: block;
       white-space: nowrap;
+      margin-left: -0.048em;
     }
 
-    /* Scroll Down CTA (1743:1043 — 248x76px coral pill) */
+    /* Scroll Down CTA (1743:1043 — 248x76px coral pill, centered on magsipoc x-height midline + magnetic elastic spring O-13) */
     .hero-cta {
+      --cta-y: clamp(12px, 2.16cqi, 26px);
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mag-s: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
       min-width: clamp(188px, 20.4cqi, 248px);
       height: clamp(58px, 6.25cqi, 76px);
       padding: 0 clamp(22px, 2.6cqi, 32px);
@@ -712,28 +750,33 @@
       letter-spacing: -0.01em;
       white-space: nowrap;
       flex-shrink: 0;
-      transform: translateY(10px);
+      will-change: transform;
+      transform: translate3d(var(--mag-x), calc(var(--cta-y) + var(--mag-y)), 0) scale(var(--mag-s));
       transition:
-        transform 220ms var(--ease-apple),
         background-color 220ms var(--ease-apple),
         box-shadow 220ms var(--ease-apple);
     }
 
     .hero-cta:hover {
       background: var(--accent-400);
-      transform: translateY(13px);
       box-shadow: var(--shadow-cta-hover);
     }
 
-    .hero-cta:active {
-      transform: translateY(12px) scale(0.975);
+    .hero-cta-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(var(--mag-ix, 0px), var(--mag-iy, 0px), 0);
     }
 
     .hero-cta svg {
       width: 22px;
       height: 22px;
       flex-shrink: 0;
-      transition: transform 220ms var(--ease-apple);
+      transition: transform 240ms var(--ease-spring-exp);
     }
 
     .hero-cta:hover svg {
@@ -826,18 +869,24 @@
       color: var(--primary-50);
     }
 
-    .projects-subtitle {
-      margin: 14px 0 0;
-      max-width: 392px;
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      color: var(--primary-50);
+    .stack-heading {
+      position: relative;
+      display: inline-block;
+      isolation: isolate;
+      text-shadow: var(--shadow-heading-halo);
+    }
+
+    .stack-heading::before {
+      content: '';
+      position: absolute;
+      inset: -18px -36px;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--surface-heading-scrim);
     }
 
     .projects-showcase {
-      margin-top: 48px;
+      margin-top: 36px;
       width: 100%;
       border-radius: 88px;
       padding: 72px;
@@ -865,6 +914,10 @@
       flex-direction: column;
       align-items: center;
       gap: 16px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-y;
     }
 
     .project-stage {
@@ -893,6 +946,31 @@
       pointer-events: none;
     }
 
+    .haptic-wash {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .haptic-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-haptic-wash);
+      border-top: 2px solid var(--haptic-crest);
+      box-shadow: var(--shadow-haptic-crest);
+      transform-origin: bottom center;
+      transform: scaleY(var(--hold-p, 0));
+      opacity: var(--hold-vis, 0);
+      will-change: transform, opacity;
+    }
+
+    .project-card.is-draining .haptic-fill {
+      transition: transform 280ms var(--ease-apple), opacity 240ms var(--ease-apple);
+    }
+
     .project-stage.tone-1 { background: var(--surface-tile-1); }
     .project-stage.tone-2 { background: var(--surface-tile-2); }
     .project-stage.tone-3 { background: var(--surface-tile-3); }
@@ -904,8 +982,16 @@
       border-color: var(--hairline-specular);
     }
 
-    .project-card:active .project-stage {
-      transform: scale(0.985) translateY(-1px);
+    .project-card.is-holding .project-stage {
+      transform: scale(0.975);
+      border-color: var(--hairline-specular);
+      box-shadow: var(--shadow-card);
+      transition: transform 180ms var(--ease-apple), border-color 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple);
+    }
+
+    .project-card.is-popped .project-stage {
+      transform: scale(1.03);
+      transition: transform 160ms var(--ease-spring);
     }
 
     /* Vector device showcase anchored to bottom edge of 60px tile (~86% portrait silhouette) */
@@ -1051,55 +1137,44 @@
       }
     }
 
-    .bento-card-title {
+    .stack-label {
       margin: 0;
-      font-size: 24px;
-      font-weight: 500;
+      font-size: 15px;
+      font-weight: 400;
       line-height: 1.2;
       letter-spacing: -0.01em;
       text-transform: lowercase;
     }
 
-    .bento-card-title.lg {
-      font-size: 32px;
+    .bento-glass .stack-label {
+      color: var(--primary-100);
     }
 
-    .bento-card-copy {
-      margin: 10px 0 0;
-      font-size: 16px;
-      line-height: 1.45;
-      max-width: 48ch;
+    .bento-cream .stack-label {
+      color: var(--primary-700);
     }
 
-    .bento-icon-wrap {
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.85;
+    .bento-coral .stack-label {
+      color: var(--primary-800);
     }
 
-    .bento-diagram {
-      margin: 18px 0;
-      padding: 14px 0;
-      border-top: 1px solid var(--primary-800);
-      border-bottom: 1px solid var(--primary-800);
-      color: var(--primary-900);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      flex-wrap: wrap;
+    .stack-items {
+      margin: 18px 0 0;
+      font-size: clamp(22px, 1.9vw, 27px);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
     }
 
-    .bento-diagram-step {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .stack-items-hero {
+      margin: 24px 0 0;
+      font-size: clamp(32px, 3.4vw, 48px);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      text-transform: lowercase;
+      max-width: 16ch;
     }
 
     /* Row 3 full-width card (frame 6 — h=276px) */
@@ -1139,29 +1214,23 @@
       min-height: 179px;
       border-radius: 14px;
       background: var(--primary-200);
-      color: var(--primary-800);
+      color: var(--primary-900);
       box-shadow: var(--shadow-well-inset);
-      padding: 24px 28px;
+      padding: 28px 32px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px 28px;
-      align-content: center;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 36px;
+      align-items: center;
     }
 
-    .stack-col-title {
-      margin: 0 0 6px;
-      font-size: 15px;
-      font-weight: 600;
+    .cred-item {
+      margin: 0;
+      font-size: clamp(18px, 1.55vw, 22px);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
       text-transform: lowercase;
       color: var(--primary-900);
-    }
-
-    .stack-col-list {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--primary-800);
-      text-transform: lowercase;
     }
 
     /* =====================================================================
@@ -1187,10 +1256,28 @@
     }
 
     .exp-item {
+      --exp-lift: 0px;
       border-radius: 21px;
       background: var(--surface-exp-liquid);
       border: 1px solid var(--hairline-strong);
       overflow: hidden;
+      will-change: transform;
+      transform: translate3d(0, var(--exp-lift), 0);
+      transition:
+        transform 440ms var(--ease-spring-exp),
+        border-color 260ms var(--ease-apple),
+        box-shadow 300ms var(--ease-apple);
+    }
+
+    @media (pointer: fine) {
+      .exp-item:hover {
+        border-color: var(--hairline-specular);
+        box-shadow: var(--shadow-bento-hover);
+      }
+    }
+
+    .exp-item.is-open {
+      border-color: var(--hairline-specular);
     }
 
     .exp-trigger {
@@ -1210,7 +1297,9 @@
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow-well-inset);
-      transition: background-color 200ms var(--ease-apple), transform 140ms var(--ease-apple);
+      transition:
+        background-color 200ms var(--ease-apple),
+        transform 240ms var(--ease-spring-exp);
     }
 
     .exp-trigger:hover {
@@ -1218,7 +1307,7 @@
     }
 
     .exp-trigger:active {
-      transform: scale(0.99);
+      transform: scale(0.985);
     }
 
     .exp-identity {
@@ -1234,6 +1323,11 @@
       border-radius: 3px;
       background: var(--accent-500);
       flex-shrink: 0;
+      transition: transform 480ms var(--ease-spring-exp);
+    }
+
+    .exp-item.is-open .exp-badge-mark {
+      transform: scale(1.06) rotate(-3deg);
     }
 
     .exp-org {
@@ -1282,10 +1376,15 @@
       height: 24px;
       color: var(--primary-50);
       flex-shrink: 0;
+      transition: transform 460ms var(--ease-spring-exp);
+    }
+
+    .exp-trigger[aria-expanded='true'] .exp-icon {
+      transform: rotate(180deg);
     }
 
     .exp-icon .plus-v {
-      transition: transform 260ms var(--ease-apple), opacity 220ms var(--ease-apple);
+      transition: transform 320ms var(--ease-spring-exp), opacity 220ms var(--ease-apple);
       transform-origin: 12px 12px;
     }
 
@@ -1299,8 +1398,8 @@
       grid-template-rows: 0fr;
       opacity: 0;
       transition:
-        grid-template-rows 340ms var(--ease-apple),
-        opacity 260ms var(--ease-apple);
+        grid-template-rows 480ms var(--ease-spring-exp),
+        opacity 280ms var(--ease-apple);
     }
 
     .exp-panel.is-open {
@@ -1313,7 +1412,14 @@
     }
 
     .exp-panel-body {
-      padding: 24px 28px 26px;
+      padding: 22px 28px 24px;
+      transform: translateY(-10px) scale(0.985);
+      transform-origin: top center;
+      transition: transform 480ms var(--ease-spring-exp);
+    }
+
+    .exp-panel.is-open .exp-panel-body {
+      transform: translateY(0) scale(1);
     }
 
     .exp-summary {
@@ -1683,6 +1789,7 @@
     }
 
     .preview-frame.is-mobile .hero-cta {
+      --cta-y: 0px;
       min-width: 0;
       height: 50px;
       padding: 0 24px;
@@ -1720,18 +1827,8 @@
       padding: 36px var(--gutter-mobile) 36px;
     }
 
-    .preview-frame.is-mobile .hero-spot-scale {
-      transform-origin: 720px 0px;
-      transform: scaleY(0.46) translateY(-54px);
-    }
-
-    .preview-frame.is-mobile .footer-spot-scale {
-      transform-origin: 720px 4711px;
-      transform: scaleY(0.48) translateY(96px);
-    }
-
-    .preview-frame.is-mobile .projects-subtitle {
-      font-size: 16px;
+    .preview-frame.is-mobile .ambient-mobile-scrim {
+      display: block;
     }
 
     .preview-frame.is-mobile .projects-showcase {
@@ -1865,14 +1962,8 @@
         padding-top: 24px;
       }
 
-      .hero-spot-scale {
-        transform-origin: 720px 0px;
-        transform: scaleY(0.46) translateY(-54px);
-      }
-
-      .footer-spot-scale {
-        transform-origin: 720px 4711px;
-        transform: scaleY(0.48) translateY(96px);
+      .ambient-mobile-scrim {
+        display: block;
       }
 
       .hero-section {
@@ -1925,6 +2016,7 @@
       }
 
       .hero-cta {
+        --cta-y: 0px;
         min-width: 0;
         height: 50px;
         padding: 0 24px;
@@ -1952,8 +2044,7 @@
         min-height: 40px;
       }
 
-      .intro-bio,
-      .projects-subtitle {
+      .intro-bio {
         font-size: 16px;
       }
 
@@ -2089,14 +2180,35 @@
 
       .nav-indicator,
       .hero-cta,
+      .hero-cta svg,
       .project-stage,
+      .haptic-fill,
       .device-svg,
       .bento-card,
       .bento-card::before,
+      .exp-item,
+      .exp-trigger,
+      .exp-badge-mark,
+      .exp-icon,
       .exp-panel,
+      .exp-panel-body,
       .exp-icon .plus-v,
-      .ambient-layer {
+      .ambient-hd-parallax {
         transition: none !important;
+      }
+
+      .hero-cta {
+        --mag-x: 0px;
+        --mag-y: 0px;
+        --mag-s: 1;
+      }
+
+      .hero-cta-inner,
+      .exp-item,
+      .exp-trigger:active,
+      .exp-item.is-open .exp-badge-mark,
+      .exp-panel-body {
+        transform: none !important;
       }
 
       .bento-card:hover,
@@ -2108,102 +2220,20 @@
         opacity: 0 !important;
       }
 
-      .ambient-layer {
+      .ambient-hd-parallax {
         transform: none !important;
       }
 
-      .orbit-hero-rim,
-      .orbit-hero-core,
-      .orbit-mid-right,
-      .orbit-mid-left,
-      .orbit-mid-lower,
-      .orbit-footer-dome {
+      .ambient-hd-img {
         animation: none !important;
         transform: none !important;
       }
-    }
 
-    /* =====================================================================
-       BEFORE Mode — Unstyled Architectural Wireframe Baseline
-       ===================================================================== */
-    .preview-frame.is-before .landing-page {
-      background: var(--wireframe-bg);
-      color: var(--primary-700);
-    }
-
-    .preview-frame.is-before .ambient-bg {
-      display: none;
-    }
-
-    .preview-frame.is-before .ambient-grain {
-      background-image:
-        repeating-linear-gradient(
-          -45deg,
-          transparent,
-          transparent 16px,
-          var(--wireframe-hatch) 16px,
-          var(--wireframe-hatch) 17px
-        );
-      mix-blend-mode: normal;
-      opacity: 1;
-    }
-
-    .preview-frame.is-before .reveal {
-      opacity: 1;
-      transform: none;
-    }
-
-    .preview-frame.is-before .pill-nav,
-    .preview-frame.is-before .projects-showcase,
-    .preview-frame.is-before .project-stage,
-    .preview-frame.is-before .bento-card,
-    .preview-frame.is-before .bento-wide-well,
-    .preview-frame.is-before .exp-item,
-    .preview-frame.is-before .exp-trigger,
-    .preview-frame.is-before .hero-cta,
-    .preview-frame.is-before .contact-block,
-    .preview-frame.is-before .intro-bio {
-      background: var(--wireframe-surface) !important;
-      color: var(--primary-700) !important;
-      border: 1.5px dashed var(--wireframe-stroke) !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-    }
-
-    .preview-frame.is-before .nav-indicator {
-      background: transparent;
-      border: 1.5px solid var(--primary-700);
-    }
-
-    .preview-frame.is-before .hero-heading,
-    .preview-frame.is-before .hero-role,
-    .preview-frame.is-before .section-title,
-    .preview-frame.is-before .projects-subtitle,
-    .preview-frame.is-before .project-caption,
-    .preview-frame.is-before .bento-wide-heading,
-    .preview-frame.is-before .bento-wide-meta,
-    .preview-frame.is-before .exp-org,
-    .preview-frame.is-before .exp-role,
-    .preview-frame.is-before .exp-dates-loc,
-    .preview-frame.is-before .exp-loc,
-    .preview-frame.is-before .exp-summary,
-    .preview-frame.is-before .footer-headline,
-    .preview-frame.is-before .footer-bracket-link,
-    .preview-frame.is-before .footer-copyright,
-    .preview-frame.is-before .nav-link {
-      color: var(--primary-700) !important;
-      font-family: var(--font-mono);
-    }
-
-    .preview-frame.is-before .project-stage::before {
-      display: none;
-    }
-
-    .preview-frame.is-before .coral-pill,
-    .preview-frame.is-before .exp-badge-mark {
-      background: var(--wireframe-bg);
-      color: var(--primary-700);
-      border: 1px dashed var(--wireframe-stroke);
+      .ambient-caustic {
+        animation: none !important;
+        transform: none !important;
+        translate: none !important;
+      }
     }
   </style>
 </head>
@@ -2213,8 +2243,8 @@
       <span class="toolbar-title">Home - Desktop - 01 (1:1)</span>
 
       <div class="segmented" role="group" aria-label="Before and after view switcher">
-        <button type="button" class="tool-btn" id="btn-before" aria-pressed="false">Before (wireframe)</button>
-        <button type="button" class="tool-btn" id="btn-after" aria-pressed="true">After (1:1 styled)</button>
+        <button type="button" class="tool-btn" id="btn-before" aria-pressed="false">Before (prev)</button>
+        <button type="button" class="tool-btn" id="btn-after" aria-pressed="true">After (current)</button>
       </div>
 
       <div class="segmented" role="group" aria-label="Viewport size switcher">
@@ -2245,105 +2275,45 @@
 
   <main class="preview-stage">
     <div class="preview-frame" id="preview-frame">
+      <iframe
+        class="before-embed"
+        id="before-embed"
+        title="Previous iteration preview"
+        src="./hero-mockup-prev.html?embed=1"
+        hidden
+      ></iframe>
+
       <div
         class="landing-page"
+        id="landing-page"
         data-part="LandingCanvas"
         data-file="src/App.tsx"
-        data-desc="Figma 43:1063 (1440x4711) dark-canvas (#1d1b17) full 5-section landing page with continuous blurred radial glow SVG stack and film grain."
+        data-desc="Figma 43:1063 (1440x4711) dark-canvas (#1d1b17) full 5-section landing page with HD dynamic backdrop."
       >
-        <!-- 0. Exact Figma Continuous Atmospheric Background (1743:1062) -->
-        <svg
-          class="ambient-bg"
-          viewBox="0 0 1440 4711"
-          preserveAspectRatio="xMidYMin slice"
-          aria-hidden="true"
-          data-part="AmbientGlowSVG"
-          data-file="src/components/AmbientGlowBackground.tsx"
-          data-desc="Figma 1743:1062 exact 11-ellipse gaussian-blurred studio spotlight, side coral/peach blooms, and footer sunrise dome over --primary-900."
-        >
-          <defs>
-            <filter id="blur-100" filterUnits="userSpaceOnUse" x="-900" y="-900" width="3240" height="6511">
-              <feGaussianBlur stdDeviation="100" />
-            </filter>
-            <filter id="blur-68" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2840" height="6111">
-              <feGaussianBlur stdDeviation="68" />
-            </filter>
-            <radialGradient id="grad-depth" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" style="stop-color: var(--primary-700)" />
-              <stop offset="100%" style="stop-color: var(--primary-900)" />
-            </radialGradient>
-            <radialGradient id="grad-hero-cream" cx="50%" cy="46%" r="54%">
-              <stop offset="0%" style="stop-color: var(--primary-50)" />
-              <stop offset="68%" style="stop-color: var(--primary-100)" />
-              <stop offset="100%" style="stop-color: var(--primary-100)" />
-            </radialGradient>
-            <radialGradient id="grad-side-coral" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" style="stop-color: var(--accent-300); stop-opacity: 0.96" />
-              <stop offset="44%" style="stop-color: var(--accent-300); stop-opacity: 0.72" />
-              <stop offset="76%" style="stop-color: var(--primary-700); stop-opacity: 0.88" />
-              <stop offset="100%" style="stop-color: var(--primary-900); stop-opacity: 0" />
-            </radialGradient>
-            <radialGradient id="grad-side-peach" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" style="stop-color: var(--accent-200); stop-opacity: 0.92" />
-              <stop offset="44%" style="stop-color: var(--accent-200); stop-opacity: 0.64" />
-              <stop offset="76%" style="stop-color: var(--primary-700); stop-opacity: 0.86" />
-              <stop offset="100%" style="stop-color: var(--primary-900); stop-opacity: 0" />
-            </radialGradient>
-          </defs>
-
-          <rect width="1440" height="4711" fill="var(--primary-900)" />
-
-          <!-- Hero depth pool + studio spotlight (scaled proportionally on <= 640px mobile) -->
-          <g class="hero-spot-scale">
-            <ellipse cx="704" cy="525" rx="1159" ry="801.5" fill="url(#grad-depth)" filter="url(#blur-100)" />
-            <g class="ambient-layer" id="ambient-hero-wrap">
-              <g class="orbit-hero-rim">
-                <ellipse cx="720" cy="-41" rx="793" ry="689" fill="var(--primary-600)" filter="url(#blur-100)" />
-                <ellipse cx="720" cy="535" rx="1010" ry="435" fill="var(--accent-400)" filter="url(#blur-100)" />
-              </g>
-              <g class="orbit-hero-core">
-                <ellipse cx="720" cy="256" rx="720" ry="221.5" fill="var(--primary-600)" filter="url(#blur-68)" />
-                <ellipse cx="720" cy="445" rx="970" ry="415" fill="url(#grad-hero-cream)" filter="url(#blur-100)" />
-              </g>
-            </g>
-          </g>
-
-          <!-- Mid-page ambient side glows (diagonal S-curve dark chasm with asynchronous drift + depth parallax) -->
-          <g class="ambient-layer" id="ambient-mid-a-wrap">
-            <g class="orbit-mid-right">
-              <ellipse cx="1224" cy="1520" rx="870.5" ry="801.5" fill="url(#grad-side-coral)" filter="url(#blur-100)" />
-            </g>
-          </g>
-          <g class="ambient-layer" id="ambient-mid-b-wrap">
-            <g class="orbit-mid-left">
-              <ellipse cx="-112" cy="2628" rx="870.5" ry="801.5" fill="url(#grad-side-peach)" filter="url(#blur-100)" />
-            </g>
-          </g>
-          <g class="ambient-layer" id="ambient-mid-c-wrap">
-            <g class="orbit-mid-lower">
-              <ellipse cx="1830" cy="4068" rx="870.5" ry="801.5" fill="url(#grad-side-peach)" filter="url(#blur-100)" />
-            </g>
-          </g>
-
-          <!-- Footer depth pool + sunrise bloom (anchored to bottom on <= 640px mobile) -->
-          <g class="footer-spot-scale">
-            <ellipse cx="720" cy="4365" rx="1159" ry="801.5" fill="url(#grad-depth)" filter="url(#blur-100)" />
-            <g class="ambient-layer" id="ambient-footer-wrap">
-              <g class="orbit-footer-dome">
-                <ellipse cx="711" cy="4371" rx="614.5" ry="436.5" fill="var(--accent-300)" filter="url(#blur-100)" />
-                <ellipse cx="749" cy="4569" rx="793" ry="433.5" fill="var(--primary-100)" filter="url(#blur-100)" />
-              </g>
-            </g>
-          </g>
-        </svg>
-
+        <!-- 0. Exact 1:1 HD Atmospheric Background + 4-Zone Living Light Shimmer (O-09) -->
         <div
-          class="ambient-grain"
+          class="ambient-stage"
           aria-hidden="true"
-          data-part="AmbientGrainOverlay"
-          data-file="src/components/AmbientGlowBackground.tsx"
-          data-desc="Full-height tactile SVG fractalNoise grain layer (mix-blend-mode: overlay, opacity: 0.34)."
-        ></div>
+          data-part="AmbientBackdropHD"
+          data-file="src/components/AmbientBackdrop.tsx"
+          data-desc="Exact 1:1 edge-to-edge HD backdrop (preview/assets/bg-hd.jpg, zero overscan/crop) topped with 4 translucent living light shimmer zones reacting to scroll and fine pointer."
+        >
+          <div class="ambient-hd-parallax" id="ambient-hd-parallax">
+            <img
+              class="ambient-hd-img"
+              src="./assets/bg-hd.jpg"
+              alt=""
+              width="611"
+              height="2000"
+              decoding="async"
+            />
+          </div>
+          <div class="ambient-caustic ambient-caustic-hero" id="ambient-caustic-hero"></div>
+          <div class="ambient-caustic ambient-caustic-projects" id="ambient-caustic-projects"></div>
+          <div class="ambient-caustic ambient-caustic-expertise" id="ambient-caustic-expertise"></div>
+          <div class="ambient-caustic ambient-caustic-footer" id="ambient-caustic-footer"></div>
+          <div class="ambient-mobile-scrim"></div>
+        </div>
 
         <div class="landing-content">
           <!-- Sticky Floating Pill Navigation (1743:997 / 1743:831 — no logo or wordmark) -->
@@ -2383,7 +2353,7 @@
                 data-section="about"
                 data-part="NavLinkAbout"
                 data-file="src/components/FloatingPillNav.tsx"
-                data-desc="Lowercase 'about' nav item scrolling smoothly to Expertise and Experience."
+                data-desc="Lowercase 'about' nav item scrolling smoothly to My Stack and Experience."
               >about</a>
               <a
                 href="#contact"
@@ -2419,15 +2389,18 @@
                   <a
                     href="#projects"
                     class="hero-cta"
+                    id="hero-cta"
                     data-part="ScrollDownCTA"
-                    data-file="src/components/ScrollDownCTA.tsx"
-                    data-desc="Figma 1743:1043 — 248x76px coral pill CTA (--accent-500, --shadow-cta) inline beside 'magsipoc' with inline SVG down arrow."
+                    data-file="src/components/HeroSection.tsx"
+                    data-desc="Figma 1743:1043 — 248x76px coral pill CTA centered on magsipoc x-height midline, expanding magnetically on fine-pointer hover with elastic spring snap-back."
                   >
-                    scroll down
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 5v14" />
-                      <path d="m19 12-7 7-7-7" />
-                    </svg>
+                    <span class="hero-cta-inner" id="hero-cta-inner">
+                      scroll down
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5v14" />
+                        <path d="m19 12-7 7-7-7" />
+                      </svg>
+                    </span>
                   </a>
                 </span>
               </h1>
@@ -2459,8 +2432,8 @@
                   class="intro-bio"
                   data-part="IntroBio"
                   data-file="src/components/HeroSection.tsx"
-                  data-desc="Right intro bio (max-width 447px, 20px / 1.4) synced to ABOUT_ME.MD."
-                >Computer Science undergraduate at the University of San Carlos building production-deployed data pipelines, FastAPI backends, and full-stack analytics platforms.</p>
+                  data-desc="Level-3 ultra-minimal 1-line tagline (20px / 1.4) synced to ABOUT_ME.MD."
+                >data &amp; full-stack engineer, cebu.</p>
               </div>
             </div>
           </section>
@@ -2471,19 +2444,18 @@
             id="projects"
             aria-labelledby="heading-projects"
             data-part="ProjectsSection"
-            data-file="src/components/ProjectsSection.tsx"
-            data-desc="Figma 1743:1352 (y=908..2333) — header + frosted coral-tinted 88px-radius showcase housing a 2x2 grid of verifiable Jbpm3 projects."
+            data-file="src/components/ProjectsShowcase.tsx"
+            data-desc="Figma 1743:1352 (y=908..2333) — minimal 'projects' heading directly into frosted coral-tinted 88px-radius 2x2 showcase."
           >
             <div class="section-inner">
               <div class="reveal">
                 <h2 class="section-title" id="heading-projects">projects</h2>
-                <p class="projects-subtitle">Deployed pipelines, SQL investigations, and full-stack applications backed by tests and public repositories.</p>
               </div>
 
               <div
                 class="projects-showcase frosted-glass reveal"
                 data-part="ProjectsGlassShowcase"
-                data-file="src/components/ProjectsSection.tsx"
+                data-file="src/components/ProjectsShowcase.tsx"
                 data-desc="Outer 1216px frosted container (radius 88px, padding 72px, --surface-projects, blur 20px, 1px --hairline-light border)."
               >
                 <div class="projects-grid">
@@ -2498,6 +2470,7 @@
                     data-desc="1:1 square rounded-60px tile for Roshan Pit (Dota 2 ETL + FastAPI + React). Opens project detail modal on click."
                   >
                     <div class="project-stage tone-1">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
                       <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
                         <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
                         <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
@@ -2540,6 +2513,7 @@
                     data-desc="1:1 square rounded-60px tile for Olist E-Commerce Shipment Delay Analysis (PostgreSQL + pandas + Streamlit)."
                   >
                     <div class="project-stage tone-2">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
                       <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
                         <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
                         <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
@@ -2582,6 +2556,7 @@
                     data-desc="1:1 square rounded-60px tile for Hubas (NASA Space Apps 2026 NISAR radar & soil-moisture platform)."
                   >
                     <div class="project-stage tone-3">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
                       <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
                         <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
                         <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
@@ -2624,6 +2599,7 @@
                     data-desc="1:1 square rounded-60px tile for DailyDish (AI-featured calorie-tracking mobile app in React Native + TypeScript)."
                   >
                     <div class="project-stage tone-4">
+                      <div class="haptic-wash" aria-hidden="true"><div class="haptic-fill"></div></div>
                       <svg class="device-svg" viewBox="0 0 340 410" aria-hidden="true">
                         <rect x="6" y="6" width="328" height="430" rx="46" fill="var(--surface-device-bezel)" stroke="var(--primary-600)" stroke-width="2.5" />
                         <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
@@ -2659,17 +2635,17 @@
             </div>
           </section>
 
-          <!-- 3. Expertise Bento Grid (#about, y=2408..3422) -->
+          <!-- 3. My Stack Bento Grid (#about, y=2408..3422 — Option B pure editorial typography, O-12) -->
           <section
             class="expertise-section"
             id="about"
-            aria-labelledby="heading-expertise"
-            data-part="ExpertiseSection"
-            data-file="src/components/ExpertiseBento.tsx"
-            data-desc="Figma 1743:1413 (y=2408..3422) — 3-row 6-tile bento grid matching exact Figma column ratios (280:396:502, 696:502, full-width)."
+            aria-labelledby="heading-stack"
+            data-part="StackSection"
+            data-file="src/components/StackBento.tsx"
+            data-desc="Figma 1743:1413 (y=2408..3422) — 'my stack' 3-row 6-tile Option-B pure-typography bento grid with smoked Liquid Glass (QA-03) and pointer-tracked micro-tilt (O-06)."
           >
             <div class="section-inner">
-              <h2 class="section-title reveal" id="heading-expertise">expertise</h2>
+              <h2 class="section-title stack-heading reveal" id="heading-stack">my stack</h2>
 
               <div class="bento-stack">
                 <!-- Row 1 (h=223px, 280fr : 396fr : 502fr) -->
@@ -2677,59 +2653,34 @@
                   <article
                     class="bento-card bento-glass frosted-glass reveal"
                     style="--delay: 0ms"
-                    data-part="BentoTile1Origin"
-                    data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 1 frame 1 (280fr, frosted glass): origin & trajectory synced to ABOUT_ME.MD."
+                    data-part="BentoTile1Languages"
+                    data-file="src/components/StackBento.tsx"
+                    data-desc="Row 1 frame 1 (280fr, smoked Liquid Glass >= 4.5:1): languages editorial tile."
                   >
-                    <span class="bento-icon-wrap" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
-                        <circle cx="12" cy="11" r="2.2" />
-                      </svg>
-                    </span>
-                    <div>
-                      <h3 class="bento-card-title">cebu to production</h3>
-                      <p class="bento-card-copy">BSCS at University of San Carlos (2024-2027). Started in industrial data analytics at Knowles Corp; now engineering fault-tolerant data and full-stack web systems.</p>
-                    </div>
+                    <h3 class="stack-label">languages</h3>
+                    <p class="stack-items">python / sql / ts</p>
                   </article>
 
                   <article
                     class="bento-card bento-cream reveal"
                     style="--delay: 70ms"
-                    data-part="BentoTile2DataEng"
-                    data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 1 frame 2 (396fr, solid cream --primary-100): PostgreSQL pipelines & analytical SQL synced to ABOUT_ME.MD."
+                    data-part="BentoTile2Data"
+                    data-file="src/components/StackBento.tsx"
+                    data-desc="Row 1 frame 2 (396fr, solid cream --primary-100): data stack editorial tile."
                   >
-                    <span class="bento-icon-wrap" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <ellipse cx="12" cy="5" rx="8" ry="3" />
-                        <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
-                        <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
-                      </svg>
-                    </span>
-                    <div>
-                      <h3 class="bento-card-title">data engineering</h3>
-                      <p class="bento-card-copy">Idempotent PostgreSQL pipelines (ON CONFLICT, COALESCE, composite indexes), CTE and window-function analytics, and validation workflows across 99k+ orders and 6.35 GB of NASA satellite HDF5 data.</p>
-                    </div>
+                    <h3 class="stack-label">data</h3>
+                    <p class="stack-items">postgresql / psycopg / pandas / hdf5</p>
                   </article>
 
                   <article
                     class="bento-card bento-coral reveal"
                     style="--delay: 140ms"
                     data-part="BentoTile3Backend"
-                    data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 1 frame 3 (502fr, solid coral --accent-500): FastAPI & Python backend services synced to ABOUT_ME.MD."
+                    data-file="src/components/StackBento.tsx"
+                    data-desc="Row 1 frame 3 (502fr, solid coral --accent-500): backend stack editorial tile."
                   >
-                    <span class="bento-icon-wrap" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="4" y="4" width="16" height="16" rx="3" />
-                        <path d="M9 9h6v6H9z" />
-                      </svg>
-                    </span>
-                    <div>
-                      <h3 class="bento-card-title">backend &amp; apis</h3>
-                      <p class="bento-card-copy">FastAPI and Python services built for concurrency and safety: thread-safe pooling, per-account locking, 24h TTL caching, SQL allowlists, and /health/ready probes.</p>
-                    </div>
+                    <h3 class="stack-label">backend</h3>
+                    <p class="stack-items">fastapi / node.js / rest / pytest</p>
                   </article>
                 </div>
 
@@ -2738,99 +2689,70 @@
                   <article
                     class="bento-card bento-coral reveal"
                     style="--delay: 40ms"
-                    data-part="BentoTile4FullStack"
-                    data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 2 frame 4 (696fr, h=381px, solid coral --accent-500): full-stack analytics delivery synced to ABOUT_ME.MD."
+                    data-part="BentoTile4Interface"
+                    data-file="src/components/StackBento.tsx"
+                    data-desc="Row 2 frame 4 (696fr, h=381px, solid coral hero tile): large editorial display interface stack."
                   >
-                    <div>
-                      <h3 class="bento-card-title lg">full-stack analytics</h3>
-                      <p class="bento-card-copy">End-to-end delivery from raw ingestion to React, TypeScript (Vite), and Streamlit interfaces, deployed cleanly on Vercel and Neon PostgreSQL.</p>
-                    </div>
-                    <div class="bento-diagram" aria-label="ETL pipeline flow">
-                      <span class="bento-diagram-step">external api</span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                      <span class="bento-diagram-step">python + psycopg 3</span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                      <span class="bento-diagram-step">neon postgres</span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                      <span class="bento-diagram-step">fastapi + react</span>
-                    </div>
-                    <p class="bento-card-copy">Proven across Roshan Pit, Olist (99,441 orders), and Hubas (76 NISAR HDF5 granules).</p>
+                    <h3 class="stack-label">interface</h3>
+                    <p class="stack-items-hero">react / typescript / vite / streamlit</p>
                   </article>
 
                   <article
                     class="bento-card bento-glass frosted-glass reveal"
                     style="--delay: 110ms"
-                    data-part="BentoTile5TestingCICD"
-                    data-file="src/components/ExpertiseBento.tsx"
-                    data-desc="Row 2 frame 5 (502fr, h=381px, frosted glass): testing and CI/CD discipline synced to ABOUT_ME.MD."
+                    data-part="BentoTile5Infra"
+                    data-file="src/components/StackBento.tsx"
+                    data-desc="Row 2 frame 5 (502fr, h=381px, smoked Liquid Glass): infrastructure & CI editorial tile."
                   >
-                    <span class="bento-icon-wrap" aria-hidden="true">
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                    </span>
-                    <div>
-                      <h3 class="bento-card-title lg">testing &amp; ci/cd</h3>
-                      <p class="bento-card-copy">Production habits by default: 50+ pytest suites, GitHub Actions pipelines (tests, type-checks, oxlint, builds), pull request reviews, and Shortcut issue tracking.</p>
-                    </div>
+                    <h3 class="stack-label">infra</h3>
+                    <p class="stack-items">vercel / neon / github actions</p>
                   </article>
                 </div>
 
                 <!-- Row 3 (h=276px, full width frame 6) -->
                 <article
                   class="bento-card bento-glass frosted-glass bento-row-3 reveal"
-                  data-part="BentoTile6StackCredentials"
-                  data-file="src/components/ExpertiseBento.tsx"
-                  data-desc="Row 3 frame 6 (full 1216px, h=276px): core stack and verified certifications (DataCamp SQL, Cisco CCNA & Cybersecurity)."
+                  data-part="BentoTile6Credentials"
+                  data-file="src/components/StackBento.tsx"
+                  data-desc="Row 3 frame 6 (full 1216px, h=276px): credentials header ('2024 – 2026') + sand panel for DataCamp SQL and Cisco CCNA & Cybersecurity."
                 >
                   <div class="bento-wide-top">
-                    <h3 class="bento-wide-heading">core stack &amp; credentials</h3>
-                    <p class="bento-wide-meta">verified foundations</p>
+                    <h3 class="bento-wide-heading">credentials</h3>
+                    <p class="bento-wide-meta">2024 &ndash; 2026</p>
                   </div>
                   <div class="bento-wide-well">
-                    <div>
-                      <h4 class="stack-col-title">data &amp; backend</h4>
-                      <p class="stack-col-list">python, sql, postgresql, mysql, psycopg 3, sqlalchemy, fastapi, pandas, numpy</p>
-                    </div>
-                    <div>
-                      <h4 class="stack-col-title">frontend &amp; ci/cd</h4>
-                      <p class="stack-col-list">typescript, react, vite, streamlit, github actions, vercel, neon postgres, pytest, oxlint</p>
-                    </div>
-                    <div>
-                      <h4 class="stack-col-title">certifications</h4>
-                      <p class="stack-col-list">DataCamp Associate Data Engineer in SQL; Cisco CCNA (Networks, Switching, Routing &amp; Wireless); Cisco Intro &amp; Junior Cybersecurity Analyst</p>
-                    </div>
+                    <p class="cred-item">datacamp &ndash; associate data engineer (sql)</p>
+                    <p class="cred-item">cisco &ndash; ccna &amp; cybersecurity</p>
                   </div>
                 </article>
               </div>
             </div>
           </section>
 
-          <!-- 4. Experience Accordion Section (y=3498..3872) -->
+          <!-- 4. Experience Accordion Section (y=3498..3872 — both collapsed by default O-12, iOS spring O-13) -->
           <section
             class="experience-section"
             id="experience"
             aria-labelledby="heading-experience"
             data-part="ExperienceSection"
             data-file="src/components/ExperienceAccordion.tsx"
-            data-desc="Figma 1743:707 (y=3498..3872) — 2-column layout with 260px 'experience' heading on left and 936px accordion stack on right."
+            data-desc="Figma 1743:707 (y=3498..3872) — 2-column layout with spring-animated minimalist accordion (both rows collapsed by default)."
           >
             <div class="section-inner experience-layout">
               <h2 class="section-title reveal" id="heading-experience">experience</h2>
 
               <div class="accordion-stack">
-                <!-- Item 1: Expanded by default (Knowles Corporation — Jan 2024 – Feb 2024) -->
+                <!-- Item 1: Collapsed by default (Knowles Corporation — Jan 2024 – Feb 2024) -->
                 <div
                   class="exp-item frosted-glass reveal"
                   data-part="ExperienceItemKnowles"
                   data-file="src/components/ExperienceAccordion.tsx"
-                  data-desc="Accordion item 1 (expanded by default): Knowles Corporation Data Analytics Intern (Work Immersion), Jan 2024 - Feb 2024."
+                  data-desc="Accordion item 1 (collapsed by default): Knowles Corporation Data Analytics Intern, Jan 2024 – Feb 2024."
                 >
                   <button
                     type="button"
                     class="exp-trigger"
-                    aria-expanded="true"
+                    aria-expanded="false"
                     aria-controls="exp-panel-0"
                     id="exp-btn-0"
                   >
@@ -2838,12 +2760,12 @@
                       <span class="exp-badge-mark" aria-hidden="true"></span>
                       <span>
                         <span class="exp-org">knowles corporation</span>
-                        <span class="exp-role">data analytics intern (work immersion)</span>
+                        <span class="exp-role">data analytics intern</span>
                       </span>
                     </span>
                     <span class="exp-meta-right">
                       <span class="exp-dates-loc">
-                        <span>Jan 2024 - Feb 2024</span>
+                        <span>Jan 2024 &ndash; Feb 2024</span>
                         <span class="exp-loc">lapu-lapu, ph</span>
                       </span>
                       <svg class="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -2854,15 +2776,14 @@
                     </span>
                   </button>
 
-                  <div class="exp-panel is-open" id="exp-panel-0" role="region" aria-labelledby="exp-btn-0">
+                  <div class="exp-panel" id="exp-panel-0" role="region" aria-labelledby="exp-btn-0">
                     <div class="exp-panel-inner">
                       <div class="exp-panel-body">
-                        <p class="exp-summary">Completed Data Analytics Work Immersion analyzing electronics manufacturing datasets using Microsoft Excel PivotTables and charts to deliver decision-ready visual summary reports of key operational findings.</p>
+                        <p class="exp-summary">Analyzed electronics manufacturing datasets in Excel PivotTables to deliver visual summary reports.</p>
                         <div class="exp-tags">
-                          <span class="coral-pill">microsoft excel</span>
+                          <span class="coral-pill">excel</span>
                           <span class="coral-pill">pivottables</span>
-                          <span class="coral-pill">data analytics</span>
-                          <span class="coral-pill">visual reporting</span>
+                          <span class="coral-pill">analytics</span>
                         </div>
                       </div>
                     </div>
@@ -2875,7 +2796,7 @@
                   style="--delay: 80ms"
                   data-part="ExperienceItemUSC"
                   data-file="src/components/ExperienceAccordion.tsx"
-                  data-desc="Accordion item 2 (collapsed by default): B.S. in Computer Science at University of San Carlos, Aug 2024 - Jun 2027."
+                  data-desc="Accordion item 2 (collapsed by default): B.S. in Computer Science at University of San Carlos, Aug 2024 – Jun 2027."
                 >
                   <button
                     type="button"
@@ -2893,7 +2814,7 @@
                     </span>
                     <span class="exp-meta-right">
                       <span class="exp-dates-loc">
-                        <span>Aug 2024 - Jun 2027</span>
+                        <span>Aug 2024 &ndash; Jun 2027</span>
                         <span class="exp-loc">cebu, ph</span>
                       </span>
                       <svg class="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -2907,12 +2828,12 @@
                   <div class="exp-panel" id="exp-panel-1" role="region" aria-labelledby="exp-btn-1">
                     <div class="exp-panel-inner">
                       <div class="exp-panel-body">
-                        <p class="exp-summary">Core coursework in Data Structures and Algorithms, Database Systems, Operating Systems, Software Engineering, and Computer Networks. Backed by DataCamp Associate Data Engineer in SQL and Cisco CCNA and Cybersecurity certifications.</p>
+                        <p class="exp-summary">Core systems coursework across databases, algorithms, operating systems, and computer networks.</p>
                         <div class="exp-tags">
-                          <span class="coral-pill">database systems</span>
+                          <span class="coral-pill">databases</span>
                           <span class="coral-pill">algorithms</span>
-                          <span class="coral-pill">operating systems</span>
-                          <span class="coral-pill">computer networks</span>
+                          <span class="coral-pill">systems</span>
+                          <span class="coral-pill">networks</span>
                         </div>
                       </div>
                     </div>
@@ -2928,7 +2849,7 @@
             id="contact"
             aria-labelledby="heading-contact"
             data-part="GetInTouchFooter"
-            data-file="src/components/FooterSection.tsx"
+            data-file="src/components/ContactFooter.tsx"
             data-desc="Figma 43:1139 (y=4149..4594) — centered over the warm sunrise dome (Ellipse 5 + Ellipse 4) with 160px headline and bracketed links."
           >
             <div class="section-inner reveal">
@@ -2936,7 +2857,7 @@
                 class="footer-headline"
                 id="heading-contact"
                 data-part="FooterHeadline"
-                data-file="src/components/FooterSection.tsx"
+                data-file="src/components/ContactFooter.tsx"
                 data-desc="160px Aspekta 500 lowercase 'get in touch' in --primary-800."
               >get in touch</h2>
 
@@ -2944,7 +2865,7 @@
                 class="footer-links"
                 aria-label="Contact and profile links"
                 data-part="FooterBracketLinks"
-                data-file="src/components/FooterSection.tsx"
+                data-file="src/components/ContactFooter.tsx"
                 data-desc="36px Aspekta 500 bracketed links ([ email ] / [ resume ] / [ linkedin ] / [ github ]) in --primary-900."
               >
                 <a class="footer-bracket-link" href="mailto:joshmags12@gmail.com">[ email ]</a>
@@ -2959,7 +2880,7 @@
               <p
                 class="footer-copyright"
                 data-part="FooterCopyright"
-                data-file="src/components/FooterSection.tsx"
+                data-file="src/components/ContactFooter.tsx"
                 data-desc="Bottom copyright readout (14px --primary-800, 150px margin-top)."
               >2026 &copy; &mdash; Josh Bernard Magsipoc</p>
             </div>
@@ -3121,6 +3042,8 @@
       ];
 
       const frame = document.getElementById('preview-frame');
+      const beforeEmbed = document.getElementById('before-embed');
+      const landingPage = document.getElementById('landing-page');
       const btnBefore = document.getElementById('btn-before');
       const btnAfter = document.getElementById('btn-after');
       const btnDesktop = document.getElementById('btn-desktop');
@@ -3139,11 +3062,10 @@
       const navIndicator = document.getElementById('nav-indicator');
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
       const ambientLayers = [
-        { el: document.getElementById('ambient-hero-wrap'), scrollOrigin: 0, scrollRate: 0.05, scrollClamp: 110, pointerX: 26, pointerY: 20, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-mid-a-wrap'), scrollOrigin: 1450, scrollRate: -0.075, scrollClamp: 165, pointerX: -36, pointerY: 28, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-mid-b-wrap'), scrollOrigin: 2550, scrollRate: 0.065, scrollClamp: 150, pointerX: 38, pointerY: -24, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-mid-c-wrap'), scrollOrigin: 3650, scrollRate: -0.08, scrollClamp: 155, pointerX: -32, pointerY: -28, curX: 0, curY: 0 },
-        { el: document.getElementById('ambient-footer-wrap'), scrollOrigin: 4150, scrollRate: 0.045, scrollClamp: 100, pointerX: 24, pointerY: 22, curX: 0, curY: 0 }
+        { el: document.getElementById('ambient-caustic-hero'), scrollOrigin: 350, scrollRate: -0.035, scrollClamp: 64, pointerX: 28, pointerY: 20, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-caustic-projects'), scrollOrigin: 1550, scrollRate: -0.048, scrollClamp: 96, pointerX: -36, pointerY: 24, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-caustic-expertise'), scrollOrigin: 2850, scrollRate: 0.046, scrollClamp: 92, pointerX: 34, pointerY: -22, curX: 0, curY: 0 },
+        { el: document.getElementById('ambient-caustic-footer'), scrollOrigin: 4300, scrollRate: -0.032, scrollClamp: 68, pointerX: -24, pointerY: -18, curX: 0, curY: 0 }
       ];
       const resumeLink = document.getElementById('link-resume');
 
@@ -3162,12 +3084,18 @@
         }, 2400);
       }
 
-      // Before / After switcher
+      // Before (actual previous iteration iframe) / After switcher (O-10)
       function setViewMode(mode) {
         const isBefore = mode === 'before';
-        frame.classList.toggle('is-before', isBefore);
+        beforeEmbed.hidden = !isBefore;
+        landingPage.hidden = isBefore;
         btnBefore.setAttribute('aria-pressed', String(isBefore));
         btnAfter.setAttribute('aria-pressed', String(!isBefore));
+        if (!isBefore) {
+          window.requestAnimationFrame(function () {
+            snapNavIndicator(activeNavIndex);
+          });
+        }
       }
 
       btnBefore.addEventListener('click', function () { setViewMode('before'); });
@@ -3389,7 +3317,7 @@
             layer.curY = ty;
           }
 
-          layer.el.style.transform = 'translate3d(' + layer.curX.toFixed(2) + 'px, ' + layer.curY.toFixed(2) + 'px, 0)';
+          layer.el.style.translate = layer.curX.toFixed(2) + 'px ' + layer.curY.toFixed(2) + 'px';
         }
 
         if (moving) {
@@ -3451,15 +3379,135 @@
         }, { passive: true });
       });
 
-      // Experience accordion smooth expand/collapse
+      // Magnetic expanding ScrollDownCTA with elastic damped spring snap-back (O-13)
+      const heroCta = document.getElementById('hero-cta');
+      const heroCtaInner = document.getElementById('hero-cta-inner');
+      if (heroCta && heroCtaInner) {
+        const mag = {
+          x: 0, vx: 0, tx: 0,
+          y: 0, vy: 0, ty: 0,
+          s: 1, vs: 0, ts: 1,
+          rafId: 0,
+          lastTime: 0
+        };
+
+        function applyMag() {
+          heroCta.style.setProperty('--mag-x', mag.x.toFixed(2) + 'px');
+          heroCta.style.setProperty('--mag-y', mag.y.toFixed(2) + 'px');
+          heroCta.style.setProperty('--mag-s', mag.s.toFixed(4));
+          heroCtaInner.style.setProperty('--mag-ix', (mag.x * 0.32).toFixed(2) + 'px');
+          heroCtaInner.style.setProperty('--mag-iy', (mag.y * 0.32).toFixed(2) + 'px');
+        }
+
+        function stepMag(now) {
+          const dt = mag.lastTime ? Math.min(0.032, (now - mag.lastTime) / 1000) : 0.016;
+          mag.lastTime = now;
+
+          // Underdamped elastic spring (k=310, c=17 -> snappy magnetic follow + elastic overshoot on snap-back)
+          const k = 310;
+          const c = 17;
+          mag.vx += ((mag.tx - mag.x) * k - mag.vx * c) * dt;
+          mag.x += mag.vx * dt;
+          mag.vy += ((mag.ty - mag.y) * k - mag.vy * c) * dt;
+          mag.y += mag.vy * dt;
+          mag.vs += ((mag.ts - mag.s) * 280 - mag.vs * 18) * dt;
+          mag.s += mag.vs * dt;
+
+          const settled =
+            Math.abs(mag.tx - mag.x) < 0.05 &&
+            Math.abs(mag.vx) < 0.25 &&
+            Math.abs(mag.ty - mag.y) < 0.05 &&
+            Math.abs(mag.vy) < 0.25 &&
+            Math.abs(mag.ts - mag.s) < 0.001 &&
+            Math.abs(mag.vs) < 0.01;
+
+          if (settled) {
+            mag.x = mag.tx;
+            mag.vx = 0;
+            mag.y = mag.ty;
+            mag.vy = 0;
+            mag.s = mag.ts;
+            mag.vs = 0;
+            mag.rafId = 0;
+            mag.lastTime = 0;
+            applyMag();
+            return;
+          }
+
+          applyMag();
+          mag.rafId = window.requestAnimationFrame(stepMag);
+        }
+
+        function kickMag() {
+          if (prefersReducedMotion()) {
+            mag.x = 0; mag.y = 0; mag.s = 1;
+            mag.tx = 0; mag.ty = 0; mag.ts = 1;
+            applyMag();
+            return;
+          }
+          if (!mag.rafId) {
+            mag.lastTime = 0;
+            mag.rafId = window.requestAnimationFrame(stepMag);
+          }
+        }
+
+        heroCta.addEventListener('pointermove', function (e) {
+          if (prefersReducedMotion() || inspectorEnabled || !(finePointerQuery && finePointerQuery.matches)) return;
+          const rect = heroCta.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+          const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+          mag.tx = nx * 16;
+          mag.ty = ny * 10;
+          mag.ts = 1.06;
+          kickMag();
+        }, { passive: true });
+
+        heroCta.addEventListener('pointerdown', function () {
+          if (prefersReducedMotion() || !(finePointerQuery && finePointerQuery.matches)) return;
+          mag.ts = 0.975;
+          kickMag();
+        }, { passive: true });
+
+        heroCta.addEventListener('pointerup', function () {
+          if (prefersReducedMotion() || !(finePointerQuery && finePointerQuery.matches)) return;
+          mag.ts = 1.06;
+          kickMag();
+        }, { passive: true });
+
+        heroCta.addEventListener('pointerleave', function () {
+          mag.tx = 0;
+          mag.ty = 0;
+          mag.ts = 1;
+          kickMag();
+        }, { passive: true });
+      }
+
+      // Experience accordion spring hover lift + expand/collapse (O-13)
+      document.querySelectorAll('.exp-item').forEach(function (item) {
+        item.addEventListener('pointerenter', function () {
+          if (prefersReducedMotion() || inspectorEnabled || !(finePointerQuery && finePointerQuery.matches)) return;
+          item.style.setProperty('--exp-lift', '-4px');
+        }, { passive: true });
+
+        item.addEventListener('pointerleave', function () {
+          item.style.setProperty('--exp-lift', '0px');
+        }, { passive: true });
+      });
+
       document.querySelectorAll('.exp-trigger').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const nextOpen = !expanded;
           const panelId = btn.getAttribute('aria-controls');
           const panel = panelId ? document.getElementById(panelId) : null;
-          btn.setAttribute('aria-expanded', String(!expanded));
+          const item = btn.closest('.exp-item');
+          btn.setAttribute('aria-expanded', String(nextOpen));
           if (panel) {
-            panel.classList.toggle('is-open', !expanded);
+            panel.classList.toggle('is-open', nextOpen);
+          }
+          if (item) {
+            item.classList.toggle('is-open', nextOpen);
           }
         });
       });
@@ -3594,10 +3642,129 @@
         }
       });
 
+      // iOS Haptic Touch press-and-hold on ProjectsGlassShowcase cards (O-08)
+      const HOLD_DURATION_MS = 550;
+      const HOLD_MOVE_LIMIT_PX = 10;
+      const QUICK_TAP_MS = 220;
+
       document.querySelectorAll('.project-card').forEach(function (card) {
-        card.addEventListener('click', function () {
+        let holding = false;
+        let completed = false;
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let rafId = 0;
+        let nudgeTimer = 0;
+        let popTimer = 0;
+
+        function setFill(progress, visible) {
+          card.style.setProperty('--hold-p', String(progress));
+          card.style.setProperty('--hold-vis', visible ? '1' : '0');
+        }
+
+        function drainFill() {
+          card.classList.remove('is-holding');
+          card.classList.add('is-draining');
+          setFill(0, false);
+        }
+
+        function cancelHold(allowNudge) {
+          if (!holding) return;
+          const elapsed = performance.now() - startTime;
+          holding = false;
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (allowNudge && !completed && elapsed < QUICK_TAP_MS && !prefersReducedMotion()) {
+            card.classList.remove('is-holding');
+            card.classList.add('is-draining');
+            setFill(0.24, true);
+            announce('Press and hold card briefly to open details (or press Enter)');
+            if (nudgeTimer) clearTimeout(nudgeTimer);
+            nudgeTimer = setTimeout(function () {
+              setFill(0, false);
+            }, 180);
+            return;
+          }
+          drainFill();
+        }
+
+        function stepHold(now) {
+          if (!holding) return;
+          const raw = Math.min(1, (now - startTime) / HOLD_DURATION_MS);
+          const eased = 1 - Math.pow(1 - raw, 1.45);
+          setFill(eased.toFixed(4), true);
+
+          if (raw >= 1) {
+            holding = false;
+            completed = true;
+            rafId = 0;
+            card.classList.remove('is-holding');
+            card.classList.add('is-popped');
+            if (navigator.vibrate) {
+              try { navigator.vibrate(12); } catch (err) { /* ignore unsupported */ }
+            }
+            openModal(Number(card.dataset.projectIndex || 0), card);
+            if (popTimer) clearTimeout(popTimer);
+            popTimer = setTimeout(function () {
+              card.classList.remove('is-popped');
+              drainFill();
+            }, 220);
+            return;
+          }
+          rafId = window.requestAnimationFrame(stepHold);
+        }
+
+        card.addEventListener('pointerdown', function (e) {
+          if (inspectorEnabled || e.button !== 0) return;
+          if (nudgeTimer) clearTimeout(nudgeTimer);
+          if (popTimer) clearTimeout(popTimer);
+
+          if (prefersReducedMotion()) {
+            completed = true;
+            openModal(Number(card.dataset.projectIndex || 0), card);
+            return;
+          }
+
+          holding = true;
+          completed = false;
+          pointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          startTime = performance.now();
+          card.classList.remove('is-draining', 'is-popped');
+          card.classList.add('is-holding');
+          setFill(0.02, true);
+          if (card.setPointerCapture) {
+            try { card.setPointerCapture(pointerId); } catch (err) { /* ignore */ }
+          }
+          rafId = window.requestAnimationFrame(stepHold);
+        });
+
+        card.addEventListener('pointermove', function (e) {
+          if (!holding || e.pointerId !== pointerId) return;
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > HOLD_MOVE_LIMIT_PX) {
+            cancelHold(false);
+          }
+        });
+
+        card.addEventListener('pointerup', function (e) {
+          if (e.pointerId !== pointerId) return;
+          cancelHold(true);
+        });
+
+        card.addEventListener('pointercancel', function () {
+          cancelHold(false);
+        });
+
+        card.addEventListener('keydown', function (e) {
           if (inspectorEnabled) return;
-          openModal(Number(card.dataset.projectIndex || 0), card);
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(Number(card.dataset.projectIndex || 0), card);
+          }
         });
       });
 
