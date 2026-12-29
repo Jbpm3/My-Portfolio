@@ -1,0 +1,16 @@
+# Local agent instructions and context
+AGENTS.md
+SKILLS.md
+HANDOFF.md
+.unslop-anything/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.next/
