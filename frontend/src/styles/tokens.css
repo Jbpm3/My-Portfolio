@@ -167,9 +167,9 @@
   --surface-mobile-scrim: linear-gradient(
     180deg,
     transparent 0px,
-    transparent 475px,
-    rgba(29, 27, 23, 0.90) 518px,
-    rgba(29, 27, 23, 0.74) 87%,
+    transparent 495px,
+    rgba(29, 27, 23, 0.90) 545px,
+    rgba(29, 27, 23, 0.74) 87.5%,
     transparent 94.5%
   );
 

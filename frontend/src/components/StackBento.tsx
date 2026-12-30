@@ -11,6 +11,9 @@ import { isFinePointer, prefersReducedMotion } from '../lib/motion';
 import { KineticText } from './KineticText';
 import './StackBento.css';
 
+const REARRANGE_HOLD_MS = 300;
+const REARRANGE_DRIFT_LIMIT_PX = 10;
+
 interface DelayStyle extends CSSProperties {
   '--delay': string;
 }
@@ -18,7 +21,8 @@ interface DelayStyle extends CSSProperties {
 interface DragSession {
   tileId: string;
   pointerId: number;
-  dragging: boolean;
+  armed: boolean; // true only after long-press Haptic Touch activates rearrange mode (O-34)
+  holdTimer: number;
   startX: number;
   startY: number;
   curX: number;
@@ -224,6 +228,7 @@ function CredentialMiniCard({ cred }: { readonly cred: CredentialItem }) {
 
 export function StackBento() {
   const [tileOrder, setTileOrder] = useState<readonly StackTile[]>(() => [...STACK_TILES]);
+  const [rearrangingId, setRearrangingId] = useState<string | null>(null);
 
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
   const dragRef = useRef<DragSession | null>(null);
@@ -243,6 +248,10 @@ export function StackBento() {
   useEffect(() => {
     const springs = springsRef.current;
     return () => {
+      if (dragRef.current?.holdTimer) {
+        window.clearTimeout(dragRef.current.holdTimer);
+      }
+      delete document.body.dataset.stackRearranging;
       for (const sp of springs.values()) {
         if (sp.rafId) window.cancelAnimationFrame(sp.rafId);
       }
@@ -262,7 +271,7 @@ export function StackBento() {
     el.style.setProperty('--inner-y', '0px');
   }, []);
 
-  // FLIP velocity-scaled spring-overshoot bounce for displaced puzzle tiles (O-30)
+  // FLIP velocity-scaled spring-overshoot choreography for displaced iOS widgets (O-30, O-34)
   useLayoutEffect(() => {
     const beforeMap = flipRectsRef.current;
     if (!beforeMap) return;
@@ -276,7 +285,6 @@ export function StackBento() {
       const draggedEl = cardRefs.current[anchor.tileId];
       if (draggedEl) {
         const nextRect = draggedEl.getBoundingClientRect();
-        // Compensate slot movement so grabbed card stays glued to pointer
         const slotDeltaX = nextRect.left - anchor.prevLeft;
         const slotDeltaY = nextRect.top - anchor.prevTop;
         drag.startX += slotDeltaX;
@@ -294,7 +302,7 @@ export function StackBento() {
     const overshoot = 0.08 + speedBoost * 0.08;
 
     for (const [id, before] of beforeMap.entries()) {
-      if (drag && drag.dragging && drag.tileId === id) continue;
+      if (drag && drag.armed && drag.tileId === id) continue;
       const el = cardRefs.current[id];
       if (!el || typeof el.animate !== 'function') continue;
       const after = el.getBoundingClientRect();
@@ -383,7 +391,6 @@ export function StackBento() {
         const dt = sp.lastTime ? Math.min(0.032, (now - sp.lastTime) / 1000) : 0.016;
         sp.lastTime = now;
 
-        // Underdamped spring (k=290, c=15.5 -> fast flicks carry momentum, overshoot, & snap back)
         sp.vx += (-sp.x * 290 - sp.vx * 15.5) * dt;
         sp.x += sp.vx * dt;
         sp.vy += (-sp.y * 290 - sp.vy * 15.5) * dt;
@@ -419,6 +426,7 @@ export function StackBento() {
     [cancelReleaseSpring, resetCardStyle],
   );
 
+  // Credentials-inspired 3D lively hover on idle stack tiles (O-34)
   const applyIdleHover = (card: HTMLElement, clientX: number, clientY: number) => {
     const rect = card.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -428,10 +436,10 @@ export function StackBento() {
     card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
     card.style.setProperty('--lift-y', '-10px');
     card.style.setProperty('--card-scale', '1.055');
-    card.style.setProperty('--tilt-x', `${((0.5 - py) * 14).toFixed(2)}deg`);
-    card.style.setProperty('--tilt-y', `${((px - 0.5) * 14).toFixed(2)}deg`);
-    card.style.setProperty('--inner-x', `${((px - 0.5) * 12).toFixed(2)}px`);
-    card.style.setProperty('--inner-y', `${((py - 0.5) * 8).toFixed(2)}px`);
+    card.style.setProperty('--tilt-x', `${((0.5 - py) * 22).toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${((px - 0.5) * 22).toFixed(2)}deg`);
+    card.style.setProperty('--inner-x', `${((px - 0.5) * 14).toFixed(2)}px`);
+    card.style.setProperty('--inner-y', `${((py - 0.5) * 10).toFixed(2)}px`);
   };
 
   const handleTilePointerEnter = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
@@ -451,10 +459,11 @@ export function StackBento() {
     card.style.setProperty('--card-scale', '0.95');
     card.style.setProperty('--lift-y', '-2px');
 
-    dragRef.current = {
+    const session: DragSession = {
       tileId,
       pointerId: e.pointerId,
-      dragging: false,
+      armed: false,
+      holdTimer: 0,
       startX: e.clientX,
       startY: e.clientY,
       curX: 0,
@@ -466,11 +475,43 @@ export function StackBento() {
       vy: 0,
     };
 
-    try {
-      card.setPointerCapture(e.pointerId);
-    } catch {
-      // Ignore synthetic events without active pointer capture.
-    }
+    // Long-press Haptic Touch gate (~300ms hold, <10px drift) enters rearrange mode (O-34)
+    session.holdTimer = window.setTimeout(() => {
+      if (dragRef.current !== session) return;
+      session.holdTimer = 0;
+      session.armed = true;
+      session.startX = session.lastClientX;
+      session.startY = session.lastClientY;
+      session.lastTime = performance.now();
+
+      document.body.dataset.stackRearranging = 'true';
+      setRearrangingId(tileId);
+
+      if (typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(14);
+        } catch {
+          // Ignore browsers blocking haptic vibration.
+        }
+      }
+
+      const el = cardRefs.current[tileId];
+      if (el) {
+        el.classList.remove('is-pressed', 'is-tilting');
+        el.classList.add('is-dragging-puzzle', 'is-active');
+        el.style.setProperty('--card-scale', '1.08');
+        el.style.setProperty('--lift-y', '-12px');
+        el.style.setProperty('--tilt-x', '0deg');
+        el.style.setProperty('--tilt-y', '0deg');
+        try {
+          el.setPointerCapture(session.pointerId);
+        } catch {
+          // Ignore synthetic events without active pointer capture.
+        }
+      }
+    }, REARRANGE_HOLD_MS);
+
+    dragRef.current = session;
   };
 
   const handleTilePointerMove = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
@@ -479,15 +520,24 @@ export function StackBento() {
     const drag = dragRef.current;
 
     if (drag && drag.tileId === tileId && drag.pointerId === e.pointerId) {
-      const dx = e.clientX - drag.startX;
-      const dy = e.clientY - drag.startY;
-      if (!drag.dragging) {
-        if (Math.hypot(dx, dy) < 8) return;
-        drag.dragging = true;
-        card.classList.remove('is-pressed');
-        card.classList.add('is-dragging-puzzle', 'is-active');
+      if (!drag.armed) {
+        // Quick movement cancels long-press so page swipe/scroll (O-33) takes over cleanly
+        if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > REARRANGE_DRIFT_LIMIT_PX) {
+          if (drag.holdTimer) {
+            window.clearTimeout(drag.holdTimer);
+            drag.holdTimer = 0;
+          }
+          dragRef.current = null;
+          resetCardStyle(card);
+          return;
+        }
+        drag.lastClientX = e.clientX;
+        drag.lastClientY = e.clientY;
+        return;
       }
 
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
       const now = performance.now();
       const dt = Math.max(0.006, (now - drag.lastTime) / 1000);
       const instVx = (e.clientX - drag.lastClientX) / dt;
@@ -504,12 +554,11 @@ export function StackBento() {
       const tiltX = clamp(-drag.vy * 0.012, -14, 14);
       card.style.setProperty('--drag-x', `${dx.toFixed(2)}px`);
       card.style.setProperty('--drag-y', `${dy.toFixed(2)}px`);
-      card.style.setProperty('--card-scale', '1.06');
-      card.style.setProperty('--lift-y', '-8px');
+      card.style.setProperty('--card-scale', '1.08');
+      card.style.setProperty('--lift-y', '-12px');
       card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
       card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
 
-      // Live hit-test against sibling slots for puzzle-piece swap
       for (const [otherId, otherEl] of Object.entries(cardRefs.current)) {
         if (otherId === tileId || !otherEl) continue;
         const r = otherEl.getBoundingClientRect();
@@ -534,9 +583,15 @@ export function StackBento() {
   const handleTilePointerUp = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.tileId !== tileId || drag.pointerId !== e.pointerId) return;
+    if (drag.holdTimer) {
+      window.clearTimeout(drag.holdTimer);
+      drag.holdTimer = 0;
+    }
     dragRef.current = null;
+    delete document.body.dataset.stackRearranging;
+    setRearrangingId(null);
 
-    if (drag.dragging) {
+    if (drag.armed) {
       launchReleaseSpring(tileId, drag.curX, drag.curY, drag.vx, drag.vy);
     } else {
       const card = e.currentTarget;
@@ -550,7 +605,16 @@ export function StackBento() {
   };
 
   const handleTilePointerLeave = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
-    if (dragRef.current?.tileId === tileId || springsRef.current.has(tileId)) return;
+    const drag = dragRef.current;
+    if (drag?.tileId === tileId) {
+      if (drag.armed) return;
+      if (drag.holdTimer) {
+        window.clearTimeout(drag.holdTimer);
+        drag.holdTimer = 0;
+      }
+      dragRef.current = null;
+    }
+    if (springsRef.current.has(tileId)) return;
     resetCardStyle(e.currentTarget);
   };
 
@@ -574,6 +638,7 @@ export function StackBento() {
   const renderTile = (tile: StackTile, slotIndex: number) => {
     const delayStyle: DelayStyle = { '--delay': `${tile.delayMs}ms` };
     const isHeroSlot = slotIndex === 3;
+    const isSiblingReceding = rearrangingId !== null && rearrangingId !== tile.id;
     return (
       <article
         key={tile.id}
@@ -583,8 +648,8 @@ export function StackBento() {
         data-tile-id={tile.id}
         data-slot={slotIndex}
         tabIndex={0}
-        aria-label={`${tile.label}: ${tile.items}. Drag or press Arrow Left/Right to swap tile.`}
-        className={`bento-card ${surfaceClass(tile.surface)} reveal`}
+        aria-label={`${tile.label}: ${tile.items}. Hold briefly to rearrange, or press Arrow Left/Right to swap tile.`}
+        className={`bento-card ${surfaceClass(tile.surface)} reveal${isSiblingReceding ? ' is-rearrange-sibling' : ''}`}
         style={delayStyle}
         onPointerEnter={(e) => handleTilePointerEnter(tile.id, e)}
         onPointerMove={(e) => handleTilePointerMove(tile.id, e)}

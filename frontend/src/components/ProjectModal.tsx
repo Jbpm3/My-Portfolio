@@ -646,7 +646,7 @@ export function ProjectModal({
         dialog.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
-      ).filter((el) => el.offsetParent !== null);
+      ).filter((el) => el.offsetParent !== null && !el.closest('[inert]'));
 
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
@@ -774,7 +774,7 @@ export function ProjectModal({
             style={{ '--slide-index': slidePage } as React.CSSProperties}
           >
             {/* Page 0: project frame-1 overview */}
-            <div className="modal-slide" aria-hidden={slidePage !== 0}>
+            <div className="modal-slide" aria-hidden={slidePage !== 0} inert={slidePage !== 0}>
               <div className="modal-hero-well">
                 {project.metrics.map((metric) => (
                   <div key={metric.value} className="modal-metric-box">
@@ -861,7 +861,7 @@ export function ProjectModal({
             </div>
 
             {/* Page 1: Figma project frame-2 visual bento */}
-            <div className="modal-slide" aria-hidden={slidePage !== 1}>
+            <div className="modal-slide" aria-hidden={slidePage !== 1} inert={slidePage !== 1}>
               <div className="frame2-grid">
                 <div className="frame2-left">
                   <div className="frame2-glass-2x2">

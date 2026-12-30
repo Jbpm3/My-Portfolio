@@ -1,7 +1,8 @@
 .stack-section {
   max-width: var(--canvas-desktop);
   margin: 0 auto;
-  padding: 56px var(--gutter-desktop) 56px;
+  min-height: 100svh;
+  padding: 132px var(--gutter-desktop) 112px;
   scroll-margin-top: 90px;
 }
 
@@ -58,11 +59,12 @@
   position: relative;
   z-index: 1;
   overflow: hidden;
+  container-type: inline-size;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
-  cursor: grab;
-  transform: perspective(920px)
+  cursor: pointer;
+  transform: perspective(760px)
     translate3d(var(--drag-x), calc(var(--lift-y) + var(--drag-y)), 0)
     rotateX(var(--tilt-x))
     rotateY(var(--tilt-y))
@@ -70,9 +72,10 @@
   transform-style: preserve-3d;
   will-change: transform;
   transition:
-    transform 480ms var(--ease-spring-lively),
-    box-shadow 300ms var(--ease-apple),
-    border-color 260ms var(--ease-apple);
+    transform 460ms var(--ease-spring-lively),
+    opacity 240ms var(--ease-apple),
+    box-shadow 260ms var(--ease-apple),
+    border-color 220ms var(--ease-apple);
 }
 
 .bento-card.is-active {
@@ -82,11 +85,26 @@
 .bento-card.is-dragging-puzzle {
   z-index: 20;
   cursor: grabbing;
-  box-shadow: var(--shadow-drag-lifted);
-  border-color: var(--hairline-specular);
+  touch-action: none;
+  box-shadow: var(--shadow-hold-expand);
+  border-color: var(--accent-400);
   transition:
     box-shadow 180ms var(--ease-apple),
     border-color 180ms var(--ease-apple);
+}
+
+.bento-card.is-rearrange-sibling {
+  opacity: 0.84;
+  animation: widget-wiggle 320ms ease-in-out infinite alternate;
+}
+
+@keyframes widget-wiggle {
+  0% {
+    transform: perspective(760px) scale(0.975) rotate(-1.1deg);
+  }
+  100% {
+    transform: perspective(760px) scale(0.975) rotate(1.1deg);
+  }
 }
 
 .bento-card.is-springing-back {
@@ -159,7 +177,7 @@
   .bento-card:hover {
     z-index: 6;
     box-shadow: var(--shadow-bento-hover);
-    border-color: var(--hairline-specular);
+    border-color: var(--accent-400);
   }
 
   .bento-card.is-tilting {
@@ -197,21 +215,23 @@
 
 .stack-items {
   margin: 18px 0 0;
-  font-size: clamp(22px, 1.9vw, 27px);
+  font-size: clamp(16px, 7.1cqi, 26px);
   font-weight: 500;
   line-height: 1.28;
   letter-spacing: -0.02em;
   text-transform: lowercase;
+  overflow-wrap: break-word;
 }
 
 .stack-items-hero {
   margin: 24px 0 0;
-  font-size: clamp(32px, 3.4vw, 48px);
+  font-size: clamp(22px, 6.8cqi, 46px);
   font-weight: 500;
   line-height: 1.14;
   letter-spacing: -0.025em;
   text-transform: lowercase;
   max-width: 16ch;
+  overflow-wrap: break-word;
 }
 
 /* Row 3: Steady iOS App-Folder container for 7 mini certificate cards (O-24) */
@@ -439,7 +459,8 @@
 
 @media (max-width: 640px) {
   .stack-section {
-    padding: 36px var(--gutter-mobile);
+    min-height: 0;
+    padding: 72px var(--gutter-mobile);
   }
 
   .bento-row-1,
@@ -492,6 +513,7 @@
   .cred-mini-card::before,
   .cred-ext-arrow {
     transition: none !important;
+    animation: none !important;
   }
 
   .bento-card,

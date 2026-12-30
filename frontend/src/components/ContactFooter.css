@@ -1,7 +1,11 @@
 .footer-section {
   max-width: var(--canvas-desktop);
   margin: 0 auto;
-  padding: 240px var(--gutter-desktop) 84px;
+  min-height: 88svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 220px var(--gutter-desktop) 96px;
   text-align: center;
   scroll-margin-top: 90px;
 }
@@ -80,7 +84,8 @@
 
 @media (max-width: 640px) {
   .footer-section {
-    padding: 96px var(--gutter-mobile) 56px;
+    min-height: 0;
+    padding: 128px var(--gutter-mobile) 72px;
   }
 
   .footer-headline {

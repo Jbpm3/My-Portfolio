@@ -1,7 +1,7 @@
 .experience-section {
   max-width: var(--canvas-desktop);
   margin: 0 auto;
-  padding: 56px var(--gutter-desktop) 56px;
+  padding: 112px var(--gutter-desktop) 140px;
 }
 
 .experience-layout {
@@ -226,7 +226,7 @@
 
 @media (max-width: 640px) {
   .experience-section {
-    padding: 36px var(--gutter-mobile);
+    padding: 64px var(--gutter-mobile);
   }
 
   .experience-layout {

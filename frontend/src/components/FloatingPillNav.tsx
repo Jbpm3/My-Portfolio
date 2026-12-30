@@ -34,8 +34,13 @@ interface ScrubState {
   targetIndex: number;
 }
 
-export function FloatingPillNav() {
-  const [activeIndex, setActiveIndex] = useState(0);
+interface FloatingPillNavProps {
+  readonly activeIndex?: number;
+  readonly onActiveChange?: (index: number) => void;
+}
+
+export function FloatingPillNav({ activeIndex: controlledIndex, onActiveChange }: FloatingPillNavProps) {
+  const [activeIndex, setActiveIndex] = useState(controlledIndex ?? 0);
   const [isStuck, setIsStuck] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
@@ -104,11 +109,14 @@ export function FloatingPillNav() {
   );
 
   const animateToTab = useCallback(
-    (index: number) => {
+    (index: number, notifyParent = true) => {
       const nextIndex = Math.max(0, Math.min(NAV_ITEMS.length - 1, index));
       const changed = nextIndex !== activeIndexRef.current;
       activeIndexRef.current = nextIndex;
       setActiveIndex(nextIndex);
+      if (notifyParent && changed) {
+        onActiveChange?.(nextIndex);
+      }
 
       if (prefersReducedMotion()) {
         snapIndicator(nextIndex);
@@ -159,8 +167,15 @@ export function FloatingPillNav() {
         spring.rafId = window.requestAnimationFrame(step);
       }
     },
-    [applyIndicator, measureTab, snapIndicator],
+    [applyIndicator, measureTab, onActiveChange, snapIndicator],
   );
+
+  useEffect(() => {
+    if (controlledIndex !== undefined && controlledIndex !== activeIndexRef.current) {
+      clickLockUntilRef.current = performance.now() + 650;
+      animateToTab(controlledIndex, false);
+    }
+  }, [controlledIndex, animateToTab]);
 
   useEffect(() => {
     snapIndicator(0);
@@ -283,6 +298,7 @@ export function FloatingPillNav() {
     if (nearestIdx !== activeIndexRef.current) {
       activeIndexRef.current = nearestIdx;
       setActiveIndex(nearestIdx);
+      onActiveChange?.(nearestIdx);
     }
 
     applyIndicator(clampedX, nearest.w, prefersReducedMotion() ? 0 : scrub.vx * 0.4);

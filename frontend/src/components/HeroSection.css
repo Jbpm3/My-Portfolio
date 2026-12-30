@@ -1,7 +1,11 @@
 .hero-section {
   max-width: var(--canvas-desktop);
   margin: 0 auto;
-  padding: 84px var(--gutter-desktop) 76px;
+  min-height: calc(100svh - 85px);
+  padding: 88px var(--gutter-desktop) 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .hero-section .section-inner {
@@ -131,7 +135,7 @@
 }
 
 .contact-block {
-  --hero-ink: var(--primary-800);
+  --hero-ink: var(--primary-900);
   --hero-lit-ink: var(--accent-500);
   --hero-lit-halo: var(--accent-400);
   display: flex;
@@ -179,7 +183,8 @@
 
 @media (max-width: 640px) {
   .hero-section {
-    padding: 56px var(--gutter-mobile) 48px;
+    min-height: 0;
+    padding: 56px var(--gutter-mobile) 76px;
   }
 
   .hero-heading {
