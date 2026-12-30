@@ -246,7 +246,6 @@ export function App() {
 
     const onTouchStart = (e: TouchEvent) => {
       if (prefersReducedMotion() || modalOpenRef.current) return;
-      if (document.body.dataset.stackRearranging === 'true') return;
       const target = e.target as HTMLElement | null;
       if (target?.closest('.page-rail, .pill-nav')) return;
       const touch = e.touches[0];
@@ -257,7 +256,6 @@ export function App() {
 
     const onTouchMove = (e: TouchEvent) => {
       if (prefersReducedMotion() || modalOpenRef.current) return;
-      if (document.body.dataset.stackRearranging === 'true') return;
       const target = e.target as HTMLElement | null;
       if (target?.closest('.page-rail, .pill-nav')) return;
       const touch = e.touches[0];
@@ -355,7 +353,7 @@ export function App() {
             onActiveChange={setActiveSectionIndex}
           />
           <main>
-            <HeroSection />
+            <HeroSection onAnnounce={announce} />
             <ProjectsShowcase onOpenProject={handleOpenProject} onAnnounce={announce} />
             <StackBento />
             <ExperienceAccordion />

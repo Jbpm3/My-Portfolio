@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
 import { isFinePointer, prefersReducedMotion } from '../lib/motion';
 import { KineticText } from './KineticText';
@@ -23,25 +23,65 @@ type IdleActor = 'none' | 'name' | 'cta' | 'role';
 const CTA_LABEL = 'scroll down';
 const CTA_CHARS = Array.from(CTA_LABEL);
 
-const INITIAL_IDLE_DELAY_MS = 950;
-const CALM_GAP_MS = 780;
-const NAME_BEAT_MS = 980;
-const CTA_BEAT_MS = 980;
-const ROLE_BEAT_MS = 1000;
+const INITIAL_IDLE_DELAY_MS = 1300;
+const CALM_GAP_MS = 1150;
+const NAME_BEAT_MS = 1950;
+const CTA_BEAT_MS = 1650;
+const ROLE_BEAT_MS = 1850;
+const ROLE_CLICK_SHINE_MS = 980;
+const ROLE_ROLL_MS = 680;
+const SHARED_ROLE_SUFFIX = 'engineer';
 
-export function HeroSection() {
+function splitRoleTitle(title: string): { prefix: string; suffix: string } {
+  const suffixToken = ` ${SHARED_ROLE_SUFFIX}`;
+  if (title.endsWith(suffixToken)) {
+    return {
+      prefix: title.slice(0, -suffixToken.length),
+      suffix: SHARED_ROLE_SUFFIX,
+    };
+  }
+  return { prefix: title, suffix: '' };
+}
+
+function easeInOutSine(t: number): number {
+  const clamped = Math.max(0, Math.min(1, t));
+  return -(Math.cos(Math.PI * clamped) - 1) / 2;
+}
+
+function gaussianWave(dist: number, sigma: number): number {
+  const ratio = dist / sigma;
+  return Math.exp(-0.5 * ratio * ratio);
+}
+
+interface HeroSectionProps {
+  readonly onAnnounce: (message: string) => void;
+}
+
+export function HeroSection({ onAnnounce }: HeroSectionProps) {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [swapState, setSwapState] = useState<{ seq: number; exitingPrefix: string | null }>({
+    seq: 0,
+    exitingPrefix: null,
+  });
+  const [isRolling, setIsRolling] = useState(false);
+
   const currentRole = PROFILE.workTitles[roleIndex] ?? PROFILE.workTitles[0];
+  const { prefix: currentPrefix, suffix: currentSuffix } = splitRoleTitle(currentRole);
 
   const sectionRef = useRef<HTMLElement | null>(null);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
   const ctaRef = useRef<HTMLAnchorElement | null>(null);
   const innerRef = useRef<HTMLSpanElement | null>(null);
   const ctaCharsRef = useRef<(HTMLSpanElement | null)[]>([]);
   const ctaArrowRef = useRef<SVGSVGElement | null>(null);
   const roleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const suffixRef = useRef<HTMLSpanElement | null>(null);
+  const prevSuffixLeftRef = useRef<number | null>(null);
   const topCharsRef = useRef<(HTMLSpanElement | null)[]>([]);
   const bottomCharsRef = useRef<(HTMLSpanElement | null)[]>([]);
-  const roleCharsRef = useRef<(HTMLSpanElement | null)[]>([]);
+  const rolePrefixCharsRef = useRef<(HTMLSpanElement | null)[]>([]);
+  const roleSuffixCharsRef = useRef<(HTMLSpanElement | null)[]>([]);
+  const roleIndexRef = useRef(0);
 
   const nameHoverCountRef = useRef(0);
   const ctaHoveringRef = useRef(false);
@@ -51,6 +91,8 @@ export function HeroSection() {
 
   const activeBeatRef = useRef<IdleActor>('none');
   const beatRafRef = useRef(0);
+  const roleClickRafRef = useRef(0);
+  const roleRollTimerRef = useRef(0);
   const gapTimerRef = useRef(0);
   const nextIsNameRef = useRef(true);
   const secondaryTurnRef = useRef<'cta' | 'role'>('cta');
@@ -78,8 +120,80 @@ export function HeroSection() {
     bottomCharsRef.current = chars;
   }, []);
 
-  const handleRoleCharsReady = useCallback((chars: (HTMLSpanElement | null)[]) => {
-    roleCharsRef.current = chars;
+  const handlePrefixCharsReady = useCallback((chars: (HTMLSpanElement | null)[]) => {
+    rolePrefixCharsRef.current = chars;
+  }, []);
+
+  const handleSuffixCharsReady = useCallback((chars: (HTMLSpanElement | null)[]) => {
+    roleSuffixCharsRef.current = chars;
+  }, []);
+
+  const getRoleChars = useCallback(
+    () =>
+      [...rolePrefixCharsRef.current, ...roleSuffixCharsRef.current].filter(
+        (el): el is HTMLSpanElement => el !== null,
+      ),
+    [],
+  );
+
+  useEffect(() => {
+    roleIndexRef.current = roleIndex;
+  }, [roleIndex]);
+
+  // GPU-composited FLIP glide for persistent `engineer` suffix (zero layout animation)
+  useLayoutEffect(() => {
+    const prevLeft = prevSuffixLeftRef.current;
+    prevSuffixLeftRef.current = null;
+    const suffixEl = suffixRef.current;
+    if (prevLeft === null || !suffixEl || prefersReducedMotion() || typeof suffixEl.animate !== 'function') {
+      return;
+    }
+    const nextLeft = suffixEl.getBoundingClientRect().left;
+    const deltaX = prevLeft - nextLeft;
+    if (Math.abs(deltaX) < 0.5) return;
+    suffixEl.animate(
+      [
+        { transform: `translate3d(${deltaX.toFixed(2)}px, 0, 0)` },
+        { transform: 'translate3d(0, 0, 0)' },
+      ],
+      {
+        duration: ROLE_ROLL_MS,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    );
+  }, [swapState.seq]);
+
+  useEffect(() => {
+    return () => {
+      if (roleRollTimerRef.current) window.clearTimeout(roleRollTimerRef.current);
+    };
+  }, []);
+
+  const advanceRoleWithSlotRoll = useCallback(() => {
+    const prevRole = PROFILE.workTitles[roleIndexRef.current] ?? PROFILE.workTitles[0];
+    const { prefix: prevPrefix } = splitRoleTitle(prevRole);
+    const nextIndex = (roleIndexRef.current + 1) % PROFILE.workTitles.length;
+    roleIndexRef.current = nextIndex;
+
+    if (!prefersReducedMotion() && suffixRef.current) {
+      prevSuffixLeftRef.current = suffixRef.current.getBoundingClientRect().left;
+    }
+    setRoleIndex(nextIndex);
+
+    if (prefersReducedMotion()) {
+      setSwapState((prev) => ({ seq: prev.seq + 1, exitingPrefix: null }));
+      setIsRolling(false);
+      return;
+    }
+
+    if (roleRollTimerRef.current) window.clearTimeout(roleRollTimerRef.current);
+    setSwapState((prev) => ({ seq: prev.seq + 1, exitingPrefix: prevPrefix }));
+    setIsRolling(true);
+    roleRollTimerRef.current = window.setTimeout(() => {
+      roleRollTimerRef.current = 0;
+      setIsRolling(false);
+      setSwapState((prev) => ({ ...prev, exitingPrefix: null }));
+    }, ROLE_ROLL_MS);
   }, []);
 
   const resetNameChars = useCallback(() => {
@@ -106,14 +220,13 @@ export function HeroSection() {
   }, []);
 
   const resetRoleChars = useCallback(() => {
-    for (const span of roleCharsRef.current) {
-      if (!span) continue;
+    for (const span of getRoleChars()) {
       span.style.setProperty('--lit', '0');
       span.style.setProperty('--char-y', '0px');
       span.style.setProperty('--char-s', '1');
       span.style.setProperty('--char-r', '0deg');
     }
-  }, []);
+  }, [getRoleChars]);
 
   const stopActiveBeat = useCallback(
     (resetVisuals: boolean) => {
@@ -121,6 +234,13 @@ export function HeroSection() {
         window.cancelAnimationFrame(beatRafRef.current);
         beatRafRef.current = 0;
       }
+      if (roleClickRafRef.current) {
+        window.cancelAnimationFrame(roleClickRafRef.current);
+        roleClickRafRef.current = 0;
+      }
+      headingRef.current?.removeAttribute('data-shining');
+      ctaRef.current?.removeAttribute('data-shining');
+      roleBtnRef.current?.removeAttribute('data-shining');
       const prev = activeBeatRef.current;
       activeBeatRef.current = 'none';
       if (!resetVisuals) return;
@@ -130,23 +250,6 @@ export function HeroSection() {
     },
     [resetCtaWave, resetNameChars, resetRoleChars],
   );
-
-  const playRolePopSwap = useCallback(() => {
-    const btn = roleBtnRef.current;
-    if (!btn || prefersReducedMotion() || typeof btn.animate !== 'function') return;
-    btn.animate(
-      [
-        { offset: 0, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'brightness(1)' },
-        { offset: 0.28, transform: 'translate3d(0, -4px, 0) scale(1.06)', filter: 'brightness(1.28)' },
-        { offset: 0.68, transform: 'translate3d(0, 1px, 0) scale(0.985)', filter: 'brightness(1.06)' },
-        { offset: 1, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'brightness(1)' },
-      ],
-      {
-        duration: 460,
-        easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-      },
-    );
-  }, []);
 
   // Unified sequential one-at-a-time Hero idle choreographer (O-38, O-39)
   useEffect(() => {
@@ -180,9 +283,11 @@ export function HeroSection() {
       }
 
       activeBeatRef.current = 'name';
+      headingRef.current?.setAttribute('data-shining', 'true');
       const startTime = performance.now();
       const totalChars = allChars.length;
-      const spread = 2.4;
+      const sigma = 2.6;
+      const margin = sigma * 3.1;
 
       const step = (now: number) => {
         if (
@@ -205,18 +310,17 @@ export function HeroSection() {
           return;
         }
 
-        const center = -spread + progress * (totalChars + spread * 2);
+        const eased = easeInOutSine(progress);
+        const center = -margin + eased * (totalChars - 1 + margin * 2);
         for (let i = 0; i < totalChars; i += 1) {
           const span = allChars[i];
           if (!span) continue;
-          const dist = Math.abs(i - center);
-          const norm = Math.max(0, 1 - dist / spread);
-          const lit = norm * norm * (3 - 2 * norm);
-          if (lit > 0.005) {
+          const lit = gaussianWave(Math.abs(i - center), sigma);
+          if (lit > 0.004) {
             span.style.setProperty('--lit', lit.toFixed(3));
-            span.style.setProperty('--char-y', `${(-lit * 8).toFixed(2)}px`);
-            span.style.setProperty('--char-s', (1 + lit * 0.05).toFixed(4));
-            span.style.setProperty('--char-r', `${(lit * 2.2).toFixed(2)}deg`);
+            span.style.setProperty('--char-y', `${(-lit * 6.5).toFixed(2)}px`);
+            span.style.setProperty('--char-s', (1 + lit * 0.038).toFixed(4));
+            span.style.setProperty('--char-r', `${(lit * 1.4).toFixed(2)}deg`);
           } else {
             span.style.setProperty('--lit', '0');
             span.style.setProperty('--char-y', '0px');
@@ -240,9 +344,11 @@ export function HeroSection() {
       }
 
       activeBeatRef.current = 'cta';
+      ctaRef.current?.setAttribute('data-shining', 'true');
       const startTime = performance.now();
       const totalChars = chars.length;
-      const spread = 2.2;
+      const sigma = 2.15;
+      const margin = sigma * 3.1;
 
       const step = (now: number) => {
         if (
@@ -268,17 +374,16 @@ export function HeroSection() {
           return;
         }
 
-        const center = -spread + progress * (totalChars + spread * 2);
+        const eased = easeInOutSine(progress);
+        const center = -margin + eased * (totalChars - 1 + margin * 2);
         for (let i = 0; i < totalChars; i += 1) {
           const span = chars[i];
           if (!span) continue;
-          const dist = Math.abs(i - center);
-          const norm = Math.max(0, 1 - dist / spread);
-          const hop = norm * norm * (3 - 2 * norm);
-          if (hop > 0.005) {
-            span.style.setProperty('--cta-char-y', `${(-hop * 6.5).toFixed(2)}px`);
-            span.style.setProperty('--cta-char-s', (1 + hop * 0.12).toFixed(4));
-            span.style.setProperty('--cta-char-r', `${(hop * 3.2).toFixed(2)}deg`);
+          const hop = gaussianWave(Math.abs(i - center), sigma);
+          if (hop > 0.004) {
+            span.style.setProperty('--cta-char-y', `${(-hop * 5.2).toFixed(2)}px`);
+            span.style.setProperty('--cta-char-s', (1 + hop * 0.085).toFixed(4));
+            span.style.setProperty('--cta-char-r', `${(hop * 2.1).toFixed(2)}deg`);
           } else {
             span.style.setProperty('--cta-char-y', '0px');
             span.style.setProperty('--cta-char-s', '1');
@@ -287,9 +392,10 @@ export function HeroSection() {
         }
 
         if (ctaArrowRef.current) {
-          // Gentle downward arrow nudge trailing the letter hop wave
-          const arrowWave = Math.max(0, Math.sin(Math.min(1, Math.max(0, (progress - 0.45) / 0.5)) * Math.PI));
-          ctaArrowRef.current.style.setProperty('--cta-arrow-y', `${(arrowWave * 5).toFixed(2)}px`);
+          // Silky sin-squared downward arrow glide trailing the letter wave
+          const arrowT = Math.min(1, Math.max(0, (progress - 0.42) / 0.54));
+          const arrowWave = Math.sin(arrowT * Math.PI);
+          ctaArrowRef.current.style.setProperty('--cta-arrow-y', `${(arrowWave * arrowWave * 4.5).toFixed(2)}px`);
         }
 
         beatRafRef.current = window.requestAnimationFrame(step);
@@ -300,9 +406,11 @@ export function HeroSection() {
 
     const runRoleBeat = () => {
       activeBeatRef.current = 'role';
+      roleBtnRef.current?.setAttribute('data-shining', 'true');
       const startTime = performance.now();
       let swapped = false;
-      const spread = 2.6;
+      const sigma = 2.6;
+      const margin = sigma * 3.1;
 
       const step = (now: number) => {
         if (
@@ -327,26 +435,25 @@ export function HeroSection() {
           return;
         }
 
-        if (!swapped && progress >= 0.48) {
+        // Roll prefix early so `engineer` glides smoothly as the shine wave sweeps across it
+        if (!swapped && progress >= 0.14) {
           swapped = true;
-          setRoleIndex((prev) => (prev + 1) % PROFILE.workTitles.length);
-          playRolePopSwap();
+          advanceRoleWithSlotRoll();
         }
 
-        const chars = roleCharsRef.current.filter((el): el is HTMLSpanElement => el !== null);
+        const chars = getRoleChars();
         const totalChars = chars.length;
         if (totalChars > 0) {
-          const center = -spread + progress * (totalChars + spread * 2);
+          const eased = easeInOutSine(progress);
+          const center = -margin + eased * (totalChars - 1 + margin * 2);
           for (let i = 0; i < totalChars; i += 1) {
             const span = chars[i];
             if (!span) continue;
-            const dist = Math.abs(i - center);
-            const norm = Math.max(0, 1 - dist / spread);
-            const lit = norm * norm * (3 - 2 * norm);
-            if (lit > 0.005) {
+            const lit = gaussianWave(Math.abs(i - center), sigma);
+            if (lit > 0.004) {
               span.style.setProperty('--lit', lit.toFixed(3));
-              span.style.setProperty('--char-y', `${(-lit * 5.5).toFixed(2)}px`);
-              span.style.setProperty('--char-s', (1 + lit * 0.06).toFixed(4));
+              span.style.setProperty('--char-y', `${(-lit * 3.5).toFixed(2)}px`);
+              span.style.setProperty('--char-s', '1');
             } else {
               span.style.setProperty('--lit', '0');
               span.style.setProperty('--char-y', '0px');
@@ -438,7 +545,7 @@ export function HeroSection() {
       document.removeEventListener('visibilitychange', onVisibility);
       observer?.disconnect();
     };
-  }, [playRolePopSwap, stopActiveBeat]);
+  }, [advanceRoleWithSlotRoll, getRoleChars, stopActiveBeat]);
 
   const handleNameHoverChange = useCallback(
     (hovering: boolean) => {
@@ -457,7 +564,7 @@ export function HeroSection() {
   const handleRoleHoverChange = useCallback(
     (hovering: boolean) => {
       roleHoveringRef.current = hovering;
-      if (hovering && activeBeatRef.current === 'role') {
+      if (hovering && (activeBeatRef.current === 'role' || roleClickRafRef.current)) {
         stopActiveBeat(false);
       }
     },
@@ -465,40 +572,52 @@ export function HeroSection() {
   );
 
   const handleRoleClick = () => {
-    setRoleIndex((prev) => (prev + 1) % PROFILE.workTitles.length);
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) {
+      advanceRoleWithSlotRoll();
+      return;
+    }
     stopActiveBeat(true);
-    playRolePopSwap();
+    advanceRoleWithSlotRoll();
     nextIsNameRef.current = true;
-    scheduleNextRef.current(CALM_GAP_MS + 700);
+    scheduleNextRef.current(CALM_GAP_MS + 900);
 
-    // Quick left-to-right shine sweep across the newly swapped title letters (O-38)
-    window.requestAnimationFrame(() => {
-      const chars = roleCharsRef.current.filter((el): el is HTMLSpanElement => el !== null);
-      if (!chars.length) return;
+    // Silky left-to-right Gaussian shine sweep across the rolling prefix and gliding suffix
+    roleClickRafRef.current = window.requestAnimationFrame(() => {
+      const chars = getRoleChars();
+      if (!chars.length) {
+        roleClickRafRef.current = 0;
+        return;
+      }
+      roleBtnRef.current?.setAttribute('data-shining', 'true');
       const startTime = performance.now();
-      const duration = 520;
-      const spread = 2.4;
+      const sigma = 2.4;
+      const margin = sigma * 3.1;
       const step = (now: number) => {
-        if (prefersReducedMotion() || roleHoveringRef.current) return;
-        const p = (now - startTime) / duration;
+        if (prefersReducedMotion() || roleHoveringRef.current) {
+          roleBtnRef.current?.removeAttribute('data-shining');
+          roleClickRafRef.current = 0;
+          return;
+        }
+        const p = (now - startTime) / ROLE_CLICK_SHINE_MS;
         if (p >= 1) {
+          roleBtnRef.current?.removeAttribute('data-shining');
+          roleClickRafRef.current = 0;
           resetRoleChars();
           return;
         }
-        const center = -spread + p * (chars.length + spread * 2);
+        const eased = easeInOutSine(p);
+        const center = -margin + eased * (chars.length - 1 + margin * 2);
         for (let i = 0; i < chars.length; i += 1) {
           const span = chars[i];
           if (!span) continue;
-          const dist = Math.abs(i - center);
-          const norm = Math.max(0, 1 - dist / spread);
-          const lit = norm * norm * (3 - 2 * norm);
-          span.style.setProperty('--lit', lit > 0.005 ? lit.toFixed(3) : '0');
-          span.style.setProperty('--char-y', lit > 0.005 ? `${(-lit * 6).toFixed(2)}px` : '0px');
+          const lit = gaussianWave(Math.abs(i - center), sigma);
+          span.style.setProperty('--lit', lit > 0.004 ? lit.toFixed(3) : '0');
+          span.style.setProperty('--char-y', lit > 0.004 ? `${(-lit * 3.5).toFixed(2)}px` : '0px');
+          span.style.setProperty('--char-s', '1');
         }
-        window.requestAnimationFrame(step);
+        roleClickRafRef.current = window.requestAnimationFrame(step);
       };
-      window.requestAnimationFrame(step);
+      roleClickRafRef.current = window.requestAnimationFrame(step);
     });
   };
 
@@ -625,10 +744,24 @@ export function HeroSection() {
     }
   };
 
+  const handleDiscordClick = () => {
+    const copied = `Copied Discord username: ${PROFILE.discordHandle}`;
+    const fallback = `Discord: ${PROFILE.discordHandle}`;
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(PROFILE.discordHandle).then(
+        () => onAnnounce(copied),
+        () => onAnnounce(fallback),
+      );
+      return;
+    }
+    onAnnounce(fallback);
+  };
+
   return (
     <section ref={sectionRef} className="hero-section" id="home" aria-label="Hero">
       <div className="section-inner">
         <h1
+          ref={headingRef}
           className="hero-heading reveal"
           data-revealed="true"
           aria-label={`${PROFILE.firstNameLine} ${PROFILE.lastNameLine}`}
@@ -705,13 +838,43 @@ export function HeroSection() {
             aria-label={currentRole}
             onClick={handleRoleClick}
           >
-            <KineticText
-              text={currentRole}
-              maxHop={9}
-              radius={130}
-              onCharsReady={handleRoleCharsReady}
-              onHoverChange={handleRoleHoverChange}
-            />
+            <span
+              className="hero-role-prefix-slot"
+              data-rolling={isRolling ? 'true' : undefined}
+            >
+              {swapState.exitingPrefix !== null ? (
+                <span
+                  key={`exit-${swapState.seq}`}
+                  className="hero-role-prefix-layer is-exiting"
+                  aria-hidden="true"
+                >
+                  {swapState.exitingPrefix}
+                </span>
+              ) : null}
+              <span
+                key={`enter-${swapState.seq}`}
+                className={`hero-role-prefix-layer${swapState.seq > 0 ? ' is-entering' : ''}`}
+              >
+                <KineticText
+                  text={currentPrefix}
+                  maxHop={9}
+                  radius={130}
+                  onCharsReady={handlePrefixCharsReady}
+                  onHoverChange={handleRoleHoverChange}
+                />
+              </span>
+            </span>
+            {currentSuffix ? (
+              <span ref={suffixRef} className="hero-role-suffix">
+                <KineticText
+                  text={currentSuffix}
+                  maxHop={9}
+                  radius={130}
+                  onCharsReady={handleSuffixCharsReady}
+                  onHoverChange={handleRoleHoverChange}
+                />
+              </span>
+            ) : null}
           </button>
         </p>
 
@@ -720,13 +883,38 @@ export function HeroSection() {
             <p className="contact-label" aria-label={PROFILE.contactLabel}>
               <KineticText text={PROFILE.contactLabel} maxHop={8} radius={110} />
             </p>
-            <a
-              className="contact-email"
-              href={`mailto:${PROFILE.email}`}
-              aria-label={PROFILE.email}
-            >
-              <KineticText text={PROFILE.email} maxHop={7} radius={115} />
-            </a>
+            <div className="contact-links">
+              <a
+                className="contact-email"
+                href={`mailto:${PROFILE.email}`}
+                aria-label={PROFILE.email}
+              >
+                <KineticText text={PROFILE.email} maxHop={7} radius={115} />
+              </a>
+              <span className="contact-sep" aria-hidden="true">
+                /
+              </span>
+              <button
+                type="button"
+                className="contact-email contact-link-btn"
+                aria-label={`Copy Discord username ${PROFILE.discordHandle}`}
+                onClick={handleDiscordClick}
+              >
+                <KineticText text={`discord: ${PROFILE.discordHandle}`} maxHop={7} radius={115} />
+              </button>
+              <span className="contact-sep" aria-hidden="true">
+                /
+              </span>
+              <a
+                className="contact-email"
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+              >
+                <KineticText text="linkedin" maxHop={7} radius={115} />
+              </a>
+            </div>
           </div>
         </div>
       </div>

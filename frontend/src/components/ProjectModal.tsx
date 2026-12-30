@@ -91,15 +91,31 @@ function Frame2Card({
   readonly tile: Frame2Tile;
   readonly className: string;
 }) {
+  const imageWidth = tile.imageWidth ?? 1280;
+  const imageHeight = tile.imageHeight ?? 800;
+  const isPortrait = imageHeight > imageWidth;
+
   return (
     <div
-      className={`frame2-tile ${className}`}
+      className={`frame2-tile ${className}${tile.imageUrl ? ' has-shot' : ''}`}
       onPointerMove={handleFrame2Move}
       onPointerLeave={handleFrame2Leave}
     >
-      <span className="frame2-kicker">{tile.kicker}</span>
-      <span className="frame2-title">{tile.title}</span>
-      {tile.detail && <span className="frame2-detail">{tile.detail}</span>}
+      {tile.imageUrl && (
+        <img
+          className={`frame2-tile-shot${isPortrait ? ' is-portrait' : ''}`}
+          src={tile.imageUrl}
+          alt={tile.imageAlt ?? tile.title}
+          width={imageWidth}
+          height={imageHeight}
+          decoding="async"
+        />
+      )}
+      <div className="frame2-tile-copy">
+        <span className="frame2-kicker">{tile.kicker}</span>
+        <span className="frame2-title">{tile.title}</span>
+        {tile.detail && <span className="frame2-detail">{tile.detail}</span>}
+      </div>
     </div>
   );
 }

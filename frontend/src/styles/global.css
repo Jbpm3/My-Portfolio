@@ -99,15 +99,15 @@ body {
 @media (scripting: enabled) {
   .js .reveal {
     opacity: 0;
-    transform: translateY(22px);
+    translate: 0 22px;
     transition:
       opacity 680ms var(--ease-apple) var(--delay, 0ms),
-      transform 680ms var(--ease-apple) var(--delay, 0ms);
+      translate 680ms var(--ease-apple) var(--delay, 0ms);
   }
 
   .js .reveal[data-revealed='true'] {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }
 
@@ -165,7 +165,7 @@ body {
 
   .reveal {
     opacity: 1 !important;
-    transform: none !important;
+    translate: none !important;
     transition: none !important;
   }
 }

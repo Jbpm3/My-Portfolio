@@ -117,9 +117,9 @@
   color: var(--primary-900);
 }
 
-/* 2-Page Intra-Project Slideshow (O-29) */
+/* 2-Page Intra-Project Slideshow (O-29, O-47) */
 .modal-slides-viewport {
-  margin-top: 22px;
+  margin: 10px -16px -8px;
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -139,8 +139,10 @@
 }
 
 .modal-slide {
+  box-sizing: border-box;
   flex: 0 0 100%;
   min-width: 100%;
+  padding: 12px 16px 16px;
 }
 
 .modal-hero-well {
@@ -317,6 +319,7 @@
 }
 
 .frame2-cream-showcase {
+  flex: 1;
   min-height: 158px;
   background: var(--primary-100);
   border: 1px solid var(--hairline-light);
@@ -327,7 +330,9 @@
 .frame2-shot-wrap {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 10px;
+  flex: 1;
   position: relative;
   z-index: 2;
 }
@@ -373,6 +378,44 @@
   border: 1px solid var(--hairline-light);
   color: var(--primary-900);
   box-shadow: var(--shadow-well-inset);
+}
+
+.frame2-tile-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.frame2-tile-shot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  display: block;
+  border: 1px solid var(--hairline-light);
+}
+
+.frame2-tile-shot.is-portrait {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+
+.frame2-coral-bar.has-shot {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.frame2-coral-tall.has-shot {
+  gap: 10px;
 }
 
 .frame2-kicker {
@@ -548,9 +591,21 @@
 }
 
 @media (max-width: 640px) {
+  .frame2-coral-bar.has-shot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .project-modal {
     border-radius: 28px;
     padding: 24px 20px;
+  }
+
+  .modal-slides-viewport {
+    margin: 10px -10px -6px;
+  }
+
+  .modal-slide {
+    padding: 10px 10px 14px;
   }
 
   .modal-hero-well,

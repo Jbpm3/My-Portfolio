@@ -1,4 +1,4 @@
-import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef } from 'react';
 import {
   CREDENTIALS,
   STACK_TILES,
@@ -11,34 +11,25 @@ import { isFinePointer, prefersReducedMotion } from '../lib/motion';
 import { KineticText } from './KineticText';
 import './StackBento.css';
 
-const REARRANGE_HOLD_MS = 300;
-const REARRANGE_DRIFT_LIMIT_PX = 10;
-
 interface DelayStyle extends CSSProperties {
   '--delay': string;
 }
 
-interface DragSession {
-  tileId: string;
-  pointerId: number;
-  armed: boolean; // true only after long-press Haptic Touch activates rearrange mode (O-34)
-  holdTimer: number;
-  startX: number;
-  startY: number;
-  curX: number;
-  curY: number;
-  lastClientX: number;
-  lastClientY: number;
-  lastTime: number;
-  vx: number;
-  vy: number;
-}
-
-interface ReleaseSpring {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
+interface TileSpring {
+  s: number;
+  vs: number;
+  ts: number;
+  lift: number;
+  vlift: number;
+  tlift: number;
+  rx: number;
+  vrx: number;
+  trx: number;
+  ry: number;
+  vry: number;
+  try: number;
+  ix: number;
+  iy: number;
   rafId: number;
   lastTime: number;
 }
@@ -226,120 +217,213 @@ function CredentialMiniCard({ cred }: { readonly cred: CredentialItem }) {
   );
 }
 
-export function StackBento() {
-  const [tileOrder, setTileOrder] = useState<readonly StackTile[]>(() => [...STACK_TILES]);
-  const [rearrangingId, setRearrangingId] = useState<string | null>(null);
+function StackFidgetTile({ tile }: { readonly tile: StackTile }) {
+  const btnRef = useRef<HTMLButtonElement | null>(null);
+  const hoveringRef = useRef(false);
+  const pressedRef = useRef(false);
+  const pressOriginRef = useRef({ px: 0.5, py: 0.5 });
+  const popTimerRef = useRef(0);
+  const springRef = useRef<TileSpring>({
+    s: 1,
+    vs: 0,
+    ts: 1,
+    lift: 0,
+    vlift: 0,
+    tlift: 0,
+    rx: 0,
+    vrx: 0,
+    trx: 0,
+    ry: 0,
+    vry: 0,
+    try: 0,
+    ix: 0,
+    iy: 0,
+    rafId: 0,
+    lastTime: 0,
+  });
 
-  const cardRefs = useRef<Record<string, HTMLElement | null>>({});
-  const dragRef = useRef<DragSession | null>(null);
-  const flipRectsRef = useRef<Map<string, DOMRect> | null>(null);
-  const flipSpeedRef = useRef(0);
-  const swapAnchorRef = useRef<{ tileId: string; prevLeft: number; prevTop: number } | null>(null);
-  const springsRef = useRef<Map<string, ReleaseSpring>>(new Map());
-
-  const cancelReleaseSpring = useCallback((tileId: string) => {
-    const existing = springsRef.current.get(tileId);
-    if (existing?.rafId) {
-      window.cancelAnimationFrame(existing.rafId);
-    }
-    springsRef.current.delete(tileId);
+  const applySpring = useCallback(() => {
+    const el = btnRef.current;
+    const sp = springRef.current;
+    if (!el) return;
+    el.style.setProperty('--card-scale', sp.s.toFixed(4));
+    el.style.setProperty('--lift-y', `${sp.lift.toFixed(2)}px`);
+    el.style.setProperty('--tilt-x', `${sp.rx.toFixed(2)}deg`);
+    el.style.setProperty('--tilt-y', `${sp.ry.toFixed(2)}deg`);
+    el.style.setProperty('--inner-x', `${sp.ix.toFixed(2)}px`);
+    el.style.setProperty('--inner-y', `${sp.iy.toFixed(2)}px`);
   }, []);
 
   useEffect(() => {
-    const springs = springsRef.current;
+    const sp = springRef.current;
     return () => {
-      if (dragRef.current?.holdTimer) {
-        window.clearTimeout(dragRef.current.holdTimer);
-      }
-      delete document.body.dataset.stackRearranging;
-      for (const sp of springs.values()) {
-        if (sp.rafId) window.cancelAnimationFrame(sp.rafId);
-      }
-      springs.clear();
+      if (sp.rafId) window.cancelAnimationFrame(sp.rafId);
+      if (popTimerRef.current) window.clearTimeout(popTimerRef.current);
     };
   }, []);
 
-  const resetCardStyle = useCallback((el: HTMLElement) => {
-    el.classList.remove('is-tilting', 'is-pressed', 'is-dragging-puzzle', 'is-active');
-    el.style.setProperty('--lift-y', '0px');
-    el.style.setProperty('--card-scale', '1');
-    el.style.setProperty('--tilt-x', '0deg');
-    el.style.setProperty('--tilt-y', '0deg');
-    el.style.setProperty('--drag-x', '0px');
-    el.style.setProperty('--drag-y', '0px');
-    el.style.setProperty('--inner-x', '0px');
-    el.style.setProperty('--inner-y', '0px');
-  }, []);
+  const kickSpring = useCallback(() => {
+    const sp = springRef.current;
+    if (prefersReducedMotion()) {
+      sp.s = 1;
+      sp.vs = 0;
+      sp.ts = 1;
+      sp.lift = 0;
+      sp.vlift = 0;
+      sp.tlift = 0;
+      sp.rx = 0;
+      sp.vrx = 0;
+      sp.trx = 0;
+      sp.ry = 0;
+      sp.vry = 0;
+      sp.try = 0;
+      sp.ix = 0;
+      sp.iy = 0;
+      applySpring();
+      return;
+    }
 
-  // FLIP velocity-scaled spring-overshoot choreography for displaced iOS widgets (O-30, O-34)
-  useLayoutEffect(() => {
-    const beforeMap = flipRectsRef.current;
-    if (!beforeMap) return;
-    flipRectsRef.current = null;
+    if (sp.rafId) return;
+    sp.lastTime = 0;
 
-    const anchor = swapAnchorRef.current;
-    swapAnchorRef.current = null;
+    const step = (now: number) => {
+      const dt = sp.lastTime ? Math.min(0.032, (now - sp.lastTime) / 1000) : 0.016;
+      sp.lastTime = now;
 
-    const drag = dragRef.current;
-    if (anchor && drag && drag.tileId === anchor.tileId) {
-      const draggedEl = cardRefs.current[anchor.tileId];
-      if (draggedEl) {
-        const nextRect = draggedEl.getBoundingClientRect();
-        const slotDeltaX = nextRect.left - anchor.prevLeft;
-        const slotDeltaY = nextRect.top - anchor.prevTop;
-        drag.startX += slotDeltaX;
-        drag.startY += slotDeltaY;
-        drag.curX = drag.lastClientX - drag.startX;
-        drag.curY = drag.lastClientY - drag.startY;
-        draggedEl.style.setProperty('--drag-x', `${drag.curX.toFixed(2)}px`);
-        draggedEl.style.setProperty('--drag-y', `${drag.curY.toFixed(2)}px`);
+      // Calibrated iOS-tactile spring (zeta ~ 0.55: single crisp elastic bounce + smooth settle)
+      sp.vs += ((sp.ts - sp.s) * 280 - sp.vs * 18.5) * dt;
+      sp.s += sp.vs * dt;
+      sp.vlift += ((sp.tlift - sp.lift) * 280 - sp.vlift * 18.5) * dt;
+      sp.lift += sp.vlift * dt;
+      sp.vrx += ((sp.trx - sp.rx) * 280 - sp.vrx * 18.5) * dt;
+      sp.rx += sp.vrx * dt;
+      sp.vry += ((sp.try - sp.ry) * 280 - sp.vry * 18.5) * dt;
+      sp.ry += sp.vry * dt;
+
+      const settled =
+        Math.abs(sp.ts - sp.s) < 0.0008 &&
+        Math.abs(sp.vs) < 0.008 &&
+        Math.abs(sp.tlift - sp.lift) < 0.06 &&
+        Math.abs(sp.vlift) < 0.4 &&
+        Math.abs(sp.trx - sp.rx) < 0.05 &&
+        Math.abs(sp.vrx) < 0.3 &&
+        Math.abs(sp.try - sp.ry) < 0.05 &&
+        Math.abs(sp.vry) < 0.3;
+
+      if (settled) {
+        sp.s = sp.ts;
+        sp.vs = 0;
+        sp.lift = sp.tlift;
+        sp.vlift = 0;
+        sp.rx = sp.trx;
+        sp.vrx = 0;
+        sp.ry = sp.try;
+        sp.vry = 0;
+        sp.rafId = 0;
+        sp.lastTime = 0;
+        applySpring();
+        if (!hoveringRef.current) {
+          btnRef.current?.classList.remove('is-active');
+        }
+        return;
       }
-    }
 
+      applySpring();
+      sp.rafId = window.requestAnimationFrame(step);
+    };
+
+    sp.rafId = window.requestAnimationFrame(step);
+  }, [applySpring]);
+
+  const setHoverTargets = (el: HTMLButtonElement, clientX: number, clientY: number) => {
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = clamp((clientX - rect.left) / rect.width, 0, 1);
+    const py = clamp((clientY - rect.top) / rect.height, 0, 1);
+    pressOriginRef.current = { px, py };
+    el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    const sp = springRef.current;
+    sp.ts = 1.028;
+    sp.tlift = -5;
+    sp.trx = (0.5 - py) * 8;
+    sp.try = (px - 0.5) * 8;
+    sp.ix = (px - 0.5) * 6;
+    sp.iy = (py - 0.5) * 4;
+  };
+
+  const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (prefersReducedMotion() || !isFinePointer()) return;
+    hoveringRef.current = true;
+    e.currentTarget.classList.add('is-active');
+    setHoverTargets(e.currentTarget, e.clientX, e.clientY);
+    kickSpring();
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (prefersReducedMotion() || !isFinePointer()) return;
+    hoveringRef.current = true;
+    e.currentTarget.classList.add('is-active');
+    if (pressedRef.current) return;
+    setHoverTargets(e.currentTarget, e.clientX, e.clientY);
+    kickSpring();
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0 || prefersReducedMotion()) return;
+    pressedRef.current = true;
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const px = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      const py = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+      pressOriginRef.current = { px, py };
+      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    }
+    el.classList.add('is-active');
+    const { px, py } = pressOriginRef.current;
+    const sp = springRef.current;
+    // Tactile corner-aware press squish
+    sp.ts = 0.965;
+    sp.tlift = 1;
+    sp.vs = -0.6;
+    sp.vlift = 14;
+    sp.trx = (py - 0.5) * 6;
+    sp.try = (0.5 - px) * 6;
+    kickSpring();
+  };
+
+  const releasePress = () => {
+    if (!pressedRef.current) return;
+    pressedRef.current = false;
+    const sp = springRef.current;
+    if (hoveringRef.current && isFinePointer()) {
+      const { px, py } = pressOriginRef.current;
+      sp.ts = 1.028;
+      sp.tlift = -5;
+      sp.trx = (0.5 - py) * 8;
+      sp.try = (px - 0.5) * 8;
+    } else {
+      sp.ts = 1;
+      sp.tlift = 0;
+      sp.trx = 0;
+      sp.try = 0;
+    }
+    kickSpring();
+  };
+
+  const triggerBouncePop = () => {
+    pressedRef.current = false;
     if (prefersReducedMotion()) return;
-
-    const speedBoost = clamp(flipSpeedRef.current / 1400, 0, 1);
-    const overshoot = 0.08 + speedBoost * 0.08;
-
-    for (const [id, before] of beforeMap.entries()) {
-      if (drag && drag.armed && drag.tileId === id) continue;
-      const el = cardRefs.current[id];
-      if (!el || typeof el.animate !== 'function') continue;
-      const after = el.getBoundingClientRect();
-      const dx = before.left - after.left;
-      const dy = before.top - after.top;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
-
-      el.animate(
-        [
-          { offset: 0, transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.03)` },
-          {
-            offset: 0.68,
-            transform: `translate3d(${(-dx * overshoot).toFixed(1)}px, ${(-dy * overshoot).toFixed(1)}px, 0) scale(0.985)`,
-          },
-          { offset: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-        ],
-        {
-          duration: Math.round(420 - speedBoost * 60),
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        },
-      );
-    }
-  }, [tileOrder]);
-
-  const swapTilesById = useCallback((idA: string, idB: string, speedPxPerSec: number) => {
-    const rects = new Map<string, DOMRect>();
-    for (const [id, el] of Object.entries(cardRefs.current)) {
-      if (el) rects.set(id, el.getBoundingClientRect());
-    }
-    flipRectsRef.current = rects;
-    flipSpeedRef.current = speedPxPerSec;
-
-    const elA = cardRefs.current[idA];
-    if (elA) {
-      const rA = elA.getBoundingClientRect();
-      swapAnchorRef.current = { tileId: idA, prevLeft: rA.left, prevTop: rA.top };
-    }
+    const el = btnRef.current;
+    if (!el) return;
+    el.classList.add('is-active', 'is-popped');
+    if (popTimerRef.current) window.clearTimeout(popTimerRef.current);
+    popTimerRef.current = window.setTimeout(() => {
+      popTimerRef.current = 0;
+      el.classList.remove('is-popped');
+    }, 300);
 
     if (typeof navigator.vibrate === 'function') {
       try {
@@ -349,321 +433,61 @@ export function StackBento() {
       }
     }
 
-    setTileOrder((prev) => {
-      const idxA = prev.findIndex((t) => t.id === idA);
-      const idxB = prev.findIndex((t) => t.id === idB);
-      if (idxA === -1 || idxB === -1 || idxA === idxB) return prev;
-      const next = [...prev];
-      const temp = next[idxA];
-      const target = next[idxB];
-      if (!temp || !target) return prev;
-      next[idxA] = target;
-      next[idxB] = temp;
-      return next;
-    });
-  }, []);
+    const { px, py } = pressOriginRef.current;
+    const sp = springRef.current;
+    const isHovering = hoveringRef.current && isFinePointer();
+    sp.ts = isHovering ? 1.028 : 1;
+    sp.tlift = isHovering ? -5 : 0;
+    sp.trx = isHovering ? (0.5 - py) * 8 : 0;
+    sp.try = isHovering ? (px - 0.5) * 8 : 0;
+    sp.vs = clamp(sp.vs + 1.45, 1.35, 2.2);
+    sp.vlift = clamp(sp.vlift - 70, -110, -65);
+    const tiltDirX = Math.abs(0.5 - py) > 0.08 ? 0.5 - py : 0.35;
+    const tiltDirY = Math.abs(px - 0.5) > 0.08 ? px - 0.5 : 0.35;
+    sp.vrx = clamp(sp.vrx + tiltDirX * 36, -55, 55);
+    sp.vry = clamp(sp.vry + tiltDirY * 36, -55, 55);
+    kickSpring();
+  };
 
-  const launchReleaseSpring = useCallback(
-    (tileId: string, startX: number, startY: number, vx: number, vy: number) => {
-      const el = cardRefs.current[tileId];
-      if (!el) return;
+  const handlePointerLeave = () => {
+    hoveringRef.current = false;
+    pressedRef.current = false;
+    const sp = springRef.current;
+    sp.ts = 1;
+    sp.tlift = 0;
+    sp.trx = 0;
+    sp.try = 0;
+    sp.ix = 0;
+    sp.iy = 0;
+    kickSpring();
+  };
 
-      cancelReleaseSpring(tileId);
-      if (prefersReducedMotion()) {
-        resetCardStyle(el);
-        return;
-      }
+  const delayStyle: DelayStyle = { '--delay': `${tile.delayMs}ms` };
 
-      const sp: ReleaseSpring = {
-        x: startX,
-        y: startY,
-        vx: clamp(vx, -2400, 2400),
-        vy: clamp(vy, -2400, 2400),
-        rafId: 0,
-        lastTime: 0,
-      };
-      springsRef.current.set(tileId, sp);
-
-      el.classList.remove('is-dragging-puzzle', 'is-pressed');
-      el.classList.add('is-springing-back', 'is-active');
-
-      const step = (now: number) => {
-        const dt = sp.lastTime ? Math.min(0.032, (now - sp.lastTime) / 1000) : 0.016;
-        sp.lastTime = now;
-
-        sp.vx += (-sp.x * 290 - sp.vx * 15.5) * dt;
-        sp.x += sp.vx * dt;
-        sp.vy += (-sp.y * 290 - sp.vy * 15.5) * dt;
-        sp.y += sp.vy * dt;
-
-        const tiltY = clamp(sp.vx * 0.008, -12, 12);
-        const tiltX = clamp(-sp.vy * 0.008, -12, 12);
-        el.style.setProperty('--drag-x', `${sp.x.toFixed(2)}px`);
-        el.style.setProperty('--drag-y', `${sp.y.toFixed(2)}px`);
-        el.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
-        el.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
-        el.style.setProperty('--card-scale', '1');
-        el.style.setProperty('--lift-y', '0px');
-
-        const settled =
-          Math.abs(sp.x) < 0.2 &&
-          Math.abs(sp.vx) < 1.2 &&
-          Math.abs(sp.y) < 0.2 &&
-          Math.abs(sp.vy) < 1.2;
-
-        if (settled) {
-          el.classList.remove('is-springing-back');
-          resetCardStyle(el);
-          springsRef.current.delete(tileId);
-          return;
-        }
-
-        sp.rafId = window.requestAnimationFrame(step);
-      };
-
-      sp.rafId = window.requestAnimationFrame(step);
-    },
-    [cancelReleaseSpring, resetCardStyle],
+  return (
+    <button
+      ref={btnRef}
+      type="button"
+      data-tile-id={tile.id}
+      className={`bento-card ${surfaceClass(tile.surface)} reveal`}
+      style={delayStyle}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerDown={handlePointerDown}
+      onPointerUp={releasePress}
+      onPointerCancel={releasePress}
+      onPointerLeave={handlePointerLeave}
+      onClick={triggerBouncePop}
+    >
+      <span className="stack-label">{tile.label}</span>
+      <span className={tile.hero ? 'stack-items-hero' : 'stack-items'}>{tile.items}</span>
+    </button>
   );
+}
 
-  // Credentials-inspired 3D lively hover on idle stack tiles (O-34)
-  const applyIdleHover = (card: HTMLElement, clientX: number, clientY: number) => {
-    const rect = card.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const px = clamp((clientX - rect.left) / rect.width, 0, 1);
-    const py = clamp((clientY - rect.top) / rect.height, 0, 1);
-    card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-    card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-    card.style.setProperty('--lift-y', '-10px');
-    card.style.setProperty('--card-scale', '1.055');
-    card.style.setProperty('--tilt-x', `${((0.5 - py) * 22).toFixed(2)}deg`);
-    card.style.setProperty('--tilt-y', `${((px - 0.5) * 22).toFixed(2)}deg`);
-    card.style.setProperty('--inner-x', `${((px - 0.5) * 14).toFixed(2)}px`);
-    card.style.setProperty('--inner-y', `${((py - 0.5) * 10).toFixed(2)}px`);
-  };
-
-  const handleTilePointerEnter = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
-    if (prefersReducedMotion() || !isFinePointer() || dragRef.current) return;
-    if (springsRef.current.has(tileId)) return;
-    const card = e.currentTarget;
-    card.classList.add('is-active');
-    applyIdleHover(card, e.clientX, e.clientY);
-  };
-
-  const handleTilePointerDown = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
-    if (e.button !== 0 || prefersReducedMotion()) return;
-    cancelReleaseSpring(tileId);
-    const card = e.currentTarget;
-    card.classList.remove('is-tilting', 'is-springing-back');
-    card.classList.add('is-pressed', 'is-active');
-    card.style.setProperty('--card-scale', '0.95');
-    card.style.setProperty('--lift-y', '-2px');
-
-    const session: DragSession = {
-      tileId,
-      pointerId: e.pointerId,
-      armed: false,
-      holdTimer: 0,
-      startX: e.clientX,
-      startY: e.clientY,
-      curX: 0,
-      curY: 0,
-      lastClientX: e.clientX,
-      lastClientY: e.clientY,
-      lastTime: performance.now(),
-      vx: 0,
-      vy: 0,
-    };
-
-    // Long-press Haptic Touch gate (~300ms hold, <10px drift) enters rearrange mode (O-34)
-    session.holdTimer = window.setTimeout(() => {
-      if (dragRef.current !== session) return;
-      session.holdTimer = 0;
-      session.armed = true;
-      session.startX = session.lastClientX;
-      session.startY = session.lastClientY;
-      session.lastTime = performance.now();
-
-      document.body.dataset.stackRearranging = 'true';
-      setRearrangingId(tileId);
-
-      if (typeof navigator.vibrate === 'function') {
-        try {
-          navigator.vibrate(14);
-        } catch {
-          // Ignore browsers blocking haptic vibration.
-        }
-      }
-
-      const el = cardRefs.current[tileId];
-      if (el) {
-        el.classList.remove('is-pressed', 'is-tilting');
-        el.classList.add('is-dragging-puzzle', 'is-active');
-        el.style.setProperty('--card-scale', '1.08');
-        el.style.setProperty('--lift-y', '-12px');
-        el.style.setProperty('--tilt-x', '0deg');
-        el.style.setProperty('--tilt-y', '0deg');
-        try {
-          el.setPointerCapture(session.pointerId);
-        } catch {
-          // Ignore synthetic events without active pointer capture.
-        }
-      }
-    }, REARRANGE_HOLD_MS);
-
-    dragRef.current = session;
-  };
-
-  const handleTilePointerMove = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
-    if (prefersReducedMotion()) return;
-    const card = e.currentTarget;
-    const drag = dragRef.current;
-
-    if (drag && drag.tileId === tileId && drag.pointerId === e.pointerId) {
-      if (!drag.armed) {
-        // Quick movement cancels long-press so page swipe/scroll (O-33) takes over cleanly
-        if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > REARRANGE_DRIFT_LIMIT_PX) {
-          if (drag.holdTimer) {
-            window.clearTimeout(drag.holdTimer);
-            drag.holdTimer = 0;
-          }
-          dragRef.current = null;
-          resetCardStyle(card);
-          return;
-        }
-        drag.lastClientX = e.clientX;
-        drag.lastClientY = e.clientY;
-        return;
-      }
-
-      const dx = e.clientX - drag.startX;
-      const dy = e.clientY - drag.startY;
-      const now = performance.now();
-      const dt = Math.max(0.006, (now - drag.lastTime) / 1000);
-      const instVx = (e.clientX - drag.lastClientX) / dt;
-      const instVy = (e.clientY - drag.lastClientY) / dt;
-      drag.vx = drag.vx * 0.45 + instVx * 0.55;
-      drag.vy = drag.vy * 0.45 + instVy * 0.55;
-      drag.lastClientX = e.clientX;
-      drag.lastClientY = e.clientY;
-      drag.lastTime = now;
-      drag.curX = dx;
-      drag.curY = dy;
-
-      const tiltY = clamp(drag.vx * 0.012, -14, 14);
-      const tiltX = clamp(-drag.vy * 0.012, -14, 14);
-      card.style.setProperty('--drag-x', `${dx.toFixed(2)}px`);
-      card.style.setProperty('--drag-y', `${dy.toFixed(2)}px`);
-      card.style.setProperty('--card-scale', '1.08');
-      card.style.setProperty('--lift-y', '-12px');
-      card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
-      card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
-
-      for (const [otherId, otherEl] of Object.entries(cardRefs.current)) {
-        if (otherId === tileId || !otherEl) continue;
-        const r = otherEl.getBoundingClientRect();
-        if (
-          e.clientX >= r.left &&
-          e.clientX <= r.right &&
-          e.clientY >= r.top &&
-          e.clientY <= r.bottom
-        ) {
-          swapTilesById(tileId, otherId, Math.hypot(drag.vx, drag.vy));
-          break;
-        }
-      }
-      return;
-    }
-
-    if (!isFinePointer() || drag || springsRef.current.has(tileId)) return;
-    card.classList.add('is-tilting', 'is-active');
-    applyIdleHover(card, e.clientX, e.clientY);
-  };
-
-  const handleTilePointerUp = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
-    const drag = dragRef.current;
-    if (!drag || drag.tileId !== tileId || drag.pointerId !== e.pointerId) return;
-    if (drag.holdTimer) {
-      window.clearTimeout(drag.holdTimer);
-      drag.holdTimer = 0;
-    }
-    dragRef.current = null;
-    delete document.body.dataset.stackRearranging;
-    setRearrangingId(null);
-
-    if (drag.armed) {
-      launchReleaseSpring(tileId, drag.curX, drag.curY, drag.vx, drag.vy);
-    } else {
-      const card = e.currentTarget;
-      card.classList.remove('is-pressed');
-      if (isFinePointer() && !prefersReducedMotion()) {
-        applyIdleHover(card, e.clientX, e.clientY);
-      } else {
-        resetCardStyle(card);
-      }
-    }
-  };
-
-  const handleTilePointerLeave = (tileId: string, e: React.PointerEvent<HTMLElement>) => {
-    const drag = dragRef.current;
-    if (drag?.tileId === tileId) {
-      if (drag.armed) return;
-      if (drag.holdTimer) {
-        window.clearTimeout(drag.holdTimer);
-        drag.holdTimer = 0;
-      }
-      dragRef.current = null;
-    }
-    if (springsRef.current.has(tileId)) return;
-    resetCardStyle(e.currentTarget);
-  };
-
-  const handleTileKeyDown = (index: number, e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    const targetIdx =
-      e.key === 'ArrowRight'
-        ? (index + 1) % tileOrder.length
-        : (index - 1 + tileOrder.length) % tileOrder.length;
-    const current = tileOrder[index];
-    const target = tileOrder[targetIdx];
-    if (current && target) {
-      swapTilesById(current.id, target.id, 600);
-    }
-  };
-
-  const row1 = tileOrder.slice(0, 3);
-  const row2 = tileOrder.slice(3, 5);
-
-  const renderTile = (tile: StackTile, slotIndex: number) => {
-    const delayStyle: DelayStyle = { '--delay': `${tile.delayMs}ms` };
-    const isHeroSlot = slotIndex === 3;
-    const isSiblingReceding = rearrangingId !== null && rearrangingId !== tile.id;
-    return (
-      <article
-        key={tile.id}
-        ref={(el) => {
-          cardRefs.current[tile.id] = el;
-        }}
-        data-tile-id={tile.id}
-        data-slot={slotIndex}
-        tabIndex={0}
-        aria-label={`${tile.label}: ${tile.items}. Hold briefly to rearrange, or press Arrow Left/Right to swap tile.`}
-        className={`bento-card ${surfaceClass(tile.surface)} reveal${isSiblingReceding ? ' is-rearrange-sibling' : ''}`}
-        style={delayStyle}
-        onPointerEnter={(e) => handleTilePointerEnter(tile.id, e)}
-        onPointerMove={(e) => handleTilePointerMove(tile.id, e)}
-        onPointerDown={(e) => handleTilePointerDown(tile.id, e)}
-        onPointerUp={(e) => handleTilePointerUp(tile.id, e)}
-        onPointerCancel={(e) => handleTilePointerUp(tile.id, e)}
-        onPointerLeave={(e) => handleTilePointerLeave(tile.id, e)}
-        onKeyDown={(e) => handleTileKeyDown(slotIndex, e)}
-      >
-        <h3 className="stack-label">{tile.label}</h3>
-        <p className={isHeroSlot ? 'stack-items-hero' : 'stack-items'}>{tile.items}</p>
-      </article>
-    );
-  };
+export function StackBento() {
+  const row1 = STACK_TILES.filter((t) => t.row === 1);
+  const row2 = STACK_TILES.filter((t) => t.row === 2);
 
   const updateSurfaceSpot = (
     el: HTMLElement,
@@ -697,8 +521,16 @@ export function StackBento() {
         </h2>
 
         <div className="bento-stack">
-          <div className="bento-row-1">{row1.map((tile, i) => renderTile(tile, i))}</div>
-          <div className="bento-row-2">{row2.map((tile, i) => renderTile(tile, i + 3))}</div>
+          <div className="bento-row-1">
+            {row1.map((tile) => (
+              <StackFidgetTile key={tile.id} tile={tile} />
+            ))}
+          </div>
+          <div className="bento-row-2">
+            {row2.map((tile) => (
+              <StackFidgetTile key={tile.id} tile={tile} />
+            ))}
+          </div>
 
           <section
             className="bento-folder bento-glass frosted-glass reveal"

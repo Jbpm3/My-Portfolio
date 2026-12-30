@@ -13,7 +13,7 @@ Most student portfolios stop at CRUD apps and notebooks. I build **production-de
 - **Location:** Cebu, Philippines (open to remote, hybrid, and on-site opportunities)
 - **Education:** B.S. in Computer Science, University of San Carlos (*Aug 2024 – Jun 2027, Expected*)
 - **Target Roles:** Data Engineer · Backend Engineer · Full-Stack Engineer · Analytics / AI Systems Engineer
-- **Links:** [GitHub (`github.com/Jbpm3`)](https://github.com/Jbpm3) · Email: `joshmags12@gmail.com` · LinkedIn
+- **Links:** [GitHub (`github.com/Jbpm3`)](https://github.com/Jbpm3) · Email: `joshmags12@gmail.com` · Discord: `_joexd_` · [LinkedIn](https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1)
 
 ---
 
@@ -22,7 +22,7 @@ Most student portfolios stop at CRUD apps and notebooks. I build **production-de
 My engineering path started in **Cebu, Philippines**, bridging hands-on industrial data work with formal computer science and infrastructure fundamentals:
 
 1. **Early Industry Exposure (Jan 2024 – Feb 2024):** Before starting university, I completed a **Data Analytics Work Immersion** at **Knowles Corporation** (Lapu-Lapu, Philippines), analyzing electronics manufacturing datasets with Excel PivotTables and charts to deliver decision-ready visual reports.
-2. **Computer Science & Systems Foundation (Aug 2024 – Jun 2027):** Enrolled in **BS Computer Science at the University of San Carlos**, grounding my practical builds in core systems theory—*Data Structures & Algorithms, Database Systems, Operating Systems, Software Engineering, and Computer Networks*.
+2. **Computer Science & Systems Foundation (Aug 2024 – Jun 2027):** Enrolled in **BS Computer Science at the University of San Carlos**, grounding my practical builds in completed core CS coursework—*Data Structures & Algorithms, Algorithms & Complexity, Software Engineering, Application Development & Emerging Technologies, Mobile & Web Development, Information Management I & II, Data Analytics, Operating Systems, Information Assurance & Security, and Computer Networks*.
 3. **Certified in Data & Infrastructure:** Backed my academic foundation with formal certifications in **SQL Data Engineering** (*DataCamp Associate Data Engineer in SQL*) and **Networking & Security** (*Cisco Networking Academy: CCNA Introduction to Networks; Switching, Routing, and Wireless Essentials; Introduction to Cybersecurity; Junior Cybersecurity Analyst*).
 4. **Shipping Production Systems (2026 – Present):** Transitioned from analytical reporting to building and deploying full-stack data platforms, large-scale SQL analytics warehouses, and multi-developer satellite data pipelines.
 
@@ -59,10 +59,11 @@ I work like an industry teammate from day one—shipping through PRs, automated 
 | Period | Milestone / Project | Role & Stack | Verified Scope & Impact |
 | --- | --- | --- | --- |
 | **Jan 2024 – Feb 2024** | **Knowles Corporation** (Lapu-Lapu, Philippines) | Data Analytics Intern (Work Immersion) · *Microsoft Excel* | Analyzed electronics datasets using PivotTables and charts; produced visual summary reports of key operational findings. |
-| **Aug 2024 – Jun 2027** | **University of San Carlos** (Cebu, Philippines) | B.S. in Computer Science | Core coursework: Data Structures & Algorithms, Database Systems, Operating Systems, Software Engineering, Computer Networks. |
+| **Aug 2024 – Jun 2027** | **University of San Carlos** (Cebu, Philippines) | B.S. in Computer Science | Completed coursework: Data Structures & Algorithms, Algorithms & Complexity, Software Engineering, Application Development & Emerging Technologies, Information Management I & II, Data Analytics, Operating Systems, Information Assurance & Security, and Computer Networks. |
 | **Nov 2026** | **Hubas — NASA Space Apps 2026** | Data / Software Engineer · *Python, TypeScript, GitHub Actions* | Built Python-based **NISAR satellite** ingestion and validation workflows across **76 HDF5 granules (6.35 GB)** powering radar visualization in a team-built web app. Shipped with GitHub PRs, GitHub Actions CI/testing, and Shortcut issue tracking. |
 | **Nov 2026 – Present** | **Olist Shipment Delay Analysis** | Data Engineer & Analyst · *PostgreSQL, Python, Streamlit* | Built and validated a PostgreSQL dataset of **99,441 e-commerce orders** using multi-table joins, CTEs, aggregations, and anomaly checks. Analyzed **96,470 delivered orders** to quantify a **6.77% late-delivery rate**, automated Python workflows, and deployed an interactive Streamlit dashboard. |
 | **2026 – Present** | **Roshan Pit** | Full-Stack & Data Engineer · *Python, PostgreSQL, FastAPI, React, TypeScript* | Built and deployed a full-stack Dota 2 analytics platform syncing OpenDota match history in batches with retry handling and **24-hour TTL caching**. Engineered idempotent PostgreSQL upserts (`ON CONFLICT DO UPDATE`, `COALESCE` backfilling, `RETURNING xmax`), thread-safe `LifoQueue` pooling, per-account locking, and composite indexing. Designed **10 REST API endpoints** (SQL allowlist validation, parameterized queries, `LAG()`/`DATE_TRUNC` analytics) powering Overview, Heroes, Matches, and Insights views. Deployed to **Vercel + Neon PostgreSQL** with `/health/ready` probes, **50 pytest tests**, and GitHub Actions CI (`pytest`, TypeScript, `oxlint`, Vite build). |
+| **2026** | **DailyDish** | Designer, Developer, Tester & Librarian (Team of 5) · *React Native, Expo, TypeScript, Gemini AI, Supabase, PostgreSQL, Clerk* | Built a cross-platform iOS & Android meal planning and nutrition tracking app uniting daily meal logging, calorie and macro recaps, reusable recipes, offline-ready sync (PowerSync + Supabase PostgreSQL), and AI-assisted nutrition estimation via Gemini. |
 
 ---
 

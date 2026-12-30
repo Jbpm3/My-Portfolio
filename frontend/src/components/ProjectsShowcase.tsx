@@ -231,64 +231,79 @@ function HapticProjectCard({ project, index, delayMs, onOpenProject, onAnnounce 
       onPointerCancel={handlePointerCancel}
       onKeyDown={handleKeyDown}
     >
-      <div ref={stageRef} className={`project-stage ${project.toneClass}`}>
-        <svg className="device-svg" viewBox="0 0 340 410" aria-hidden="true">
-          <rect
-            x="6"
-            y="6"
-            width="328"
-            height="430"
-            rx="46"
-            fill="var(--surface-device-bezel)"
-            stroke="var(--primary-600)"
-            strokeWidth="2.5"
+      <div
+        ref={stageRef}
+        className={`project-stage ${project.toneClass}${project.logoUrl ? ' has-logo' : ''}`}
+      >
+        {project.logoUrl ? (
+          <img
+            className="project-logo-img"
+            src={project.logoUrl}
+            width={project.logoWidth}
+            height={project.logoHeight}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
           />
-          <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
-          <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
-          <text x="36" y="42" fill="var(--primary-800)" fontSize="11" fontWeight="600">
-            {device.statusLeft}
-          </text>
-          <text x="246" y="42" fill="var(--primary-600)" fontSize="11" fontWeight="600">
-            {device.statusRight}
-          </text>
-          <text x="36" y="84" fill="var(--primary-600)" fontSize="11" fontWeight="500">
-            {device.kicker}
-          </text>
-          <text x="36" y="108" fill="var(--primary-900)" fontSize="18" fontWeight="600">
-            {device.heading}
-          </text>
-          <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
-          {device.bars.map((bar) => (
+        ) : (
+          <svg className="device-svg" viewBox="0 0 340 410" aria-hidden="true">
             <rect
-              key={bar.x}
-              x={bar.x}
-              y={bar.y}
-              width="28"
-              height={bar.height}
-              rx="5"
-              fill={bar.accent ? 'var(--accent-500)' : 'var(--primary-700)'}
+              x="6"
+              y="6"
+              width="328"
+              height="430"
+              rx="46"
+              fill="var(--surface-device-bezel)"
+              stroke="var(--primary-600)"
+              strokeWidth="2.5"
             />
-          ))}
-          <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
-          {device.kpis.map((kpi) => (
-            <g key={kpi.x}>
-              <text x={kpi.x} y="286" fill="var(--accent-400)" fontSize="16" fontWeight="600">
-                {kpi.value}
-              </text>
-              <text x={kpi.x} y="306" fill="var(--primary-200)" fontSize="11">
-                {kpi.label}
-              </text>
-            </g>
-          ))}
-          <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
-          <text x="50" y="351" fill="var(--primary-100)" fontSize="12" fontWeight="500">
-            {device.line1}
-          </text>
-          <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
-          <text x="50" y="395" fill="var(--primary-200)" fontSize="12">
-            {device.line2}
-          </text>
-        </svg>
+            <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
+            <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
+            <text x="36" y="42" fill="var(--primary-800)" fontSize="11" fontWeight="600">
+              {device.statusLeft}
+            </text>
+            <text x="246" y="42" fill="var(--primary-600)" fontSize="11" fontWeight="600">
+              {device.statusRight}
+            </text>
+            <text x="36" y="84" fill="var(--primary-600)" fontSize="11" fontWeight="500">
+              {device.kicker}
+            </text>
+            <text x="36" y="108" fill="var(--primary-900)" fontSize="18" fontWeight="600">
+              {device.heading}
+            </text>
+            <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
+            {device.bars.map((bar) => (
+              <rect
+                key={bar.x}
+                x={bar.x}
+                y={bar.y}
+                width="28"
+                height={bar.height}
+                rx="5"
+                fill={bar.accent ? 'var(--accent-500)' : 'var(--primary-700)'}
+              />
+            ))}
+            <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
+            {device.kpis.map((kpi) => (
+              <g key={kpi.x}>
+                <text x={kpi.x} y="286" fill="var(--accent-400)" fontSize="16" fontWeight="600">
+                  {kpi.value}
+                </text>
+                <text x={kpi.x} y="306" fill="var(--primary-200)" fontSize="11">
+                  {kpi.label}
+                </text>
+              </g>
+            ))}
+            <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
+            <text x="50" y="351" fill="var(--primary-100)" fontSize="12" fontWeight="500">
+              {device.line1}
+            </text>
+            <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
+            <text x="50" y="395" fill="var(--primary-200)" fontSize="12">
+              {device.line2}
+            </text>
+          </svg>
+        )}
       </div>
       <p className="project-caption">{project.name}</p>
     </button>

@@ -119,6 +119,27 @@
     opacity 180ms var(--ease-apple);
 }
 
+.project-stage.has-logo {
+  align-items: center;
+  padding: 36px;
+}
+
+.project-logo-img {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  max-width: 360px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(var(--shadow-nav-stuck));
+  transition: transform 460ms var(--ease-spring-lively);
+}
+
+.project-card:hover .project-logo-img {
+  transform: translateY(-6px) scale(1.03);
+}
+
 .device-svg {
   position: relative;
   z-index: 1;
@@ -182,6 +203,10 @@
     padding: 20px 16px 0;
   }
 
+  .project-stage.has-logo {
+    padding: 24px;
+  }
+
   .device-svg {
     width: 78%;
     max-height: 92%;
@@ -190,7 +215,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .project-stage,
+  .project-logo-img,
   .device-svg {
     transition: none !important;
+  }
+
+  .project-card:hover .project-logo-img,
+  .project-card:hover .device-svg {
+    transform: none !important;
   }
 }

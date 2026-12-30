@@ -360,7 +360,16 @@ function ExpCard({
         onClick={handleTriggerClick}
       >
         <span className="exp-identity">
-          <span className="exp-badge-mark" aria-hidden="true" />
+          <span className="exp-badge-mark" aria-hidden="true">
+            <img
+              className="exp-badge-logo"
+              src={item.logoUrl}
+              alt=""
+              width={60}
+              height={60}
+              decoding="async"
+            />
+          </span>
           <span>
             <span className="exp-org">{item.organization}</span>
             <span className="exp-role">{item.role}</span>

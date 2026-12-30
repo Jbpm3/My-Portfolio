@@ -37,6 +37,11 @@
   transform: none;
 }
 
+/* Let rAF shine waves drive 60fps Gaussian curves directly without CSS spring-transition fighting */
+[data-shining='true'] .kinetic-char {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kinetic-char {
     transition: none !important;

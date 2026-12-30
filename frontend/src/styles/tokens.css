@@ -21,6 +21,7 @@
   --accent-300: #fbb5af;
   --accent-400: #fb9d94;
   --accent-500: #fa8072;
+  --accent-600: #d24637;
 
   /* Translucent Figma & iOS Liquid Glass surface & border tokens */
   --surface-projects: rgba(251, 157, 148, 0.20);
@@ -120,9 +121,6 @@
     rgba(44, 39, 34, 0.68) 0%,
     rgba(29, 27, 23, 0.78) 100%
   );
-  --shadow-drag-lifted:
-    inset 0 1px 0 rgba(255, 252, 247, 0.48),
-    0 34px 72px rgba(0, 0, 0, 0.52);
   --surface-toast: rgba(29, 27, 23, 0.92);
 
   /* 4-zone living light shimmer & iOS credentials folder tokens */
@@ -140,35 +138,78 @@
     inset 0 1px 0 rgba(255, 252, 247, 0.52),
     0 30px 68px rgba(0, 0, 0, 0.48),
     0 0 0 2px rgba(250, 128, 114, 0.55);
-  --caustic-hero: radial-gradient(
-    ellipse 68% 15% at 50% 8%,
-    rgba(255, 248, 240, 0.34) 0%,
-    rgba(251, 157, 148, 0.14) 48%,
-    transparent 74%
+  --wallpaper-hero-halo: radial-gradient(
+    ellipse 52% 48% at 50% 54%,
+    rgba(251, 157, 148, 0.86) 0%,
+    rgba(218, 154, 145, 0.50) 48%,
+    rgba(75, 70, 61, 0.16) 76%,
+    transparent 100%
   );
-  --caustic-projects: radial-gradient(
-    ellipse 52% 20% at 84% 33%,
-    rgba(251, 181, 175, 0.34) 0%,
-    rgba(250, 128, 114, 0.12) 48%,
-    transparent 74%
+  --wallpaper-hero-dome: radial-gradient(
+    ellipse 58% 54% at 50% 48%,
+    rgba(244, 240, 234, 0.99) 0%,
+    rgba(233, 226, 211, 0.96) 62%,
+    rgba(251, 181, 175, 0.48) 82%,
+    transparent 100%
   );
-  --caustic-expertise: radial-gradient(
-    ellipse 52% 20% at 14% 62%,
-    rgba(253, 207, 204, 0.30) 0%,
-    rgba(233, 226, 211, 0.10) 48%,
-    transparent 74%
+  --wallpaper-hero-ribbon-warm: radial-gradient(
+    ellipse 50% 44% at 50% 50%,
+    rgba(250, 128, 114, 0.24) 0%,
+    rgba(253, 207, 204, 0.14) 54%,
+    transparent 100%
   );
-  --caustic-footer: radial-gradient(
-    ellipse 72% 16% at 50% 94%,
-    rgba(251, 157, 148, 0.32) 0%,
-    rgba(253, 207, 204, 0.16) 46%,
-    transparent 74%
+  --wallpaper-hero-ribbon-ivory: radial-gradient(
+    ellipse 48% 44% at 50% 50%,
+    rgba(255, 250, 244, 0.62) 0%,
+    rgba(251, 181, 175, 0.14) 56%,
+    transparent 100%
   );
+  --wallpaper-projects-orb: radial-gradient(
+    ellipse 50% 48% at 50% 50%,
+    rgba(251, 181, 175, 0.72) 0%,
+    rgba(214, 152, 146, 0.38) 46%,
+    rgba(99, 94, 82, 0.12) 74%,
+    transparent 100%
+  );
+  --wallpaper-stack-orb: radial-gradient(
+    ellipse 48% 48% at 50% 50%,
+    rgba(224, 178, 172, 0.58) 0%,
+    rgba(176, 144, 138, 0.30) 48%,
+    rgba(75, 70, 61, 0.10) 76%,
+    transparent 100%
+  );
+  --wallpaper-echo-orb: radial-gradient(
+    ellipse 50% 48% at 50% 50%,
+    rgba(233, 226, 211, 0.30) 0%,
+    rgba(180, 170, 151, 0.14) 52%,
+    transparent 100%
+  );
+  --wallpaper-footer-halo: radial-gradient(
+    ellipse 54% 48% at 50% 54%,
+    rgba(250, 128, 114, 0.62) 0%,
+    rgba(251, 157, 148, 0.38) 48%,
+    rgba(99, 94, 82, 0.12) 76%,
+    transparent 100%
+  );
+  --wallpaper-footer-dome: radial-gradient(
+    ellipse 52% 48% at 50% 54%,
+    rgba(244, 240, 234, 0.98) 0%,
+    rgba(233, 226, 211, 0.88) 48%,
+    rgba(251, 157, 148, 0.42) 74%,
+    transparent 100%
+  );
+  --wallpaper-footer-ribbon: radial-gradient(
+    ellipse 48% 44% at 50% 50%,
+    rgba(250, 128, 114, 0.32) 0%,
+    rgba(253, 207, 204, 0.16) 54%,
+    transparent 100%
+  );
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   --surface-mobile-scrim: linear-gradient(
     180deg,
     transparent 0px,
-    transparent 495px,
-    rgba(29, 27, 23, 0.90) 545px,
+    transparent 535px,
+    rgba(29, 27, 23, 0.90) 590px,
     rgba(29, 27, 23, 0.74) 87.5%,
     transparent 94.5%
   );

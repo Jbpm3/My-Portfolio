@@ -28,6 +28,10 @@ export interface Frame2Tile {
   readonly kicker: string;
   readonly title: string;
   readonly detail?: string;
+  readonly imageUrl?: string;
+  readonly imageWidth?: number;
+  readonly imageHeight?: number;
+  readonly imageAlt?: string;
 }
 
 export interface ProjectFrame2 {
@@ -52,6 +56,9 @@ export interface ProjectItem {
   readonly liveUrl: string;
   readonly liveLabel: 'site' | 'repo';
   readonly repoUrl: string;
+  readonly logoUrl?: string;
+  readonly logoWidth?: number;
+  readonly logoHeight?: number;
   readonly metrics: readonly [ProjectMetric, ProjectMetric, ProjectMetric];
   readonly tags: readonly string[];
   readonly description: string;
@@ -97,6 +104,7 @@ export interface ExperienceItem {
   readonly role: string;
   readonly dates: string;
   readonly location: string;
+  readonly logoUrl: string;
   readonly summary: string;
   readonly tags: readonly string[];
   readonly delayMs: number;
@@ -108,6 +116,7 @@ export const PROFILE = {
   workTitles: ['full-stack engineer', 'data engineer', 'ai engineer'] as const,
   contactLabel: "let's talk",
   email: 'joshmags12@gmail.com',
+  discordHandle: '_joexd_',
   linkedinUrl: 'https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1',
   githubUrl: 'https://github.com/Jbpm3',
   copyright: '2026 © — Josh Bernard Magsipoc',
@@ -132,6 +141,9 @@ export const PROJECTS: readonly ProjectItem[] = [
     liveUrl: 'https://roshanpit.vercel.app/',
     liveLabel: 'site',
     repoUrl: 'https://github.com/Jbpm3/roshanpit',
+    logoUrl: '/logos/roshan-pit.png',
+    logoWidth: 897,
+    logoHeight: 162,
     metrics: [
       { value: '4 views', label: 'Overview, heroes, matches, insights' },
       { value: 'daily sync', label: 'Fresh match history on demand' },
@@ -156,14 +168,18 @@ export const PROJECTS: readonly ProjectItem[] = [
       },
       rightTall: [
         {
-          kicker: 'match trends',
+          kicker: 'heroes view',
           title: 'hero & win tracking',
-          detail: 'Compare recent games, favorite heroes, and win-rate changes over time',
+          detail: 'Compare favorite heroes, games played, and win-rate trends over 90 days',
+          imageUrl: '/projects/roshanpit-heroes.jpg',
+          imageAlt: 'Roshan Pit Heroes view displaying hero performance and win rates',
         },
         {
-          kicker: 'always fresh',
-          title: 'fast daily refresh',
-          detail: 'Loads recent OpenDota games automatically so stats stay up to date',
+          kicker: 'matches view',
+          title: 'recent match log',
+          detail: 'Browse recent Dota 2 games automatically synced from OpenDota',
+          imageUrl: '/projects/roshanpit-matches.jpg',
+          imageAlt: 'Roshan Pit Matches view listing recent Dota 2 matches and results',
         },
       ],
       rightMid: [
@@ -171,8 +187,10 @@ export const PROJECTS: readonly ProjectItem[] = [
         { kicker: 'access', title: 'open in browser' },
       ],
       rightBar: {
-        kicker: 'workflow',
-        title: 'search player -> sync recent matches -> explore heroes & insights',
+        kicker: 'insights view',
+        title: 'performance trends & match telemetry',
+        imageUrl: '/projects/roshanpit-insights.jpg',
+        imageAlt: 'Roshan Pit Insights view highlighting match trends and performance charts',
       },
     },
     device: {
@@ -221,20 +239,26 @@ export const PROJECTS: readonly ProjectItem[] = [
         { kicker: 'filters', title: 'interactive views' },
       ],
       leftShowcase: {
-        kicker: 'delivery insights',
+        imageUrl: '/projects/olist.jpg',
+        imageAlt: 'Olist Shipment Delay Analysis live dashboard showing 99,441 orders and 6.77% late-delivery metrics',
+        kicker: 'live dashboard',
         title: 'brazilian e-commerce delay map',
         detail: 'Pinpoints where and why shipments arrive late across 96,470 delivered orders in 27 states',
       },
       rightTall: [
         {
-          kicker: 'key finding',
+          kicker: 'regional map',
           title: `${OLIST_LATE_RATE_PCT}% arrived late`,
           detail: 'Highlights the exact states and shipping routes with the highest delivery delays',
+          imageUrl: '/projects/olist-regional.jpg',
+          imageAlt: 'Olist regional delay breakdown comparing late deliveries across 27 Brazilian states',
         },
         {
-          kicker: 'self-serve',
-          title: 'visual filters',
+          kicker: 'delay trends',
+          title: 'visual time filters',
           detail: 'Lets teams slice late orders by region and timeframe at a glance',
+          imageUrl: '/projects/olist-trends.jpg',
+          imageAlt: 'Olist shipment delay trend charts over time with interactive filters',
         },
       ],
       rightMid: [
@@ -276,6 +300,9 @@ export const PROJECTS: readonly ProjectItem[] = [
     liveUrl: 'https://hubas.vercel.app/',
     liveLabel: 'site',
     repoUrl: 'https://github.com/watsonjph/MangoSpace',
+    logoUrl: '/logos/hubas.png',
+    logoWidth: 737,
+    logoHeight: 212,
     metrics: [
       { value: '76 scans', label: 'Satellite radar maps processed' },
       { value: '6.35 GB', label: 'Earth-observation data mapped' },
@@ -344,50 +371,69 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'dailydish',
     toneClass: 'tone-4',
-    category: 'mobile meal & nutrition app',
+    category: 'mobile meal & ai nutrition app',
     name: 'dailydish',
     liveUrl: 'https://github.com/Jbpm3/DailyDish',
     liveLabel: 'repo',
     repoUrl: 'https://github.com/Jbpm3/DailyDish',
+    logoUrl: '/logos/dailydish.png',
+    logoWidth: 894,
+    logoHeight: 348,
     metrics: [
-      { value: 'daily log', label: 'Quick meal & calorie entry' },
-      { value: 'ai assist', label: 'Smart nutrition tracking flow' },
-      { value: 'ios + android', label: 'Cross-platform mobile screens' },
+      { value: 'ai nutrition', label: 'Instant calorie & macro estimates' },
+      { value: 'meal recaps', label: 'Daily calories, macros & goals' },
+      { value: 'ios + android', label: 'Reusable recipes on mobile' },
     ],
-    tags: ['react native', 'typescript', 'expo', 'mobile ui'],
+    tags: ['react native', 'expo', 'typescript', 'gemini ai', 'supabase', 'postgresql', 'clerk'],
     description:
-      'Mobile app for everyday meal logging and AI-assisted nutrition tracking on iOS and Android.',
+      'Mobile meal planner combining daily meal logging, calorie and macro recaps, reusable recipes, and AI nutrition estimates.',
     frame2: {
       leftTiles: [
-        { kicker: 'meals', title: 'daily meal log' },
-        { kicker: 'nutrition', title: 'ai-assisted tips' },
-        { kicker: 'devices', title: 'ios & android' },
-        { kicker: 'screens', title: 'guided entry' },
+        { kicker: 'logging', title: 'daily meal log' },
+        { kicker: 'recaps', title: 'calorie & macro goals' },
+        { kicker: 'recipes', title: 'one-tap reuse' },
+        { kicker: 'ai assist', title: 'nutrition estimator' },
       ],
       leftShowcase: {
-        kicker: 'mobile experience',
-        title: 'dailydish meal companion',
-        detail: 'Clean mobile screens designed for quick daily meal logging and nutrition tracking',
+        imageUrl: '/projects/dailydish.jpg',
+        imageAlt:
+          'DailyDish mobile app showcase displaying Home Dashboard, Today Progress, and My Recipes screens',
+        kicker: 'mobile app',
+        title: 'home, progress & recipes',
+        detail:
+          'Brings daily meal logging, calorie totals, macros, and reusable recipes into one mobile experience',
       },
       rightTall: [
         {
-          kicker: 'daily habit',
-          title: 'guided meal entry',
-          detail: 'Streamlined screens for recording meals, calories, and nutrition goals on the go',
+          kicker: 'dailydish ai',
+          title: 'ai nutrition chat',
+          detail: 'Estimates calories and macros from quick meal prompts or food photos',
+          imageUrl: '/projects/dailydish-ai.jpg',
+          imageWidth: 640,
+          imageHeight: 800,
+          imageAlt: 'DailyDish AI Chat screen estimating calories and macros from meal prompts',
         },
         {
-          kicker: 'smart help',
-          title: 'ai nutrition tracking',
-          detail: 'Combines everyday food logs with AI-assisted feedback in one mobile flow',
+          kicker: 'my recipes',
+          title: 'reusable meal cards',
+          detail: 'Save favorite meals with ingredients and macros to log again in one tap',
+          imageUrl: '/projects/dailydish-recipes.jpg',
+          imageWidth: 640,
+          imageHeight: 800,
+          imageAlt: 'DailyDish My Recipes library showing saved meal cards with macros',
         },
       ],
       rightMid: [
-        { kicker: 'platforms', title: 'ios + android' },
-        { kicker: 'build', title: 'team mobile app' },
+        { kicker: 'platforms', title: 'ios & android' },
+        { kicker: 'sync', title: 'offline-ready' },
       ],
       rightBar: {
-        kicker: 'flow',
-        title: 'log daily meal -> ai nutrition summary -> track everyday goals',
+        kicker: 'recipe builder',
+        title: 'custom recipes with one-tap ai nutrition estimates',
+        imageUrl: '/projects/dailydish-builder.jpg',
+        imageWidth: 1280,
+        imageHeight: 800,
+        imageAlt: 'DailyDish Add Recipe screen with AI Estimate alongside the Home Dashboard',
       },
     },
     device: {
@@ -532,6 +578,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
     role: 'data analytics intern',
     dates: 'Jan 2024 – Feb 2024',
     location: 'lapu-lapu, ph',
+    logoUrl: '/logos/knowles.png',
     summary:
       'Analyzed electronics manufacturing datasets in Excel PivotTables to deliver visual summary reports.',
     tags: ['excel', 'pivottables', 'analytics'],
@@ -543,9 +590,19 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
     role: 'b.s. in computer science',
     dates: 'Aug 2024 – Jun 2027',
     location: 'cebu, ph',
+    logoUrl: '/logos/usc.png',
     summary:
-      'Core systems coursework across databases, algorithms, operating systems, and computer networks.',
-    tags: ['databases', 'algorithms', 'systems', 'networks'],
+      'Completed core CS coursework spanning data structures & algorithms, software engineering, app development, data analytics, information management, operating systems, security, and networks.',
+    tags: [
+      'data structures & algorithms',
+      'software engineering',
+      'app development',
+      'information management',
+      'data analytics',
+      'operating systems',
+      'information security',
+      'computer networks',
+    ],
     delayMs: 80,
   },
 ] as const;
