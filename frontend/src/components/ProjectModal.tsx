@@ -84,6 +84,43 @@ function handleFrame2Leave(e: React.PointerEvent<HTMLElement>) {
   el.style.setProperty('--f2-s', '1');
 }
 
+function handleStepPointerMove(e: React.PointerEvent<HTMLButtonElement>) {
+  if (prefersReducedMotion() || !isFinePointer()) return;
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+  el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+  el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+  el.style.setProperty('--step-y', '-4px');
+  el.style.setProperty('--step-s', '1.022');
+  el.style.setProperty('--step-tx', `${((0.5 - py) * 7).toFixed(2)}deg`);
+  el.style.setProperty('--step-ty', `${((px - 0.5) * 7).toFixed(2)}deg`);
+}
+
+function handleStepPointerDown(e: React.PointerEvent<HTMLButtonElement>) {
+  if (prefersReducedMotion()) return;
+  const el = e.currentTarget;
+  el.style.setProperty('--step-s', '0.965');
+  el.style.setProperty('--step-y', '1px');
+}
+
+function handleStepPointerUp(e: React.PointerEvent<HTMLButtonElement>) {
+  if (prefersReducedMotion() || !isFinePointer()) return;
+  const el = e.currentTarget;
+  el.style.setProperty('--step-s', '1.022');
+  el.style.setProperty('--step-y', '-4px');
+}
+
+function handleStepPointerLeave(e: React.PointerEvent<HTMLButtonElement>) {
+  const el = e.currentTarget;
+  el.style.setProperty('--step-y', '0px');
+  el.style.setProperty('--step-s', '1');
+  el.style.setProperty('--step-tx', '0deg');
+  el.style.setProperty('--step-ty', '0deg');
+}
+
 function Frame2Card({
   tile,
   className,
@@ -128,9 +165,19 @@ export function ProjectModal({
 }: ProjectModalProps) {
   const [expandedForIndex, setExpandedForIndex] = useState<number | null>(null);
   const [slidePage, setSlidePage] = useState<0 | 1>(0);
+  const [prevActiveIndex, setPrevActiveIndex] = useState<number | null>(activeIndex);
+
+  if (activeIndex !== prevActiveIndex) {
+    setPrevActiveIndex(activeIndex);
+    if (activeIndex !== null && slidePage !== 0) {
+      setSlidePage(0);
+    }
+  }
 
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const morphCoverRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const titleCharsRef = useRef<(HTMLSpanElement | null)[]>([]);
@@ -398,12 +445,26 @@ export function ProjectModal({
 
     closingRef.current = true;
     const { dx, dy, sx, sy } = computeFlipDelta(dialog);
+    const content = contentRef.current;
+    const morphCover = morphCoverRef.current;
     for (const running of dialog.getAnimations()) {
       running.cancel();
     }
 
     backdrop?.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: 240,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'forwards',
+    });
+
+    content?.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 150,
+      easing: 'cubic-bezier(0.4, 0, 1, 1)',
+      fill: 'forwards',
+    });
+
+    morphCover?.animate([{ opacity: 0 }, { opacity: 0.92 }], {
+      duration: 160,
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       fill: 'forwards',
     });
@@ -420,14 +481,27 @@ export function ProjectModal({
 
     const anim = dialog.animate(
       [
-        { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
         {
+          offset: 0,
+          transform: 'translate3d(0, 0, 0) scale(1)',
+          borderRadius: '52px',
+          opacity: 1,
+        },
+        {
+          offset: 0.72,
+          transform: `translate3d(${(dx * 0.84).toFixed(1)}px, ${(dy * 0.84).toFixed(1)}px, 0) scale(${(sx + (1 - sx) * 0.14).toFixed(3)}, ${(sy + (1 - sy) * 0.14).toFixed(3)})`,
+          borderRadius: '58px',
+          opacity: 0.92,
+        },
+        {
+          offset: 1,
           transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`,
+          borderRadius: '60px',
           opacity: 0,
         },
       ],
       {
-        duration: 240,
+        duration: 250,
         easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
         fill: 'forwards',
       },
@@ -435,7 +509,7 @@ export function ProjectModal({
 
     anim.onfinish = finalizeClose;
     anim.oncancel = finalizeClose;
-    window.setTimeout(finalizeClose, 280);
+    window.setTimeout(finalizeClose, 290);
   }, [computeFlipDelta, onClose]);
 
   // Mobile iOS app-switcher horizontal swipe between Previous / Next Project (O-28)
@@ -458,17 +532,35 @@ export function ProjectModal({
         running.cancel();
       }
 
-      const outX = dir === 'next' ? '-92%' : '92%';
-      const inX = dir === 'next' ? '92%' : '-92%';
+      const isNext = dir === 'next';
+      const outX = isNext ? '-94%' : '94%';
+      const inX = isNext ? '96%' : '-96%';
+      const antX = isNext ? '10px' : '-10px';
+      const outTilt = isNext ? '-2.1deg' : '2.1deg';
+      const antTilt = isNext ? '0.8deg' : '-0.8deg';
+      const inStartTilt = isNext ? '2deg' : '-2deg';
+      const overX = isNext ? '-30px' : '30px';
+      const overTilt = isNext ? '-0.9deg' : '0.9deg';
+      const rebX = isNext ? '7px' : '-7px';
+      const rebTilt = isNext ? '0.25deg' : '-0.25deg';
 
       const outAnim = dialog.animate(
         [
-          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
-          { transform: `translate3d(${outX}, 0, 0) scale(0.94)`, opacity: 0.18 },
+          { offset: 0, transform: 'translate3d(0, 0, 0) scale(1) rotate(0deg)', opacity: 1 },
+          {
+            offset: 0.24,
+            transform: `translate3d(${antX}, 0, 0) scale(0.97) rotate(${antTilt})`,
+            opacity: 1,
+          },
+          {
+            offset: 1,
+            transform: `translate3d(${outX}, 0, 0) scale(0.92) rotate(${outTilt})`,
+            opacity: 0.14,
+          },
         ],
         {
-          duration: 190,
-          easing: 'cubic-bezier(0.4, 0, 1, 1)',
+          duration: 210,
+          easing: 'cubic-bezier(0.38, 0, 0.72, 1)',
           fill: 'forwards',
         },
       );
@@ -491,12 +583,29 @@ export function ProjectModal({
           }
           const inAnim = el.animate(
             [
-              { offset: 0, transform: `translate3d(${inX}, 0, 0) scale(0.94)`, opacity: 0.2 },
-              { offset: 0.7, transform: 'translate3d(0, 0, 0) scale(1.02)', opacity: 1 },
-              { offset: 1, transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+              {
+                offset: 0,
+                transform: `translate3d(${inX}, 0, 0) scale(0.92) rotate(${inStartTilt})`,
+                opacity: 0.2,
+              },
+              {
+                offset: 0.56,
+                transform: `translate3d(${overX}, 0, 0) scale(1.022) rotate(${overTilt})`,
+                opacity: 1,
+              },
+              {
+                offset: 0.8,
+                transform: `translate3d(${rebX}, 0, 0) scale(0.996) rotate(${rebTilt})`,
+                opacity: 1,
+              },
+              {
+                offset: 1,
+                transform: 'translate3d(0, 0, 0) scale(1) rotate(0deg)',
+                opacity: 1,
+              },
             ],
             {
-              duration: 320,
+              duration: 500,
               easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
               fill: 'both',
             },
@@ -506,13 +615,13 @@ export function ProjectModal({
           };
           inAnim.onfinish = done;
           inAnim.oncancel = done;
-          window.setTimeout(done, 360);
+          window.setTimeout(done, 540);
         });
       };
 
       outAnim.onfinish = runIncoming;
       outAnim.oncancel = runIncoming;
-      window.setTimeout(runIncoming, 230);
+      window.setTimeout(runIncoming, 250);
     },
     [onSelectIndex],
   );
@@ -573,7 +682,7 @@ export function ProjectModal({
     sw.locked = false;
   };
 
-  // FLIP pop out from card DOMRect -> overshoot-expand (1.055) -> shrink to normal (1.0) (O-23)
+  // True Haptic Touch thumbnail-to-modal morph + animated backdrop blur (O-23, O-49)
   useLayoutEffect(() => {
     if (activeIndex === null) {
       wasOpenRef.current = false;
@@ -587,36 +696,74 @@ export function ProjectModal({
 
     const dialog = dialogRef.current;
     const backdrop = backdropRef.current;
+    const content = contentRef.current;
+    const morphCover = morphCoverRef.current;
     if (!dialog || typeof dialog.animate !== 'function') return;
 
     const { dx, dy, sx, sy } = computeFlipDelta(dialog);
 
     backdrop?.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 240,
+      duration: 280,
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       fill: 'both',
     });
+
+    const coverAnim = morphCover?.animate(
+      [
+        { offset: 0, opacity: 1 },
+        { offset: 0.35, opacity: 0 },
+        { offset: 1, opacity: 0 },
+      ],
+      {
+        duration: 480,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'both',
+      },
+    );
+
+    const contentAnim = content?.animate(
+      [
+        { offset: 0, opacity: 0 },
+        { offset: 0.14, opacity: 0 },
+        { offset: 0.52, opacity: 1 },
+        { offset: 1, opacity: 1 },
+      ],
+      {
+        duration: 480,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'both',
+      },
+    );
 
     const anim = dialog.animate(
       [
         {
           offset: 0,
           transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`,
-          opacity: 0.72,
+          borderRadius: '60px',
+          opacity: 1,
         },
         {
-          offset: 0.6,
-          transform: 'translate3d(0, 0, 0) scale(1.055)',
+          offset: 0.62,
+          transform: 'translate3d(0, 0, 0) scale(1.038)',
+          borderRadius: '52px',
+          opacity: 1,
+        },
+        {
+          offset: 0.84,
+          transform: 'translate3d(0, 0, 0) scale(0.995)',
+          borderRadius: '52px',
           opacity: 1,
         },
         {
           offset: 1,
           transform: 'translate3d(0, 0, 0) scale(1)',
+          borderRadius: '52px',
           opacity: 1,
         },
       ],
       {
-        duration: 460,
+        duration: 480,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'both',
       },
@@ -624,6 +771,8 @@ export function ProjectModal({
 
     return () => {
       anim.cancel();
+      coverAnim?.cancel();
+      contentAnim?.cancel();
     };
   }, [activeIndex, computeFlipDelta]);
 
@@ -710,7 +859,25 @@ export function ProjectModal({
         aria-modal="true"
         aria-labelledby="modal-title"
       >
-        <div className="modal-top-bar">
+        <div
+          ref={morphCoverRef}
+          className={`modal-morph-cover ${project.toneClass}`}
+          aria-hidden="true"
+        >
+          {project.logoUrl && (
+            <img
+              className="modal-morph-logo"
+              src={project.logoUrl}
+              width={project.logoWidth}
+              height={project.logoHeight}
+              alt=""
+              decoding="async"
+            />
+          )}
+        </div>
+
+        <div ref={contentRef} className="modal-inner-content">
+          <div className="modal-top-bar">
           <div>
             <p className="modal-category">{project.category}</p>
             <h2 className="modal-title" id="modal-title" aria-label={project.name}>
@@ -790,45 +957,51 @@ export function ProjectModal({
             style={{ '--slide-index': slidePage } as React.CSSProperties}
           >
             {/* Page 0: project frame-1 overview */}
-            <div className="modal-slide" aria-hidden={slidePage !== 0} inert={slidePage !== 0}>
-              <div className="modal-hero-well">
-                {project.metrics.map((metric) => (
-                  <div key={metric.value} className="modal-metric-box">
-                    <span className="modal-metric-val">{metric.value}</span>
-                    <span className="modal-metric-lbl">{metric.label}</span>
-                  </div>
-                ))}
-              </div>
+            <div
+              className="modal-slide modal-slide-overview"
+              aria-hidden={slidePage !== 0}
+              inert={slidePage !== 0}
+            >
+              <div className="modal-overview-body">
+                <div className="modal-hero-well">
+                  {project.metrics.map((metric) => (
+                    <div key={metric.value} className="modal-metric-box">
+                      <span className="modal-metric-val">{metric.value}</span>
+                      <span className="modal-metric-lbl">{metric.label}</span>
+                    </div>
+                  ))}
+                </div>
 
-              <div className="modal-tags-row">
-                {visibleTags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="coral-pill modal-stack-pill"
-                    onPointerMove={handlePillPointerMove}
-                    onPointerDown={handlePillPointerDown}
-                    onPointerUp={handlePillPointerUp}
-                    onPointerLeave={handlePillPointerLeave}
-                  >
-                    {tag}
-                  </span>
-                ))}
-                {hiddenTagCount > 0 && (
-                  <button
-                    type="button"
-                    className="coral-pill modal-stack-pill modal-more-btn"
-                    onClick={() => setExpandedForIndex(safeIndex)}
-                    onPointerMove={handlePillPointerMove}
-                    onPointerDown={handlePillPointerDown}
-                    onPointerUp={handlePillPointerUp}
-                    onPointerLeave={handlePillPointerLeave}
-                  >
-                    +{hiddenTagCount} more
-                  </button>
-                )}
-              </div>
+                <div className="modal-tags-row">
+                  {visibleTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="coral-pill modal-stack-pill"
+                      onPointerMove={handlePillPointerMove}
+                      onPointerDown={handlePillPointerDown}
+                      onPointerUp={handlePillPointerUp}
+                      onPointerLeave={handlePillPointerLeave}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                  {hiddenTagCount > 0 && (
+                    <button
+                      type="button"
+                      className="coral-pill modal-stack-pill modal-more-btn"
+                      onClick={() => setExpandedForIndex(safeIndex)}
+                      onPointerMove={handlePillPointerMove}
+                      onPointerDown={handlePillPointerDown}
+                      onPointerUp={handlePillPointerUp}
+                      onPointerLeave={handlePillPointerLeave}
+                    >
+                      +{hiddenTagCount} more
+                    </button>
+                  )}
+                </div>
 
-              <p className="modal-desc">{project.description}</p>
+                <p className="modal-desc">{project.description}</p>
+              </div>
 
               <div className="modal-divider-row">
                 <button
@@ -877,7 +1050,11 @@ export function ProjectModal({
             </div>
 
             {/* Page 1: Figma project frame-2 visual bento */}
-            <div className="modal-slide" aria-hidden={slidePage !== 1} inert={slidePage !== 1}>
+            <div
+              className="modal-slide modal-slide-gallery"
+              aria-hidden={slidePage !== 1}
+              inert={slidePage !== 1}
+            >
               <div className="frame2-grid">
                 <div className="frame2-left">
                   <div className="frame2-glass-2x2">
@@ -1010,6 +1187,10 @@ export function ProjectModal({
             type="button"
             className="modal-step-btn prev"
             onClick={() => handleSwitchProject(prevIndex, 'prev')}
+            onPointerMove={handleStepPointerMove}
+            onPointerDown={handleStepPointerDown}
+            onPointerUp={handleStepPointerUp}
+            onPointerLeave={handleStepPointerLeave}
           >
             <svg
               width="24"
@@ -1035,6 +1216,10 @@ export function ProjectModal({
             type="button"
             className="modal-step-btn next"
             onClick={() => handleSwitchProject(nextIndex, 'next')}
+            onPointerMove={handleStepPointerMove}
+            onPointerDown={handleStepPointerDown}
+            onPointerUp={handleStepPointerUp}
+            onPointerLeave={handleStepPointerLeave}
           >
             <span>
               <span className="modal-step-kicker">Next Project</span>
@@ -1055,6 +1240,7 @@ export function ProjectModal({
               <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
             </svg>
           </button>
+        </div>
         </div>
       </div>
     </div>

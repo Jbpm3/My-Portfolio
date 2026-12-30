@@ -223,6 +223,9 @@ export const PROJECTS: readonly ProjectItem[] = [
     liveUrl: 'https://olist-shipment-delay-analysis.streamlit.app/',
     liveLabel: 'site',
     repoUrl: 'https://github.com/Jbpm3/olist-shipment-delay-analysis',
+    logoUrl: '/logos/olist.png',
+    logoWidth: 732,
+    logoHeight: 218,
     metrics: [
       { value: '99,441', label: 'Real customer orders analyzed' },
       { value: '27 states', label: 'Regional delivery comparison map' },

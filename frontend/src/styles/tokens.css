@@ -105,7 +105,10 @@
   );
   --surface-device-bezel: #171512;
   --surface-device-dark: #25231e;
-  --surface-modal-scrim: rgba(18, 17, 14, 0.76);
+  --surface-modal-scrim: rgba(18, 17, 14, 0.72);
+  --blur-modal-backdrop: blur(18px) saturate(145%);
+  --surface-hold-backdrop: rgba(18, 17, 14, 0.34);
+  --blur-hold-backdrop: blur(10px) saturate(125%);
   --surface-modal: linear-gradient(
     165deg,
     rgba(74, 58, 54, 0.86) 0%,

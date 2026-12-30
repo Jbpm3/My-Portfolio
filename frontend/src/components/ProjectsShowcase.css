@@ -7,12 +7,30 @@
 }
 
 .projects-showcase {
+  position: relative;
   margin-top: 36px;
   width: 100%;
   border-radius: 88px;
   padding: 72px;
   background: var(--surface-projects-glass);
   border: 1px solid var(--hairline-strong);
+}
+
+.hold-focus-veil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--surface-hold-backdrop);
+  backdrop-filter: var(--blur-hold-backdrop);
+  -webkit-backdrop-filter: var(--blur-hold-backdrop);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-apple);
+}
+
+.hold-focus-veil.is-active {
+  opacity: 1;
 }
 
 .projects-grid {
@@ -45,7 +63,7 @@
 
 .project-card.is-holding,
 .project-card.is-launching {
-  z-index: 5;
+  z-index: 6;
 }
 
 .project-stage {
@@ -214,6 +232,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hold-focus-veil,
   .project-stage,
   .project-logo-img,
   .device-svg {

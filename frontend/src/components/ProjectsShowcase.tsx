@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
 import { isFinePointer, prefersReducedMotion } from '../lib/motion';
 import { KineticText } from './KineticText';
@@ -26,6 +26,7 @@ interface HoldCardProps {
     trigger: HTMLButtonElement,
     originRect: DOMRect | null,
   ) => void;
+  readonly onHoldChange: (holding: boolean) => void;
   readonly onAnnounce: (message: string) => void;
 }
 
@@ -33,7 +34,14 @@ interface DelayStyle extends CSSProperties {
   '--delay': string;
 }
 
-function HapticProjectCard({ project, index, delayMs, onOpenProject, onAnnounce }: HoldCardProps) {
+function HapticProjectCard({
+  project,
+  index,
+  delayMs,
+  onOpenProject,
+  onHoldChange,
+  onAnnounce,
+}: HoldCardProps) {
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const holdRef = useRef({
@@ -66,6 +74,7 @@ function HapticProjectCard({ project, index, delayMs, onOpenProject, onAnnounce 
 
   const resetCard = () => {
     const el = buttonRef.current;
+    onHoldChange(false);
     if (!el) return;
     el.classList.remove('is-holding', 'is-launching');
     setHoldExpansion(1, 0);
@@ -84,6 +93,7 @@ function HapticProjectCard({ project, index, delayMs, onOpenProject, onAnnounce 
     }
 
     if (allowNudge && !state.completed && elapsed < QUICK_TAP_MS && !prefersReducedMotion()) {
+      onHoldChange(false);
       el.classList.remove('is-holding');
       setHoldExpansion(1.04, -5);
       onAnnounce('Hold card briefly to expand project details (or press Enter)');
@@ -167,6 +177,7 @@ function HapticProjectCard({ project, index, delayMs, onOpenProject, onAnnounce 
 
     el.classList.remove('is-launching');
     el.classList.add('is-holding');
+    onHoldChange(true);
     try {
       el.setPointerCapture(e.pointerId);
     } catch {
@@ -311,6 +322,8 @@ function HapticProjectCard({ project, index, delayMs, onOpenProject, onAnnounce 
 }
 
 export function ProjectsShowcase({ onOpenProject, onAnnounce }: ProjectsShowcaseProps) {
+  const [isHoldingCard, setIsHoldingCard] = useState(false);
+
   return (
     <section className="projects-section" id="projects" aria-labelledby="heading-projects">
       <div className="section-inner">
@@ -321,6 +334,10 @@ export function ProjectsShowcase({ onOpenProject, onAnnounce }: ProjectsShowcase
         </div>
 
         <div className="projects-showcase frosted-glass reveal">
+          <div
+            className={`hold-focus-veil${isHoldingCard ? ' is-active' : ''}`}
+            aria-hidden="true"
+          />
           <div className="projects-grid">
             {PROJECTS.map((project, idx) => (
               <HapticProjectCard
@@ -329,6 +346,7 @@ export function ProjectsShowcase({ onOpenProject, onAnnounce }: ProjectsShowcase
                 index={idx}
                 delayMs={idx % 2 === 0 ? 40 : 110}
                 onOpenProject={onOpenProject}
+                onHoldChange={setIsHoldingCard}
                 onAnnounce={onAnnounce}
               />
             ))}
