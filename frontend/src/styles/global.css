@@ -18,12 +18,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.is-page-swiping {
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grabbing;
-}
-
 .landing-page {
   position: relative;
   width: 100%;
@@ -120,9 +114,11 @@ body.is-page-swiping {
 /* Unified :focus-visible ring across all interactive elements */
 .nav-link:focus-visible,
 .hero-cta:focus-visible,
+.hero-role-btn:focus-visible,
 .contact-email:focus-visible,
 .project-card:focus-visible,
 .exp-trigger:focus-visible,
+.exp-tag-btn:focus-visible,
 .footer-bracket-link:focus-visible,
 .modal-close:focus-visible,
 .modal-ext-link:focus-visible,
@@ -147,7 +143,9 @@ body.is-page-swiping {
 
 @media (pointer: coarse) {
   .nav-link,
+  .hero-role-btn,
   .contact-email,
+  .exp-tag-btn,
   .footer-bracket-link,
   .modal-close,
   .modal-ext-link,

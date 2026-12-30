@@ -665,6 +665,26 @@ export function StackBento() {
     );
   };
 
+  const updateSurfaceSpot = (
+    el: HTMLElement,
+    clientX: number,
+    clientY: number,
+    litClass: string,
+  ) => {
+    if (prefersReducedMotion() || !isFinePointer()) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = clamp((clientX - rect.left) / rect.width, 0, 1);
+    const py = clamp((clientY - rect.top) / rect.height, 0, 1);
+    el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    el.classList.add(litClass);
+  };
+
+  const clearSurfaceSpot = (el: HTMLElement, litClass: string) => {
+    el.classList.remove(litClass);
+  };
+
   return (
     <section className="stack-section" id="about" aria-labelledby="heading-stack">
       <div className="section-inner">
@@ -683,14 +703,32 @@ export function StackBento() {
           <section
             className="bento-folder bento-glass frosted-glass reveal"
             aria-labelledby="heading-credentials"
+            onPointerEnter={(e) =>
+              updateSurfaceSpot(e.currentTarget, e.clientX, e.clientY, 'is-folder-lit')
+            }
+            onPointerMove={(e) =>
+              updateSurfaceSpot(e.currentTarget, e.clientX, e.clientY, 'is-folder-lit')
+            }
+            onPointerLeave={(e) => clearSurfaceSpot(e.currentTarget, 'is-folder-lit')}
           >
+            <span className="bento-folder-sheen" aria-hidden="true" />
             <div className="bento-wide-top">
               <h3 className="bento-wide-heading" id="heading-credentials">
                 {CREDENTIALS.heading}
               </h3>
               <p className="bento-wide-meta">{CREDENTIALS.period}</p>
             </div>
-            <div className="cred-folder-well">
+            <div
+              className="cred-folder-well"
+              onPointerEnter={(e) =>
+                updateSurfaceSpot(e.currentTarget, e.clientX, e.clientY, 'is-well-lit')
+              }
+              onPointerMove={(e) =>
+                updateSurfaceSpot(e.currentTarget, e.clientX, e.clientY, 'is-well-lit')
+              }
+              onPointerLeave={(e) => clearSurfaceSpot(e.currentTarget, 'is-well-lit')}
+            >
+              <span className="cred-well-sheen" aria-hidden="true" />
               <div className="cred-folder-grid">
                 {CREDENTIALS.items.map((cred) => (
                   <CredentialMiniCard key={cred.id} cred={cred} />

@@ -21,9 +21,12 @@ export function KineticText({
 }: KineticTextProps) {
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
+  const chars = Array.from(text);
+  charRefs.current.length = chars.length;
+
   useEffect(() => {
-    onCharsReady?.(charRefs.current);
-  }, [onCharsReady, text]);
+    onCharsReady?.(charRefs.current.slice(0, chars.length));
+  }, [onCharsReady, text, chars.length]);
 
   const handlePointerEnter = () => {
     onHoverChange?.(true);
@@ -73,7 +76,24 @@ export function KineticText({
     }
   };
 
-  const chars = Array.from(text);
+  // Group non-space characters into words so multi-word headings wrap cleanly at word boundaries.
+  const segments: Array<
+    { readonly kind: 'space'; readonly index: number } | { readonly kind: 'word'; readonly items: Array<{ readonly ch: string; readonly index: number }> }
+  > = [];
+
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i] ?? '';
+    if (ch === ' ') {
+      segments.push({ kind: 'space', index: i });
+    } else {
+      const last = segments[segments.length - 1];
+      if (last && last.kind === 'word') {
+        last.items.push({ ch, index: i });
+      } else {
+        segments.push({ kind: 'word', items: [{ ch, index: i }] });
+      }
+    }
+  }
 
   return (
     <span
@@ -82,18 +102,38 @@ export function KineticText({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      {chars.map((ch, idx) => (
-        <span
-          key={`${idx}-${ch}`}
-          ref={(el) => {
-            charRefs.current[idx] = el;
-          }}
-          className="kinetic-char"
-          aria-hidden="true"
-        >
-          {ch === ' ' ? '\u00A0' : ch}
-        </span>
-      ))}
+      {segments.map((seg) => {
+        if (seg.kind === 'space') {
+          return (
+            <span
+              key={`sp-${seg.index}`}
+              ref={(el) => {
+                charRefs.current[seg.index] = el;
+              }}
+              className="kinetic-char kinetic-space"
+              aria-hidden="true"
+            >
+              {' '}
+            </span>
+          );
+        }
+        return (
+          <span key={`w-${seg.items[0]?.index ?? 0}`} className="kinetic-word">
+            {seg.items.map(({ ch, index }) => (
+              <span
+                key={`${index}-${ch}`}
+                ref={(el) => {
+                  charRefs.current[index] = el;
+                }}
+                className="kinetic-char"
+                aria-hidden="true"
+              >
+                {ch}
+              </span>
+            ))}
+          </span>
+        );
+      })}
     </span>
   );
 }

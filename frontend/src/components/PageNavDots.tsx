@@ -8,7 +8,6 @@ interface PageNavDotsProps {
   readonly onSelectSection: (index: number) => void;
   readonly onOverscrollPull: (rawSignedDelta: number) => void;
   readonly onOverscrollRelease: () => void;
-  readonly onCancelMomentum: () => void;
 }
 
 const LONG_PRESS_MS = 190;
@@ -23,7 +22,6 @@ export function PageNavDots({
   onSelectSection,
   onOverscrollPull,
   onOverscrollRelease,
-  onCancelMomentum,
 }: PageNavDotsProps) {
   const [scrubLabel, setScrubLabel] = useState<string | null>(null);
   const [isScrubbing, setIsScrubbing] = useState(false);
@@ -130,11 +128,11 @@ export function PageNavDots({
       const current = window.scrollY;
       const diff = target - current;
       if (Math.abs(diff) < 0.8) {
-        window.scrollTo({ top: target, behavior: 'auto' });
+        window.scrollTo({ top: target, behavior: 'instant' });
         hoverRafRef.current = 0;
         return;
       }
-      window.scrollTo({ top: current + diff * 0.22, behavior: 'auto' });
+      window.scrollTo({ top: current + diff * 0.22, behavior: 'instant' });
       hoverRafRef.current = window.requestAnimationFrame(step);
     };
     hoverRafRef.current = window.requestAnimationFrame(step);
@@ -147,7 +145,6 @@ export function PageNavDots({
       drag.dragging = true;
       setIsScrubbing(true);
       stopHoverScrubLoop();
-      onCancelMomentum();
 
       if (typeof navigator.vibrate === 'function') {
         try {
@@ -168,7 +165,7 @@ export function PageNavDots({
       const idx = indexFromRatio(t);
       setScrubLabel(NAV_ITEMS[idx]?.label ?? null);
     },
-    [applyDockMagnification, getRailRatio, onCancelMomentum, stopHoverScrubLoop],
+    [applyDockMagnification, getRailRatio, stopHoverScrubLoop],
   );
 
   const handleRailPointerMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -187,7 +184,7 @@ export function PageNavDots({
         applyDockMagnification(e.clientY, 1.35);
         const { t, overflowPx } = getRailRatio(e.clientY);
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        window.scrollTo({ top: t * maxScroll, behavior: 'auto' });
+        window.scrollTo({ top: t * maxScroll, behavior: 'instant' });
 
         const idx = indexFromRatio(t);
         setScrubLabel(NAV_ITEMS[idx]?.label ?? null);
@@ -207,7 +204,6 @@ export function PageNavDots({
     applyDockMagnification(e.clientY, 1);
     const { t } = getRailRatio(e.clientY);
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    onCancelMomentum();
     hoverTargetScrollRef.current = t * maxScroll;
     startHoverScrubLoop();
 
@@ -269,7 +265,6 @@ export function PageNavDots({
     const safeIdx = clamp(index, 0, NAV_ITEMS.length - 1);
     const item = NAV_ITEMS[safeIdx];
     if (!item) return;
-    onCancelMomentum();
     stopHoverScrubLoop();
     onSelectSection(safeIdx);
     document.getElementById(item.id)?.scrollIntoView({

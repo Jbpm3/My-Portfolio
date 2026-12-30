@@ -1,6 +1,11 @@
 .kinetic-text {
-  display: inline-block;
+  display: inline;
   cursor: default;
+}
+
+.kinetic-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .kinetic-char {
@@ -23,6 +28,13 @@
     transform 440ms var(--ease-spring-lively),
     color 150ms var(--ease-apple),
     text-shadow 180ms var(--ease-apple);
+}
+
+.kinetic-char.kinetic-space {
+  display: inline;
+  white-space: inherit;
+  will-change: auto;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

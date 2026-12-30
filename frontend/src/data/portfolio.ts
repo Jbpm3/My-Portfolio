@@ -105,7 +105,7 @@ export interface ExperienceItem {
 export const PROFILE = {
   firstNameLine: 'josh bernard',
   lastNameLine: 'magsipoc',
-  workTitle: 'ai, data & full-stack engineer',
+  workTitles: ['full-stack engineer', 'data engineer', 'ai engineer'] as const,
   contactLabel: "let's talk",
   email: 'joshmags12@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1',

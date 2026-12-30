@@ -234,8 +234,10 @@
   overflow-wrap: break-word;
 }
 
-/* Row 3: Steady iOS App-Folder container for 7 mini certificate cards (O-24) */
+/* Row 3: Steady iOS App-Folder container for 7 mini certificate cards (O-24, O-36) */
 .bento-folder {
+  --mx: 50%;
+  --my: 50%;
   border-radius: 26px;
   padding: 22px 24px 24px;
   display: flex;
@@ -245,7 +247,47 @@
   overflow: visible;
 }
 
+.bento-folder-sheen,
+.cred-well-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-apple);
+}
+
+.bento-folder-sheen {
+  background: radial-gradient(
+    460px circle at var(--mx) var(--my),
+    var(--liquid-sheen-glass),
+    transparent 68%
+  );
+}
+
+.cred-well-sheen {
+  background: radial-gradient(
+    400px circle at var(--mx) var(--my),
+    var(--liquid-sheen-glass),
+    transparent 66%
+  );
+}
+
+@media (pointer: fine) {
+  .bento-folder.is-folder-lit > .bento-folder-sheen {
+    opacity: 0.5;
+  }
+
+  .cred-folder-well.is-well-lit > .cred-well-sheen {
+    opacity: 1;
+  }
+}
+
 .bento-wide-top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -272,6 +314,10 @@
 }
 
 .cred-folder-well {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  z-index: 1;
   border-radius: 20px;
   background: var(--surface-folder-well);
   border: 1px solid var(--hairline-light);
@@ -280,6 +326,8 @@
 }
 
 .cred-folder-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
@@ -509,6 +557,8 @@
   .bento-card,
   .bento-card::before,
   .bento-card > *,
+  .bento-folder-sheen,
+  .cred-well-sheen,
   .cred-mini-card,
   .cred-mini-card::before,
   .cred-ext-arrow {
@@ -524,6 +574,8 @@
   }
 
   .bento-card:hover::before,
+  .bento-folder.is-folder-lit > .bento-folder-sheen,
+  .cred-folder-well.is-well-lit > .cred-well-sheen,
   .cred-mini-card:hover::before {
     opacity: 0 !important;
   }
