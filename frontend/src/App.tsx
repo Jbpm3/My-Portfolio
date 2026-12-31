@@ -233,7 +233,7 @@ export function App() {
           <FloatingPillNav activeIndex={activeSectionIndex} onActiveChange={setActiveSectionIndex} />
           <main>
             <HeroSection onAnnounce={announce} />
-            <ProjectsShowcase onOpenProject={handleOpenProject} onAnnounce={announce} />
+            <ProjectsShowcase onOpenProject={handleOpenProject} />
             <StackBento />
             <ExperienceAccordion />
           </main>

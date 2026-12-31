@@ -90,6 +90,12 @@
   z-index: 8; border-color: var(--accent-400); box-shadow: var(--shadow-hold-expand);
   transition: transform 40ms linear, border-color 140ms var(--ease-apple), box-shadow 180ms var(--ease-apple);
 }
+.hold-focus-veil {
+  position: absolute; inset: 0; border-radius: inherit; z-index: 3; pointer-events: none;
+  background: var(--surface-hold-backdrop); backdrop-filter: var(--blur-hold-backdrop);
+  -webkit-backdrop-filter: var(--blur-hold-backdrop); opacity: 0; transition: opacity 220ms var(--ease-apple);
+}
+.hold-focus-veil.is-active { opacity: 1; }
 .shot-hold-veil { z-index: 5; border-radius: 20px; }
 .frame2-tile::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; z-index: 1; background: radial-gradient(220px circle at var(--mx) var(--my), var(--liquid-sheen-solid), transparent 68%); transition: opacity 220ms var(--ease-apple); }
 
@@ -168,6 +174,7 @@
 .frame2-detail { position: relative; z-index: 2; font-size: 12.5px; line-height: 1.32; opacity: 0.9; }
 
 .modal-divider-row { flex-shrink: 0; margin-top: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline-strong); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.modal-shot-hint { font-size: 13px; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; text-transform: lowercase; color: var(--primary-200); }
 .modal-dots { flex-shrink: 0; margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 2px; }
 .modal-dot-btn { --btn-y: 0px; appearance: none; border: 0; background: transparent; min-width: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 999px; transform: translate3d(0, var(--btn-y), 0); transition: transform 340ms var(--ease-spring-lively); }
 .modal-dot-btn:hover { --btn-y: -2px; }
@@ -224,7 +231,8 @@
   .modal-tags-row { gap: 6px; }
   .modal-stack-pill { padding: 5px 12px; font-size: 12px; }
   .modal-desc { font-size: 14px; line-height: 1.4; }
-  .modal-divider-row { margin-top: 8px; padding-bottom: 4px; gap: 8px; }
+  .modal-divider-row { margin-top: 8px; padding-bottom: 4px; gap: 4px 8px; }
+  .modal-shot-hint { flex: 1 0 100%; order: -1; font-size: 12px; }
   .modal-slide-toggle, .modal-repo-link { font-size: 13.5px; }
   .frame2-tile-shot, .frame2-shot-img { max-height: 180px; }
   .frame2-tile-shot.is-portrait { max-height: 220px; }

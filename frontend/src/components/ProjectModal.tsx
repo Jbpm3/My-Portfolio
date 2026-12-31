@@ -304,6 +304,7 @@ function ModalDividerRow({ toSlide, repoUrl, onToggle }: { readonly toSlide: 0 |
           </>
         )}
       </button>
+      {toSlide === 0 && <span className="modal-shot-hint">hold a screenshot to expand</span>}
       <a className="modal-repo-link" href={repoUrl} target="_blank" rel="noopener noreferrer">
         <span>view repository</span>
         <ForwardIcon />

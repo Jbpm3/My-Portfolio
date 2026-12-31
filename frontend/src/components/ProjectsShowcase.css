@@ -11,19 +11,6 @@
   background: var(--surface-projects-glass);
   border: 1px solid var(--hairline-strong);
 }
-.hold-focus-veil {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: 3;
-  pointer-events: none;
-  background: var(--surface-hold-backdrop);
-  backdrop-filter: var(--blur-hold-backdrop);
-  -webkit-backdrop-filter: var(--blur-hold-backdrop);
-  opacity: 0;
-  transition: opacity 220ms var(--ease-apple);
-}
-.hold-focus-veil.is-active { opacity: 1; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 70px; }
 .project-card {
@@ -47,7 +34,7 @@
   -webkit-touch-callout: none;
   touch-action: pan-y;
 }
-.project-card.is-holding, .project-card.is-launching { z-index: 6; }
+.project-card.is-launching { z-index: 6; }
 
 .project-stage {
   position: relative;
@@ -72,7 +59,6 @@
 .project-stage.tone-4 { background: var(--surface-tile-4); }
 
 .project-card:hover .project-stage { box-shadow: var(--shadow-card-hover); border-color: var(--hairline-specular); }
-.project-card.is-holding .project-stage { border-color: var(--accent-400); box-shadow: var(--shadow-hold-expand); transition: transform 40ms linear, border-color 140ms var(--ease-apple), box-shadow 180ms var(--ease-apple); }
 .project-card.is-launching .project-stage { border-color: var(--accent-300); box-shadow: var(--shadow-hold-expand); transition: transform 180ms var(--ease-apple), opacity 180ms var(--ease-apple); }
 
 .project-logo-img { position: relative; z-index: 1; width: 82%; max-width: 360px; height: auto; display: block; object-fit: contain; filter: drop-shadow(var(--shadow-nav-stuck)); transition: transform 460ms var(--ease-spring-lively); }
