@@ -63,6 +63,15 @@ export function CloseIcon({ size = 18, className }: IconProps) {
   );
 }
 
+export function ReplayIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg {...baseProps(size, 2, className)}>
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </svg>
+  );
+}
+
 export function StepArrowIcon({ dir }: { readonly dir: 'prev' | 'next' }) {
   return (
     <svg {...baseProps(24, 1.8)}>

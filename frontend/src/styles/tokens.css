@@ -56,6 +56,7 @@
   --surface-tile-4: linear-gradient(155deg, #574b43 0%, #333029 58%, #1d1b17 100%);
   --surface-tile-glow: radial-gradient(circle at 50% 18%, rgba(250, 128, 114, 0.30) 0%, transparent 66%);
   --surface-modal-scrim: rgba(18, 17, 14, 0.72);
+  --surface-shot-preview: rgba(18, 17, 14, 0.88);
   --blur-modal-backdrop: blur(18px) saturate(145%);
   --surface-hold-backdrop: rgba(18, 17, 14, 0.34);
   --blur-hold-backdrop: blur(10px) saturate(125%);

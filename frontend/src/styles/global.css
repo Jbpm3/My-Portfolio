@@ -84,7 +84,8 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
 .cred-mini-card:focus-visible, .exp-trigger:focus-visible, .exp-tag-btn:focus-visible,
 .footer-bracket-link:focus-visible, .modal-close:focus-visible, .modal-ext-link:focus-visible,
 .modal-repo-link:focus-visible, .modal-step-btn:focus-visible, .modal-more-btn:focus-visible,
-.modal-slide-toggle:focus-visible, .modal-dot-btn:focus-visible, .page-rail-dot:focus-visible {
+.modal-slide-toggle:focus-visible, .modal-dot-btn:focus-visible, .page-rail-dot:focus-visible,
+.frame2-shot-btn:focus-visible, .shot-preview-close:focus-visible, .shot-preview-replay:focus-visible {
   outline: 2px solid var(--accent-500);
   outline-offset: 3px;
 }
@@ -101,7 +102,8 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
 
 @media (pointer: coarse) {
   .nav-link, .hero-role-btn, .contact-email, .exp-tag-btn, .footer-bracket-link,
-  .modal-close, .modal-ext-link, .modal-repo-link, .modal-slide-toggle, .modal-more-btn, .page-rail-dot {
+  .modal-close, .modal-ext-link, .modal-repo-link, .modal-slide-toggle, .modal-more-btn, .page-rail-dot,
+  .shot-preview-close, .shot-preview-replay {
     min-height: 40px;
     min-width: 40px;
   }
@@ -124,6 +126,7 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
   .exp-icon .plus-v, .exp-tag-btn, .exp-tag-btn::before, .footer-bracket-link,
   .page-rail, .page-rail-dot, .page-rail-pip,
   .modal-slides-track, .modal-stack-pill, .modal-stack-pill::before, .frame2-tile, .frame2-tile::before,
+  .shot-hold-veil, .shot-preview-stage, .shot-preview-close, .shot-preview-replay,
   .modal-pip, .modal-close, .modal-step-btn, .modal-step-btn::before, .modal-step-btn svg,
   .modal-slide-toggle, .modal-slide-toggle svg, .modal-repo-link, .modal-repo-link svg,
   .modal-ext-link, .modal-ext-link svg, .modal-dot-btn {
@@ -136,6 +139,7 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
   .cred-mini-card:hover .cred-ext-arrow, .exp-item, .exp-trigger:active, .exp-item.is-open .exp-badge-mark,
   .exp-panel-body, .exp-tag-btn, .exp-panel.is-open .exp-tag-btn, .footer-bracket-link, .page-rail-dot,
   .modal-stack-pill, .frame2-tile, .modal-close, .modal-step-btn, .modal-step-btn svg,
+  .shot-preview-close, .shot-preview-replay,
   .modal-slide-toggle, .modal-slide-toggle svg, .modal-repo-link, .modal-repo-link svg,
   .modal-ext-link, .modal-ext-link svg, .modal-dot-btn {
     transform: none !important;

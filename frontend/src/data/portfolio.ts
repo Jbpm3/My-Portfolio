@@ -12,10 +12,22 @@ export interface Frame2Tile {
   readonly imageWidth?: number;
   readonly imageHeight?: number;
   readonly imageAlt?: string;
+  readonly motionUrl?: string;
+  readonly motionDurationMs?: number;
 }
 export interface ProjectFrame2 {
   readonly leftTiles: readonly [Frame2Tile, Frame2Tile, Frame2Tile, Frame2Tile];
-  readonly leftShowcase: { readonly imageUrl?: string; readonly imageAlt?: string; readonly kicker: string; readonly title: string; readonly detail: string };
+  readonly leftShowcase: {
+    readonly imageUrl?: string;
+    readonly imageWidth?: number;
+    readonly imageHeight?: number;
+    readonly imageAlt?: string;
+    readonly motionUrl?: string;
+    readonly motionDurationMs?: number;
+    readonly kicker: string;
+    readonly title: string;
+    readonly detail: string;
+  };
   readonly rightTall: readonly [Frame2Tile, Frame2Tile];
   readonly rightMid: readonly [Frame2Tile, Frame2Tile];
   readonly rightBar: Frame2Tile;

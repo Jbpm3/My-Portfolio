@@ -106,7 +106,36 @@ export function indexFromRatio(t: number, count: number): number {
   return clamp(Math.round(clamp(t, 0, 1) * (count - 1)), 0, count - 1);
 }
 
-/* --- Modal & Hold-Veil pure state helpers (O-47, O-55, QA-09, QA-14) --- */
+/* --- Modal, Slide-1 Shot Preview & Hold-Veil pure helpers (O-47, O-55, O-58, QA-09, QA-14) --- */
+export type ShotMediaKind = 'video' | 'animated-image' | 'static';
+
+export const DEFAULT_MOTION_INTERVAL_MS = 3500;
+export const MIN_MOTION_INTERVAL_MS = 1500;
+export const MAX_MOTION_INTERVAL_MS = 6000;
+
+function extractMediaExt(url?: string): string {
+  if (!url) return '';
+  const cleaned = url.trim().split(/[?#]/, 1)[0] ?? '';
+  const dot = cleaned.lastIndexOf('.');
+  return dot >= 0 ? cleaned.slice(dot + 1).toLowerCase() : '';
+}
+
+export function classifyShotMedia(imageUrl?: string, motionUrl?: string): ShotMediaKind {
+  const motionExt = extractMediaExt(motionUrl);
+  if (motionExt === 'mp4' || motionExt === 'webm') return 'video';
+  if (motionExt === 'gif' || motionExt === 'webp') return 'animated-image';
+
+  const imgExt = extractMediaExt(imageUrl);
+  if (imgExt === 'mp4' || imgExt === 'webm') return 'video';
+  if (imgExt === 'gif') return 'animated-image';
+  return 'static';
+}
+
+export function clampMotionIntervalMs(ms?: number): number {
+  if (ms === undefined || !Number.isFinite(ms)) return DEFAULT_MOTION_INTERVAL_MS;
+  return clamp(Math.round(ms), MIN_MOTION_INTERVAL_MS, MAX_MOTION_INTERVAL_MS);
+}
+
 export function resolveSlideOnActiveChange(
   prevActive: number | null,
   nextActive: number | null,
@@ -120,11 +149,11 @@ export function isPortraitShot(width = 1280, height = 800): boolean {
   return height > width;
 }
 
-export function nextHoldOwner(
-  currentOwner: number | null,
-  cardId: number,
+export function nextHoldOwner<T extends number | string>(
+  currentOwner: T | null,
+  cardId: T,
   holding: boolean,
-): number | null {
+): T | null {
   if (holding) return cardId;
   return currentOwner === cardId ? null : currentOwner;
 }
@@ -134,26 +163,83 @@ export interface ModalLifecycleState {
   readonly slide: 0 | 1;
   readonly gen: number;
   readonly switchingTarget: number | null;
+  readonly previewActive: boolean;
+  readonly previewGen: number;
 }
 
 export function createModalLifecycle(openIndex: number | null = null): ModalLifecycleState {
-  return { openIndex, slide: 0, gen: 0, switchingTarget: null };
+  return { openIndex, slide: 0, gen: 0, switchingTarget: null, previewActive: false, previewGen: 0 };
 }
 
 export function startModalSwitch(s: ModalLifecycleState, targetIndex: number): ModalLifecycleState {
   if (s.openIndex === null) return s;
-  return { ...s, gen: s.gen + 1, switchingTarget: targetIndex };
+  return {
+    ...s,
+    gen: s.gen + 1,
+    switchingTarget: targetIndex,
+    previewActive: false,
+    previewGen: s.previewGen + 1,
+  };
 }
 
 export function commitModalSwitch(s: ModalLifecycleState, expectedGen: number): ModalLifecycleState {
   if (s.openIndex === null || s.gen !== expectedGen || s.switchingTarget === null) return s;
-  return { ...s, openIndex: s.switchingTarget, slide: 0, switchingTarget: null };
+  return {
+    ...s,
+    openIndex: s.switchingTarget,
+    slide: 0,
+    switchingTarget: null,
+    previewActive: false,
+    previewGen: s.previewGen + 1,
+  };
 }
 
 export function closeModalLifecycle(s: ModalLifecycleState): ModalLifecycleState {
-  return { openIndex: null, slide: 0, gen: s.gen + 1, switchingTarget: null };
+  return {
+    openIndex: null,
+    slide: 0,
+    gen: s.gen + 1,
+    switchingTarget: null,
+    previewActive: false,
+    previewGen: s.previewGen + 1,
+  };
 }
 
 export function openModalLifecycle(s: ModalLifecycleState, index: number): ModalLifecycleState {
-  return { openIndex: index, slide: 0, gen: s.gen + 1, switchingTarget: null };
+  return {
+    openIndex: index,
+    slide: 0,
+    gen: s.gen + 1,
+    switchingTarget: null,
+    previewActive: false,
+    previewGen: s.previewGen + 1,
+  };
+}
+
+export function setModalSlideLifecycle(s: ModalLifecycleState, slide: 0 | 1): ModalLifecycleState {
+  if (s.openIndex === null || s.previewActive) return s;
+  if (slide === 0) {
+    return { ...s, slide: 0, previewActive: false, previewGen: s.previewGen + 1 };
+  }
+  return { ...s, slide: 1 };
+}
+
+export function openShotPreviewLifecycle(s: ModalLifecycleState): ModalLifecycleState {
+  if (s.openIndex === null || s.slide !== 1) return s;
+  return { ...s, previewActive: true, previewGen: s.previewGen + 1 };
+}
+
+export function closeShotPreviewLifecycle(s: ModalLifecycleState): ModalLifecycleState {
+  if (!s.previewActive) return s;
+  return { ...s, previewActive: false, previewGen: s.previewGen + 1 };
+}
+
+export function handleModalEscapeLifecycle(s: ModalLifecycleState): ModalLifecycleState {
+  if (s.openIndex === null) return s;
+  if (s.previewActive) return closeShotPreviewLifecycle(s);
+  return closeModalLifecycle(s);
+}
+
+export function canSwitchModalSlide(s: ModalLifecycleState): boolean {
+  return s.openIndex !== null && !s.previewActive;
 }
