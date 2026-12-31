@@ -1,6 +1,7 @@
-.contrib-total-num {
-  color: var(--accent-400);
-  font-weight: 500;
+.contrib-heading {
+  --hero-ink: var(--primary-50);
+  --hero-lit-ink: var(--accent-500);
+  --hero-lit-halo: var(--accent-400);
 }
 
 .contrib-profile-link {
@@ -173,10 +174,6 @@
   box-shadow: var(--shadow-contrib-pinned);
 }
 
-.contrib-cell.is-dimmed {
-  opacity: 0.22;
-}
-
 .contrib-cell.is-skeleton {
   display: block;
   background: var(--contrib-skeleton);
@@ -215,67 +212,6 @@
 .contrib-readout strong {
   color: var(--accent-400);
   font-weight: 600;
-}
-
-.contrib-legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--primary-200);
-  text-transform: lowercase;
-  font-size: 12px;
-}
-
-.contrib-legend-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 6px;
-  min-width: 28px;
-  min-height: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 280ms var(--ease-spring-lively);
-}
-
-.contrib-legend-btn:disabled {
-  cursor: default;
-  opacity: 0.65;
-}
-
-.contrib-legend-swatch {
-  display: block;
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  border: 1px solid var(--contrib-cell-border);
-  background: var(--contrib-l0);
-  transition: transform 280ms var(--ease-spring-lively), border-color 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple);
-}
-
-.contrib-legend-swatch[data-level='1'] { background: var(--contrib-l1); }
-.contrib-legend-swatch[data-level='2'] { background: var(--contrib-l2); }
-.contrib-legend-swatch[data-level='3'] { background: var(--contrib-l3); border-color: var(--contrib-cell-border-l3); }
-.contrib-legend-swatch[data-level='4'] { background: var(--contrib-l4); border-color: var(--contrib-cell-border-l4); }
-
-@media (pointer: fine) {
-  .contrib-legend-btn:not(:disabled):hover .contrib-legend-swatch {
-    transform: translateY(-2px) scale(1.32);
-    border-color: var(--primary-50);
-  }
-}
-
-.contrib-legend-btn:not(:disabled):active .contrib-legend-swatch {
-  transform: scale(0.86);
-}
-
-.contrib-legend-btn.is-active .contrib-legend-swatch {
-  border-color: var(--ink-display-light);
-  box-shadow: var(--shadow-legend-active);
-  transform: scale(1.22);
 }
 
 .contrib-error {

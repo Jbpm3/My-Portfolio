@@ -1,11 +1,8 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
-  CONTRIB_LEVELS,
   computeMonthMarks,
-  countDaysAtLevel,
   formatDayReadout,
-  isDayDimmed,
   parseContributionsPayload,
   type ContributionLevel,
 } from '../lib/githubContributions';
@@ -118,36 +115,7 @@ describe('GitHub Contributions parser, month placement, and level filter propert
     );
   });
 
-  it('partitions days cleanly across intensity levels 0..4 and formats singular/plural readouts', () => {
-    fc.assert(
-      fc.property(
-        fc.array(fc.constantFrom<ContributionLevel>(0, 1, 2, 3, 4), { minLength: 7, maxLength: 70 }),
-        fc.constantFrom<ContributionLevel | null>(null, 0, 1, 2, 3, 4),
-        (levels, filter) => {
-          const counts = levels.map((lv) => (lv === 0 ? 0 : lv * 2 - 1));
-          const payload = buildSequentialPayload('2026-01-04', levels.length, counts, levels);
-          const parsed = parseContributionsPayload(payload);
-          expect(parsed).not.toBeNull();
-          if (!parsed) return;
-
-          const sumByLevel = CONTRIB_LEVELS.reduce<number>((acc, lv) => acc + countDaysAtLevel(parsed.days, lv), 0);
-          expect(sumByLevel).toBe(parsed.days.length);
-
-          let undimmed = 0;
-          for (const d of parsed.days) {
-            const dimmed = isDayDimmed(d, filter);
-            if (filter === null) expect(dimmed).toBe(false);
-            else expect(dimmed).toBe(d.level !== filter);
-            if (!dimmed) undimmed += 1;
-          }
-          if (filter !== null) {
-            expect(undimmed).toBe(countDaysAtLevel(parsed.days, filter));
-          }
-        },
-      ),
-      { numRuns: 100 },
-    );
-
+  it('formats singular and plural contribution readouts cleanly', () => {
     const parsed = parseContributionsPayload(buildSequentialPayload('2026-12-25', 7, [0, 1, 7], [0, 1, 3]));
     expect(parsed).not.toBeNull();
     if (!parsed) return;

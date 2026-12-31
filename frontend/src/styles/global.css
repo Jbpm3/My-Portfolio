@@ -87,7 +87,7 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
 .modal-slide-toggle:focus-visible, .modal-dot-btn:focus-visible, .page-rail-dot:focus-visible,
 .frame2-shot-btn:focus-visible, .shot-preview-close:focus-visible, .shot-preview-replay:focus-visible,
 .about-bullet-btn:focus-visible, .contrib-profile-link:focus-visible, .contrib-cell:focus-visible,
-.contrib-legend-btn:focus-visible, .contrib-retry-btn:focus-visible {
+.contrib-retry-btn:focus-visible {
   outline: 2px solid var(--accent-500);
   outline-offset: 3px;
 }
@@ -104,9 +104,9 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
 
 @media (pointer: coarse) {
   .nav-link, .hero-role-btn, .contact-email, .exp-tag-btn, .footer-bracket-link,
-  .modal-close, .modal-ext-link, .modal-repo-link, .modal-slide-toggle, .modal-more-btn, .page-rail-dot,
+  .modal-close, .modal-ext-link, .modal-repo-link, .modal-slide-toggle, .modal-more-btn, .modal-dot-btn, .page-rail-dot,
   .shot-preview-close, .shot-preview-replay, .about-bullet-btn, .contrib-profile-link,
-  .contrib-legend-btn, .contrib-retry-btn {
+  .contrib-retry-btn {
     min-height: 40px;
     min-width: 40px;
   }
@@ -126,7 +126,7 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
   .bento-card, .bento-card::before, .bento-card > *, .bento-folder-sheen, .cred-well-sheen,
   .about-intro-card, .about-intro-card::before, .about-bullet-btn, .about-bullet-btn::before, .about-bullet-marker,
   .contrib-profile-link, .contrib-ext-arrow, .contrib-cell, .contrib-cell.is-skeleton,
-  .contrib-legend-btn, .contrib-legend-swatch, .contrib-retry-btn,
+  .contrib-retry-btn,
   .cred-mini-card, .cred-mini-card::before, .cred-ext-arrow,
   .exp-item, .exp-item-sheen, .exp-trigger, .exp-badge-mark, .exp-icon, .exp-panel, .exp-panel-body,
   .exp-icon .plus-v, .exp-tag-btn, .exp-tag-btn::before, .footer-bracket-link,
@@ -143,7 +143,7 @@ a, button, [role='button'] { -webkit-tap-highlight-color: transparent; }
   .kinetic-char, .pill-nav, .nav-indicator, .nav-link, .hero-cta-inner, .cta-char, .hero-cta svg,
   .project-card:hover .project-logo-img, .bento-card, .bento-card > *, .cred-mini-card,
   .about-intro-card, .about-bullet-btn, .about-bullet-marker,
-  .contrib-profile-link, .contrib-ext-arrow, .contrib-cell, .contrib-legend-btn, .contrib-legend-swatch, .contrib-retry-btn,
+  .contrib-profile-link, .contrib-ext-arrow, .contrib-cell, .contrib-retry-btn,
   .cred-mini-card:hover .cred-ext-arrow, .exp-item, .exp-trigger:active, .exp-item.is-open .exp-badge-mark,
   .exp-panel-body, .exp-tag-btn, .exp-panel.is-open .exp-tag-btn, .footer-bracket-link, .page-rail-dot,
   .modal-stack-pill, .frame2-tile, .modal-close, .modal-step-btn, .modal-step-btn svg,

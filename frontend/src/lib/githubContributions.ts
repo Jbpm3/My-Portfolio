@@ -24,8 +24,6 @@ export interface ParsedContributions {
   readonly rangeLabel: string;
 }
 
-export const CONTRIB_LEVELS: readonly ContributionLevel[] = [0, 1, 2, 3, 4] as const;
-
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'] as const;
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -117,18 +115,6 @@ export function parseContributionsPayload(raw: unknown): ParsedContributions | n
     monthMarks: computeMonthMarks(days),
     rangeLabel,
   };
-}
-
-export function isDayDimmed(day: ContributionDay, levelFilter: ContributionLevel | null): boolean {
-  return levelFilter !== null && day.level !== levelFilter;
-}
-
-export function countDaysAtLevel(days: readonly ContributionDay[], level: ContributionLevel): number {
-  let n = 0;
-  for (const d of days) {
-    if (d.level === level) n += 1;
-  }
-  return n;
 }
 
 export function formatDayReadout(day: ContributionDay): string {

@@ -101,7 +101,7 @@ export const PROFILE = {
     { id: 'data', key: 'python & postgresql data pipelines', sub: '' },
     { id: 'ojt', key: 'seeking software / full-stack / data ojt', sub: '' },
   ] satisfies readonly AboutBriefItem[],
-  copyright: '2026 © — Josh Bernard Magsipoc',
+  copyright: `${new Date().getFullYear()} © — Josh Bernard Magsipoc`,
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [

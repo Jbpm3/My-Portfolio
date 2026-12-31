@@ -147,7 +147,7 @@ describe('Static architecture, accessibility, asset & content invariants (O-01..
       expect(c.title.length).toBeGreaterThan(3);
     }
     expect(PROFILE.email).toBe('joshmags12@gmail.com');
-    expect(PROFILE.copyright).toBe('2026 © — Josh Bernard Magsipoc');
+    expect(PROFILE.copyright).toBe(`${new Date().getFullYear()} © — Josh Bernard Magsipoc`);
     expect(portfolioTs).not.toMatch(/hello@jbpm\.com|LifoQueue|RETURNING xmax|COALESCE|\bcodex\b/i);
   });
 });
