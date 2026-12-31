@@ -12,7 +12,6 @@
   --primary-50: #f4f0ea;
   --primary-100: #e9e2d3;
   --primary-200: #d1c5af;
-  --primary-300: #b4aa97;
   --primary-600: #635e52;
   --primary-700: #4b463d;
   --primary-800: #333029;
@@ -24,29 +23,9 @@
   --accent-600: #d24637;
 
   /* Translucent Figma & iOS Liquid Glass surface & border tokens */
-  --surface-projects: rgba(251, 157, 148, 0.20);
-  --surface-projects-glass: linear-gradient(
-    160deg,
-    rgba(251, 157, 148, 0.25) 0%,
-    rgba(251, 157, 148, 0.14) 55%,
-    rgba(29, 27, 23, 0.24) 100%
-  );
-  --surface-glass-cream: rgba(233, 226, 211, 0.20);
-  --surface-glass-bento: linear-gradient(
-    165deg,
-    rgba(44, 39, 34, 0.64) 0%,
-    rgba(29, 27, 23, 0.72) 100%
-  );
-  --shadow-heading-halo: 0 2px 16px rgba(29, 27, 23, 0.42);
-  --shadow-hero-lit: 0 0 24px rgba(250, 128, 114, 0.36);
-  --shadow-hero-role-lit: 0 0 22px rgba(253, 207, 204, 0.56);
-  --surface-exp-drawer-start: rgba(180, 170, 151, 0.20);
-  --surface-exp-drawer-end: rgba(78, 74, 65, 0.20);
-  --surface-exp-liquid: linear-gradient(
-    180deg,
-    rgba(196, 186, 168, 0.24) 0%,
-    rgba(62, 58, 50, 0.34) 100%
-  );
+  --surface-projects-glass: linear-gradient(160deg, rgba(251, 157, 148, 0.25) 0%, rgba(251, 157, 148, 0.14) 55%, rgba(29, 27, 23, 0.24) 100%);
+  --surface-glass-bento: linear-gradient(165deg, rgba(44, 39, 34, 0.64) 0%, rgba(29, 27, 23, 0.72) 100%);
+  --surface-exp-liquid: linear-gradient(180deg, rgba(196, 186, 168, 0.24) 0%, rgba(62, 58, 50, 0.34) 100%);
   --hairline-light: rgba(244, 240, 234, 0.16);
   --hairline-strong: rgba(244, 240, 234, 0.28);
   --hairline-specular: rgba(244, 240, 234, 0.38);
@@ -54,180 +33,66 @@
   --liquid-sheen-solid: rgba(255, 252, 247, 0.42);
 
   /* Shadows */
-  --shadow-nav:
-    inset 0 1px 0 rgba(244, 240, 234, 0.28),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-    0 12px 24px rgba(0, 0, 0, 0.16);
-  --shadow-nav-stuck:
-    inset 0 1px 0 rgba(244, 240, 234, 0.34),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.34),
-    0 16px 38px rgba(0, 0, 0, 0.38);
-  --shadow-liquid-pill:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 2px 10px rgba(0, 0, 0, 0.20);
-  --shadow-liquid-glass:
-    inset 0 1px 0 rgba(244, 240, 234, 0.30),
-    inset 0 -1px 0 rgba(29, 27, 23, 0.26),
-    0 18px 42px rgba(0, 0, 0, 0.28);
-  --shadow-bento-hover:
-    inset 0 1px 0 rgba(244, 240, 234, 0.44),
-    0 24px 52px rgba(0, 0, 0, 0.38);
-  --shadow-well-inset:
-    inset 0 1px 0 rgba(255, 255, 255, 0.44),
-    inset 0 -1px 0 rgba(51, 48, 41, 0.16);
+  --shadow-heading-halo: 0 2px 16px rgba(29, 27, 23, 0.42);
+  --shadow-nav: inset 0 1px 0 rgba(244, 240, 234, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 12px 24px rgba(0, 0, 0, 0.16);
+  --shadow-nav-stuck: inset 0 1px 0 rgba(244, 240, 234, 0.34), inset 0 -1px 0 rgba(0, 0, 0, 0.34), 0 16px 38px rgba(0, 0, 0, 0.38);
+  --shadow-liquid-pill: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 10px rgba(0, 0, 0, 0.20);
+  --shadow-liquid-glass: inset 0 1px 0 rgba(244, 240, 234, 0.30), inset 0 -1px 0 rgba(29, 27, 23, 0.26), 0 18px 42px rgba(0, 0, 0, 0.28);
+  --shadow-bento-hover: inset 0 1px 0 rgba(244, 240, 234, 0.44), 0 24px 52px rgba(0, 0, 0, 0.38);
+  --shadow-well-inset: inset 0 1px 0 rgba(255, 255, 255, 0.44), inset 0 -1px 0 rgba(51, 48, 41, 0.16);
   --shadow-cta: 0 2px 21.6px 2px rgba(0, 0, 0, 0.25);
   --shadow-cta-hover: 0 10px 28px 2px rgba(0, 0, 0, 0.32);
   --shadow-card: 0 20px 44px rgba(0, 0, 0, 0.28);
   --shadow-card-hover: 0 28px 60px rgba(0, 0, 0, 0.42);
-  --shadow-panel:
-    inset 0 1px 0 rgba(244, 240, 234, 0.30),
-    0 24px 64px rgba(0, 0, 0, 0.54);
+  --shadow-panel: inset 0 1px 0 rgba(244, 240, 234, 0.30), 0 24px 64px rgba(0, 0, 0, 0.54);
+  --shadow-hold-expand: inset 0 1px 0 rgba(255, 252, 247, 0.52), 0 30px 68px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(250, 128, 114, 0.55);
 
   /* Showcase & modal derived tokens */
-  --surface-nav-glass: linear-gradient(
-    180deg,
-    rgba(64, 60, 52, 0.72) 0%,
-    rgba(41, 38, 32, 0.84) 100%
-  );
-  --surface-nav-stuck: linear-gradient(
-    180deg,
-    rgba(58, 54, 46, 0.80) 0%,
-    rgba(33, 30, 25, 0.90) 100%
-  );
+  --surface-nav-glass: linear-gradient(180deg, rgba(64, 60, 52, 0.72) 0%, rgba(41, 38, 32, 0.84) 100%);
+  --surface-nav-stuck: linear-gradient(180deg, rgba(58, 54, 46, 0.80) 0%, rgba(33, 30, 25, 0.90) 100%);
   --surface-tile-1: linear-gradient(155deg, #4b463d 0%, #333029 52%, #1d1b17 100%);
   --surface-tile-2: linear-gradient(155deg, #635e52 0%, #333029 60%, #1d1b17 100%);
   --surface-tile-3: linear-gradient(155deg, #4b463d 0%, #2a2721 55%, #1d1b17 100%);
   --surface-tile-4: linear-gradient(155deg, #574b43 0%, #333029 58%, #1d1b17 100%);
-  --surface-tile-glow: radial-gradient(
-    circle at 50% 18%,
-    rgba(250, 128, 114, 0.30) 0%,
-    transparent 66%
-  );
-  --surface-device-bezel: #171512;
-  --surface-device-dark: #25231e;
+  --surface-tile-glow: radial-gradient(circle at 50% 18%, rgba(250, 128, 114, 0.30) 0%, transparent 66%);
   --surface-modal-scrim: rgba(18, 17, 14, 0.72);
   --blur-modal-backdrop: blur(18px) saturate(145%);
   --surface-hold-backdrop: rgba(18, 17, 14, 0.34);
   --blur-hold-backdrop: blur(10px) saturate(125%);
   --blur-frosted-mobile: blur(16px) saturate(165%);
-  --surface-modal: linear-gradient(
-    165deg,
-    rgba(74, 58, 54, 0.86) 0%,
-    rgba(44, 34, 31, 0.92) 100%
-  );
+  --surface-modal: linear-gradient(165deg, rgba(74, 58, 54, 0.86) 0%, rgba(44, 34, 31, 0.92) 100%);
   --surface-modal-nav: rgba(251, 157, 148, 0.14);
   --surface-modal-nav-hover: rgba(251, 157, 148, 0.22);
   --surface-control: rgba(233, 226, 211, 0.08);
-  --surface-control-hover: rgba(233, 226, 211, 0.16);
   --surface-dot-inactive: rgba(244, 240, 234, 0.34);
-  --surface-frame2-glass: linear-gradient(
-    160deg,
-    rgba(44, 39, 34, 0.68) 0%,
-    rgba(29, 27, 23, 0.78) 100%
-  );
+  --surface-frame2-glass: linear-gradient(160deg, rgba(44, 39, 34, 0.68) 0%, rgba(29, 27, 23, 0.78) 100%);
   --surface-toast: rgba(29, 27, 23, 0.92);
 
-  /* 4-zone living light shimmer & iOS credentials folder tokens */
+  /* iOS credentials folder & wallpaper orb tokens */
   --surface-folder-well: rgba(29, 27, 23, 0.34);
-  --surface-cred-card: linear-gradient(
-    160deg,
-    rgba(244, 240, 234, 0.94) 0%,
-    rgba(233, 226, 211, 0.88) 100%
-  );
+  --surface-cred-card: linear-gradient(160deg, rgba(244, 240, 234, 0.94) 0%, rgba(233, 226, 211, 0.88) 100%);
   --surface-cred-squircle-cisco: #1d1b17;
   --surface-cred-squircle-nasa: #333029;
   --surface-cred-squircle-datacamp: #25231e;
   --surface-cred-squircle-accenture: #4b463d;
-  --shadow-hold-expand:
-    inset 0 1px 0 rgba(255, 252, 247, 0.52),
-    0 30px 68px rgba(0, 0, 0, 0.48),
-    0 0 0 2px rgba(250, 128, 114, 0.55);
-  --wallpaper-hero-halo: radial-gradient(
-    ellipse 52% 48% at 50% 54%,
-    rgba(251, 157, 148, 0.86) 0%,
-    rgba(218, 154, 145, 0.50) 48%,
-    rgba(75, 70, 61, 0.16) 76%,
-    transparent 100%
-  );
-  --wallpaper-hero-dome: radial-gradient(
-    ellipse 58% 54% at 50% 48%,
-    rgba(244, 240, 234, 0.99) 0%,
-    rgba(233, 226, 211, 0.96) 62%,
-    rgba(251, 181, 175, 0.48) 82%,
-    transparent 100%
-  );
-  --wallpaper-hero-ribbon-warm: radial-gradient(
-    ellipse 50% 44% at 50% 50%,
-    rgba(250, 128, 114, 0.24) 0%,
-    rgba(253, 207, 204, 0.14) 54%,
-    transparent 100%
-  );
-  --wallpaper-hero-ribbon-ivory: radial-gradient(
-    ellipse 48% 44% at 50% 50%,
-    rgba(255, 250, 244, 0.62) 0%,
-    rgba(251, 181, 175, 0.14) 56%,
-    transparent 100%
-  );
-  --wallpaper-projects-orb: radial-gradient(
-    ellipse 50% 48% at 50% 50%,
-    rgba(251, 181, 175, 0.72) 0%,
-    rgba(214, 152, 146, 0.38) 46%,
-    rgba(99, 94, 82, 0.12) 74%,
-    transparent 100%
-  );
-  --wallpaper-stack-orb: radial-gradient(
-    ellipse 48% 48% at 50% 50%,
-    rgba(224, 178, 172, 0.58) 0%,
-    rgba(176, 144, 138, 0.30) 48%,
-    rgba(75, 70, 61, 0.10) 76%,
-    transparent 100%
-  );
-  --wallpaper-echo-orb: radial-gradient(
-    ellipse 50% 48% at 50% 50%,
-    rgba(233, 226, 211, 0.30) 0%,
-    rgba(180, 170, 151, 0.14) 52%,
-    transparent 100%
-  );
-  --wallpaper-footer-halo: radial-gradient(
-    ellipse 54% 48% at 50% 54%,
-    rgba(250, 128, 114, 0.62) 0%,
-    rgba(251, 157, 148, 0.38) 48%,
-    rgba(99, 94, 82, 0.12) 76%,
-    transparent 100%
-  );
-  --wallpaper-footer-dome: radial-gradient(
-    ellipse 52% 48% at 50% 54%,
-    rgba(244, 240, 234, 0.98) 0%,
-    rgba(233, 226, 211, 0.88) 48%,
-    rgba(251, 157, 148, 0.42) 74%,
-    transparent 100%
-  );
-  --wallpaper-footer-ribbon: radial-gradient(
-    ellipse 48% 44% at 50% 50%,
-    rgba(250, 128, 114, 0.32) 0%,
-    rgba(253, 207, 204, 0.16) 54%,
-    transparent 100%
-  );
+  --wallpaper-hero-halo: radial-gradient(ellipse 52% 48% at 50% 54%, rgba(251, 157, 148, 0.86) 0%, rgba(218, 154, 145, 0.50) 48%, rgba(75, 70, 61, 0.16) 76%, transparent 100%);
+  --wallpaper-hero-dome: radial-gradient(ellipse 58% 54% at 50% 48%, rgba(244, 240, 234, 0.99) 0%, rgba(233, 226, 211, 0.96) 62%, rgba(251, 181, 175, 0.48) 82%, transparent 100%);
+  --wallpaper-hero-ribbon-warm: radial-gradient(ellipse 50% 44% at 50% 50%, rgba(250, 128, 114, 0.24) 0%, rgba(253, 207, 204, 0.14) 54%, transparent 100%);
+  --wallpaper-hero-ribbon-ivory: radial-gradient(ellipse 48% 44% at 50% 50%, rgba(255, 250, 244, 0.62) 0%, rgba(251, 181, 175, 0.14) 56%, transparent 100%);
+  --wallpaper-projects-orb: radial-gradient(ellipse 50% 48% at 50% 50%, rgba(251, 181, 175, 0.72) 0%, rgba(214, 152, 146, 0.38) 46%, rgba(99, 94, 82, 0.12) 74%, transparent 100%);
+  --wallpaper-stack-orb: radial-gradient(ellipse 48% 48% at 50% 50%, rgba(224, 178, 172, 0.58) 0%, rgba(176, 144, 138, 0.30) 48%, rgba(75, 70, 61, 0.10) 76%, transparent 100%);
+  --wallpaper-echo-orb: radial-gradient(ellipse 50% 48% at 50% 50%, rgba(233, 226, 211, 0.30) 0%, rgba(180, 170, 151, 0.14) 52%, transparent 100%);
+  --wallpaper-footer-halo: radial-gradient(ellipse 54% 48% at 50% 54%, rgba(250, 128, 114, 0.62) 0%, rgba(251, 157, 148, 0.38) 48%, rgba(99, 94, 82, 0.12) 76%, transparent 100%);
+  --wallpaper-footer-dome: radial-gradient(ellipse 52% 48% at 50% 54%, rgba(244, 240, 234, 0.98) 0%, rgba(233, 226, 211, 0.88) 48%, rgba(251, 157, 148, 0.42) 74%, transparent 100%);
+  --wallpaper-footer-ribbon: radial-gradient(ellipse 48% 44% at 50% 50%, rgba(250, 128, 114, 0.32) 0%, rgba(253, 207, 204, 0.16) 54%, transparent 100%);
   --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  --surface-mobile-scrim: linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 535px,
-    rgba(29, 27, 23, 0.90) 590px,
-    rgba(29, 27, 23, 0.74) 87.5%,
-    transparent 94.5%
-  );
+  --surface-mobile-scrim: linear-gradient(180deg, transparent 0px, transparent 420px, rgba(29, 27, 23, 0.90) 480px, rgba(29, 27, 23, 0.76) 79%, transparent 88%);
 
-  /* Typography & timing */
+  /* Typography, timing & layout */
   --font-sans: 'Aspekta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
-  --ease-spring-soft: cubic-bezier(0.34, 1.32, 0.64, 1);
   --ease-spring-exp: cubic-bezier(0.34, 1.42, 0.64, 1);
   --ease-spring-lively: cubic-bezier(0.34, 1.62, 0.64, 1);
-
-  /* Layout metrics */
   --canvas-desktop: 1440px;
   --content-max: 1216px;
   --gutter-desktop: 112px;

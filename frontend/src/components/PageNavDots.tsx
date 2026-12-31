@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NAV_ITEMS } from '../data/portfolio';
-import { isFinePointer, prefersReducedMotion } from '../lib/motion';
+import { clamp, hapticTap, isFinePointer, prefersReducedMotion } from '../lib/motion';
+import { getRailRatio, indexFromRatio } from '../lib/uiHelpers';
 import './PageNavDots.css';
 
 interface PageNavDotsProps {
@@ -12,10 +13,6 @@ interface PageNavDotsProps {
 
 const LONG_PRESS_MS = 190;
 const DRAG_THRESHOLD_PX = 6;
-
-function clamp(val: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, val));
-}
 
 export function PageNavDots({
   activeIndex,
@@ -31,14 +28,7 @@ export function PageNavDots({
   const hoverRafRef = useRef(0);
   const hoverTargetScrollRef = useRef<number | null>(null);
   const suppressClickUntilRef = useRef(0);
-
-  const dragRef = useRef({
-    pointerId: -1,
-    pressing: false,
-    dragging: false,
-    startY: 0,
-    holdTimer: 0,
-  });
+  const dragRef = useRef({ pointerId: -1, pressing: false, dragging: false, startY: 0, holdTimer: 0 });
 
   const stopHoverScrubLoop = useCallback(() => {
     if (hoverRafRef.current) {
@@ -49,30 +39,22 @@ export function PageNavDots({
   }, []);
 
   const resetDotPhysics = useCallback(() => {
-    const rail = railRef.current;
-    if (rail) {
-      rail.style.setProperty('--rail-s', '1');
-      rail.style.setProperty('--rail-x', '0px');
-    }
+    railRef.current?.style.setProperty('--rail-s', '1');
+    railRef.current?.style.setProperty('--rail-x', '0px');
     for (const btn of dotRefs.current) {
-      if (!btn) continue;
-      btn.style.setProperty('--dot-s', '1');
-      btn.style.setProperty('--dot-x', '0px');
+      btn?.style.setProperty('--dot-s', '1');
+      btn?.style.setProperty('--dot-x', '0px');
     }
   }, []);
 
   useEffect(() => {
     const drag = dragRef.current;
-    const onWheel = () => {
-      stopHoverScrubLoop();
-    };
+    const onWheel = () => stopHoverScrubLoop();
     window.addEventListener('wheel', onWheel, { passive: true });
     return () => {
       window.removeEventListener('wheel', onWheel);
       stopHoverScrubLoop();
-      if (drag.holdTimer) {
-        window.clearTimeout(drag.holdTimer);
-      }
+      if (drag.holdTimer) window.clearTimeout(drag.holdTimer);
     };
   }, [stopHoverScrubLoop]);
 
@@ -82,40 +64,22 @@ export function PageNavDots({
     rail.style.setProperty('--rail-s', boost > 1 ? '1.16' : '1.08');
     rail.style.setProperty('--rail-x', boost > 1 ? '-4px' : '-2px');
 
-    for (let i = 0; i < dotRefs.current.length; i += 1) {
-      const btn = dotRefs.current[i];
+    for (const btn of dotRefs.current) {
       if (!btn) continue;
       const rect = btn.getBoundingClientRect();
-      const cy = rect.top + rect.height * 0.5;
-      const dist = Math.abs(clientY - cy);
-      const norm = clamp(1 - dist / 64, 0, 1);
+      const norm = clamp(1 - Math.abs(clientY - (rect.top + rect.height * 0.5)) / 64, 0, 1);
       const eased = norm * norm * (3 - 2 * norm);
-      const scale = 1 + eased * (0.48 * boost);
-      const pullX = -eased * (5.5 * boost);
-      btn.style.setProperty('--dot-s', scale.toFixed(4));
-      btn.style.setProperty('--dot-x', `${pullX.toFixed(2)}px`);
+      btn.style.setProperty('--dot-s', (1 + eased * (0.48 * boost)).toFixed(4));
+      btn.style.setProperty('--dot-x', `${(-eased * (5.5 * boost)).toFixed(2)}px`);
     }
   }, []);
 
-  const getRailRatio = useCallback((clientY: number) => {
+  const measureRatio = useCallback((clientY: number) => {
     const rail = railRef.current;
     if (!rail) return { t: 0, overflowPx: 0 };
     const rect = rail.getBoundingClientRect();
-    const pad = 14;
-    const top = rect.top + pad;
-    const bottom = rect.bottom - pad;
-    const span = Math.max(1, bottom - top);
-    if (clientY < top) {
-      return { t: 0, overflowPx: clientY - top }; // negative -> top overscroll
-    }
-    if (clientY > bottom) {
-      return { t: 1, overflowPx: clientY - bottom }; // positive -> bottom overscroll
-    }
-    return { t: clamp((clientY - top) / span, 0, 1), overflowPx: 0 };
+    return getRailRatio(clientY, rect.top, rect.bottom, 14);
   }, []);
-
-  const indexFromRatio = (t: number) =>
-    clamp(Math.round(t * (NAV_ITEMS.length - 1)), 0, NAV_ITEMS.length - 1);
 
   const startHoverScrubLoop = useCallback(() => {
     if (hoverRafRef.current || prefersReducedMotion()) return;
@@ -125,14 +89,13 @@ export function PageNavDots({
         hoverRafRef.current = 0;
         return;
       }
-      const current = window.scrollY;
-      const diff = target - current;
+      const diff = target - window.scrollY;
       if (Math.abs(diff) < 0.8) {
         window.scrollTo({ top: target, behavior: 'instant' });
         hoverRafRef.current = 0;
         return;
       }
-      window.scrollTo({ top: current + diff * 0.22, behavior: 'instant' });
+      window.scrollTo({ top: window.scrollY + diff * 0.22, behavior: 'instant' });
       hoverRafRef.current = window.requestAnimationFrame(step);
     };
     hoverRafRef.current = window.requestAnimationFrame(step);
@@ -140,37 +103,25 @@ export function PageNavDots({
 
   const activateDragScrub = useCallback(
     (pointerId: number, clientY: number) => {
-      const drag = dragRef.current;
-      if (drag.dragging) return;
-      drag.dragging = true;
+      if (dragRef.current.dragging) return;
+      dragRef.current.dragging = true;
       setIsScrubbing(true);
       stopHoverScrubLoop();
-
-      if (typeof navigator.vibrate === 'function') {
-        try {
-          navigator.vibrate(12);
-        } catch {
-          // Ignore browsers blocking haptic vibration.
-        }
-      }
-
+      hapticTap(12);
       try {
         railRef.current?.setPointerCapture(pointerId);
       } catch {
         // Ignore synthetic events without active pointer capture.
       }
-
       applyDockMagnification(clientY, 1.35);
-      const { t } = getRailRatio(clientY);
-      const idx = indexFromRatio(t);
+      const idx = indexFromRatio(measureRatio(clientY).t, NAV_ITEMS.length);
       setScrubLabel(NAV_ITEMS[idx]?.label ?? null);
     },
-    [applyDockMagnification, getRailRatio, stopHoverScrubLoop],
+    [applyDockMagnification, measureRatio, stopHoverScrubLoop],
   );
 
   const handleRailPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const drag = dragRef.current;
-
     if (drag.pressing && drag.pointerId === e.pointerId) {
       if (!drag.dragging && Math.abs(e.clientY - drag.startY) >= DRAG_THRESHOLD_PX) {
         if (drag.holdTimer) {
@@ -179,52 +130,35 @@ export function PageNavDots({
         }
         activateDragScrub(e.pointerId, e.clientY);
       }
-
       if (drag.dragging) {
         applyDockMagnification(e.clientY, 1.35);
-        const { t, overflowPx } = getRailRatio(e.clientY);
+        const { t, overflowPx } = measureRatio(e.clientY);
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         window.scrollTo({ top: t * maxScroll, behavior: 'instant' });
-
-        const idx = indexFromRatio(t);
+        const idx = indexFromRatio(t, NAV_ITEMS.length);
         setScrubLabel(NAV_ITEMS[idx]?.label ?? null);
         onSelectSection(idx);
-
-        if (overflowPx !== 0) {
-          onOverscrollPull(overflowPx * 2.2);
-        } else {
-          onOverscrollPull(0);
-        }
+        onOverscrollPull(overflowPx !== 0 ? overflowPx * 2.2 : 0);
       }
       return;
     }
 
-    // Fine-pointer hover-scrub across the 4-dot rail (O-32)
     if (!isFinePointer() || prefersReducedMotion()) return;
     applyDockMagnification(e.clientY, 1);
-    const { t } = getRailRatio(e.clientY);
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    hoverTargetScrollRef.current = t * maxScroll;
+    const { t } = measureRatio(e.clientY);
+    hoverTargetScrollRef.current = t * Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     startHoverScrubLoop();
-
-    const idx = indexFromRatio(t);
-    setScrubLabel(NAV_ITEMS[idx]?.label ?? null);
+    setScrubLabel(NAV_ITEMS[indexFromRatio(t, NAV_ITEMS.length)]?.label ?? null);
   };
 
   const handleRailPointerDown = (e: React.PointerEvent<HTMLElement>) => {
     if (e.button !== 0) return;
     const drag = dragRef.current;
-    drag.pointerId = e.pointerId;
-    drag.pressing = true;
-    drag.dragging = false;
-    drag.startY = e.clientY;
-
+    Object.assign(drag, { pointerId: e.pointerId, pressing: true, dragging: false, startY: e.clientY });
     if (drag.holdTimer) window.clearTimeout(drag.holdTimer);
     drag.holdTimer = window.setTimeout(() => {
       drag.holdTimer = 0;
-      if (drag.pressing && !drag.dragging) {
-        activateDragScrub(e.pointerId, drag.startY);
-      }
+      if (drag.pressing && !drag.dragging) activateDragScrub(e.pointerId, drag.startY);
     }, LONG_PRESS_MS);
   };
 
@@ -235,7 +169,6 @@ export function PageNavDots({
       window.clearTimeout(drag.holdTimer);
       drag.holdTimer = 0;
     }
-
     const wasDragging = drag.dragging;
     drag.pressing = false;
     drag.dragging = false;
@@ -254,36 +187,13 @@ export function PageNavDots({
     }
   };
 
-  const handleRailPointerLeave = () => {
-    if (dragRef.current.dragging) return;
-    stopHoverScrubLoop();
-    setScrubLabel(null);
-    resetDotPhysics();
-  };
-
   const jumpToSection = (index: number) => {
     const safeIdx = clamp(index, 0, NAV_ITEMS.length - 1);
     const item = NAV_ITEMS[safeIdx];
     if (!item) return;
     stopHoverScrubLoop();
     onSelectSection(safeIdx);
-    document.getElementById(item.id)?.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    });
-  };
-
-  const handleDotKeyDown = (index: number, e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      const next = (index + 1) % NAV_ITEMS.length;
-      dotRefs.current[next]?.focus();
-      jumpToSection(next);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      const prev = (index - 1 + NAV_ITEMS.length) % NAV_ITEMS.length;
-      dotRefs.current[prev]?.focus();
-      jumpToSection(prev);
-    }
+    document.getElementById(item.id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   };
 
   return (
@@ -295,7 +205,12 @@ export function PageNavDots({
       onPointerMove={handleRailPointerMove}
       onPointerUp={finishRailPointer}
       onPointerCancel={finishRailPointer}
-      onPointerLeave={handleRailPointerLeave}
+      onPointerLeave={() => {
+        if (dragRef.current.dragging) return;
+        stopHoverScrubLoop();
+        setScrubLabel(null);
+        resetDotPhysics();
+      }}
     >
       {scrubLabel && (
         <span className="page-rail-label" aria-hidden="true">
@@ -321,7 +236,15 @@ export function PageNavDots({
               }
               jumpToSection(idx);
             }}
-            onKeyDown={(e) => handleDotKeyDown(idx, e)}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                const delta = e.key === 'ArrowDown' ? 1 : -1;
+                const next = (idx + delta + NAV_ITEMS.length) % NAV_ITEMS.length;
+                dotRefs.current[next]?.focus();
+                jumpToSection(next);
+              }
+            }}
           >
             <span className="page-rail-pip" aria-hidden="true" />
           </button>

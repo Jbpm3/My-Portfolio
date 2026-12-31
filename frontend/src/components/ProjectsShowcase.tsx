@@ -1,6 +1,7 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
-import { isFinePointer, prefersReducedMotion } from '../lib/motion';
+import { hapticTap, isFinePointer, prefersReducedMotion } from '../lib/motion';
+import { nextHoldOwner } from '../lib/uiHelpers';
 import { KineticText } from './KineticText';
 import './ProjectsShowcase.css';
 
@@ -9,11 +10,7 @@ const HOLD_MOVE_LIMIT_PX = 10;
 const QUICK_TAP_MS = 140;
 
 interface ProjectsShowcaseProps {
-  readonly onOpenProject: (
-    index: number,
-    trigger: HTMLButtonElement,
-    originRect: DOMRect | null,
-  ) => void;
+  readonly onOpenProject: (index: number, trigger: HTMLButtonElement, originRect: DOMRect | null) => void;
   readonly onAnnounce: (message: string) => void;
 }
 
@@ -21,12 +18,8 @@ interface HoldCardProps {
   readonly project: ProjectItem;
   readonly index: number;
   readonly delayMs: number;
-  readonly onOpenProject: (
-    index: number,
-    trigger: HTMLButtonElement,
-    originRect: DOMRect | null,
-  ) => void;
-  readonly onHoldChange: (holding: boolean) => void;
+  readonly onOpenProject: (index: number, trigger: HTMLButtonElement, originRect: DOMRect | null) => void;
+  readonly onHoldChange: (cardId: number, holding: boolean) => void;
   readonly onAnnounce: (message: string) => void;
 }
 
@@ -73,8 +66,8 @@ function HapticProjectCard({
   };
 
   const resetCard = () => {
+    onHoldChange(index, false);
     const el = buttonRef.current;
-    onHoldChange(false);
     if (!el) return;
     el.classList.remove('is-holding', 'is-launching');
     setHoldExpansion(1, 0);
@@ -93,14 +86,12 @@ function HapticProjectCard({
     }
 
     if (allowNudge && !state.completed && elapsed < QUICK_TAP_MS && !prefersReducedMotion()) {
-      onHoldChange(false);
+      onHoldChange(index, false);
       el.classList.remove('is-holding');
       setHoldExpansion(1.04, -5);
       onAnnounce('Hold card briefly to expand project details (or press Enter)');
       if (state.nudgeTimer) window.clearTimeout(state.nudgeTimer);
-      state.nudgeTimer = window.setTimeout(() => {
-        setHoldExpansion(1, 0);
-      }, 150);
+      state.nudgeTimer = window.setTimeout(() => setHoldExpansion(1, 0), 150);
       return;
     }
 
@@ -113,8 +104,6 @@ function HapticProjectCard({
     if (!state.holding || !el) return;
 
     const raw = Math.min(1, (now - state.startTime) / HOLD_DURATION_MS);
-
-    // Brief tactile dip (0..0.22), then smooth physical outward swell (0.22..1.0 -> 1.085)
     let scale = 1;
     let lift = 0;
     if (raw < 0.22) {
@@ -122,8 +111,7 @@ function HapticProjectCard({
       scale = 1 - 0.035 * Math.sin(t * Math.PI * 0.5);
       lift = -2 * t;
     } else {
-      const t = (raw - 0.22) / 0.78;
-      const eased = 1 - Math.pow(1 - t, 2.1);
+      const eased = 1 - Math.pow(1 - (raw - 0.22) / 0.78, 2.1);
       scale = 0.965 + 0.12 * eased;
       lift = -2 - 12 * eased;
     }
@@ -135,19 +123,11 @@ function HapticProjectCard({
       state.rafId = 0;
       el.classList.remove('is-holding');
       el.classList.add('is-launching');
-      if (typeof navigator.vibrate === 'function') {
-        try {
-          navigator.vibrate(12);
-        } catch {
-          // Ignore devices/browsers that block haptic vibration.
-        }
-      }
+      hapticTap(12);
       const rect = stageRef.current?.getBoundingClientRect() ?? el.getBoundingClientRect();
       onOpenProject(index, el, rect);
       if (state.resetTimer) window.clearTimeout(state.resetTimer);
-      state.resetTimer = window.setTimeout(() => {
-        resetCard();
-      }, 240);
+      state.resetTimer = window.setTimeout(resetCard, 240);
       return;
     }
 
@@ -158,7 +138,6 @@ function HapticProjectCard({
     if (e.button !== 0) return;
     const state = holdRef.current;
     const el = e.currentTarget;
-
     if (state.nudgeTimer) window.clearTimeout(state.nudgeTimer);
     if (state.resetTimer) window.clearTimeout(state.resetTimer);
 
@@ -168,16 +147,17 @@ function HapticProjectCard({
       return;
     }
 
-    state.holding = true;
-    state.completed = false;
-    state.pointerId = e.pointerId;
-    state.startX = e.clientX;
-    state.startY = e.clientY;
-    state.startTime = performance.now();
-
+    Object.assign(state, {
+      holding: true,
+      completed: false,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startTime: performance.now(),
+    });
     el.classList.remove('is-launching');
     el.classList.add('is-holding');
-    onHoldChange(true);
+    onHoldChange(index, true);
     try {
       el.setPointerCapture(e.pointerId);
     } catch {
@@ -195,24 +175,7 @@ function HapticProjectCard({
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.pointerId !== holdRef.current.pointerId) return;
-    cancelHold(true);
-  };
-
-  const handlePointerCancel = () => {
-    cancelHold(false);
-  };
-
-  const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (prefersReducedMotion() || !isFinePointer() || holdRef.current.holding) return;
-    e.currentTarget.style.setProperty('--proj-lift', '-8px');
-    e.currentTarget.style.setProperty('--proj-scale', '1.028');
-  };
-
-  const handlePointerLeave = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (holdRef.current.holding) return;
-    e.currentTarget.style.setProperty('--proj-lift', '0px');
-    e.currentTarget.style.setProperty('--proj-scale', '1');
+    if (e.pointerId === holdRef.current.pointerId) cancelHold(true);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -226,7 +189,6 @@ function HapticProjectCard({
   };
 
   const delayStyle: DelayStyle = { '--delay': `${delayMs}ms` };
-  const { device } = project;
 
   return (
     <button
@@ -234,89 +196,35 @@ function HapticProjectCard({
       type="button"
       className="project-card reveal"
       style={delayStyle}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
+      onPointerEnter={(e) => {
+        if (prefersReducedMotion() || !isFinePointer() || holdRef.current.holding) return;
+        e.currentTarget.style.setProperty('--proj-lift', '-8px');
+        e.currentTarget.style.setProperty('--proj-scale', '1.028');
+      }}
+      onPointerLeave={(e) => {
+        if (holdRef.current.holding) return;
+        e.currentTarget.style.setProperty('--proj-lift', '0px');
+        e.currentTarget.style.setProperty('--proj-scale', '1');
+      }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
+      onPointerCancel={() => cancelHold(false)}
       onContextMenu={(e) => e.preventDefault()}
       onKeyDown={handleKeyDown}
     >
-      <div
-        ref={stageRef}
-        className={`project-stage ${project.toneClass}${project.logoUrl ? ' has-logo' : ''}`}
-      >
-        {project.logoUrl ? (
-          <img
-            className="project-logo-img"
-            src={project.logoUrl}
-            width={project.logoWidth}
-            height={project.logoHeight}
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            draggable={false}
-          />
-        ) : (
-          <svg className="device-svg" viewBox="0 0 340 410" aria-hidden="true">
-            <rect
-              x="6"
-              y="6"
-              width="328"
-              height="430"
-              rx="46"
-              fill="var(--surface-device-bezel)"
-              stroke="var(--primary-600)"
-              strokeWidth="2.5"
-            />
-            <rect x="18" y="18" width="304" height="418" rx="36" fill="var(--primary-50)" />
-            <rect x="128" y="28" width="84" height="20" rx="10" fill="var(--surface-device-bezel)" />
-            <text x="36" y="42" fill="var(--primary-800)" fontSize="11" fontWeight="600">
-              {device.statusLeft}
-            </text>
-            <text x="246" y="42" fill="var(--primary-600)" fontSize="11" fontWeight="600">
-              {device.statusRight}
-            </text>
-            <text x="36" y="84" fill="var(--primary-600)" fontSize="11" fontWeight="500">
-              {device.kicker}
-            </text>
-            <text x="36" y="108" fill="var(--primary-900)" fontSize="18" fontWeight="600">
-              {device.heading}
-            </text>
-            <rect x="36" y="126" width="268" height="106" rx="16" fill="var(--primary-100)" />
-            {device.bars.map((bar) => (
-              <rect
-                key={bar.x}
-                x={bar.x}
-                y={bar.y}
-                width="28"
-                height={bar.height}
-                rx="5"
-                fill={bar.accent ? 'var(--accent-500)' : 'var(--primary-700)'}
-              />
-            ))}
-            <rect x="18" y="250" width="304" height="186" rx="28" fill="var(--surface-device-dark)" />
-            {device.kpis.map((kpi) => (
-              <g key={kpi.x}>
-                <text x={kpi.x} y="286" fill="var(--accent-400)" fontSize="16" fontWeight="600">
-                  {kpi.value}
-                </text>
-                <text x={kpi.x} y="306" fill="var(--primary-200)" fontSize="11">
-                  {kpi.label}
-                </text>
-              </g>
-            ))}
-            <rect x="36" y="330" width="268" height="34" rx="10" fill="var(--primary-800)" />
-            <text x="50" y="351" fill="var(--primary-100)" fontSize="12" fontWeight="500">
-              {device.line1}
-            </text>
-            <rect x="36" y="374" width="268" height="34" rx="10" fill="var(--primary-800)" />
-            <text x="50" y="395" fill="var(--primary-200)" fontSize="12">
-              {device.line2}
-            </text>
-          </svg>
-        )}
+      <div ref={stageRef} className={`project-stage ${project.toneClass} has-logo`}>
+        <img
+          className="project-logo-img"
+          src={project.logoUrl}
+          width={project.logoWidth}
+          height={project.logoHeight}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
       </div>
       <p className="project-caption">{project.name}</p>
     </button>
@@ -324,7 +232,12 @@ function HapticProjectCard({
 }
 
 export function ProjectsShowcase({ onOpenProject, onAnnounce }: ProjectsShowcaseProps) {
-  const [isHoldingCard, setIsHoldingCard] = useState(false);
+  // Single-owner hold veil prevents multi-touch early veil drop (O-55).
+  const [holdingCardId, setHoldingCardId] = useState<number | null>(null);
+
+  const handleHoldChange = useCallback((cardId: number, holding: boolean) => {
+    setHoldingCardId((prev) => nextHoldOwner(prev, cardId, holding));
+  }, []);
 
   return (
     <section className="projects-section" id="projects" aria-labelledby="heading-projects">
@@ -337,10 +250,7 @@ export function ProjectsShowcase({ onOpenProject, onAnnounce }: ProjectsShowcase
         </div>
 
         <div className="projects-showcase frosted-glass reveal">
-          <div
-            className={`hold-focus-veil${isHoldingCard ? ' is-active' : ''}`}
-            aria-hidden="true"
-          />
+          <div className={`hold-focus-veil${holdingCardId !== null ? ' is-active' : ''}`} aria-hidden="true" />
           <div className="projects-grid">
             {PROJECTS.map((project, idx) => (
               <HapticProjectCard
@@ -349,7 +259,7 @@ export function ProjectsShowcase({ onOpenProject, onAnnounce }: ProjectsShowcase
                 index={idx}
                 delayMs={idx % 2 === 0 ? 40 : 110}
                 onOpenProject={onOpenProject}
-                onHoldChange={setIsHoldingCard}
+                onHoldChange={handleHoldChange}
                 onAnnounce={onAnnounce}
               />
             ))}

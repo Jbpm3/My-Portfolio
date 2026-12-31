@@ -1,12 +1,5 @@
-.kinetic-text {
-  display: inline;
-  cursor: default;
-}
-
-.kinetic-word {
-  display: inline-block;
-  white-space: nowrap;
-}
+.kinetic-text { display: inline; cursor: default; }
+.kinetic-word { display: inline-block; white-space: nowrap; }
 
 .kinetic-char {
   --lit: 0;
@@ -14,37 +7,16 @@
   --char-s: 1;
   --char-r: 0deg;
   display: inline-block;
-  will-change: transform;
-  color: color-mix(
-    in srgb,
-    var(--hero-lit-ink, var(--accent-500)) calc(var(--lit) * 100%),
-    var(--hero-ink, currentColor)
-  );
+  color: color-mix(in srgb, var(--hero-lit-ink, var(--accent-500)) calc(var(--lit) * 100%), var(--hero-ink, currentColor));
   text-shadow: 0 0 22px
     color-mix(in srgb, var(--hero-lit-halo, var(--accent-400)) calc(var(--lit) * 44%), transparent);
   transform: translate3d(0, var(--char-y), 0) scale(var(--char-s)) rotate(var(--char-r));
   transform-origin: center 75%;
-  transition:
-    transform 440ms var(--ease-spring-lively),
-    color 150ms var(--ease-apple),
-    text-shadow 180ms var(--ease-apple);
+  transition: transform 440ms var(--ease-spring-lively), color 150ms var(--ease-apple), text-shadow 180ms var(--ease-apple);
 }
 
-.kinetic-char.kinetic-space {
-  display: inline;
-  white-space: inherit;
-  will-change: auto;
-  transform: none;
-}
-
-/* Let rAF shine waves drive 60fps Gaussian curves directly without CSS spring-transition fighting */
-[data-shining='true'] .kinetic-char {
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kinetic-char {
-    transition: none !important;
-    transform: none !important;
-  }
-}
+/* Scope GPU layer promotion strictly to active hover/shine states (O-56) */
+.kinetic-text.is-hovering .kinetic-char,
+[data-shining='true'] .kinetic-char { will-change: transform; }
+.kinetic-char.kinetic-space { display: inline; white-space: inherit; will-change: auto; transform: none; }
+[data-shining='true'] .kinetic-char { transition: none; }

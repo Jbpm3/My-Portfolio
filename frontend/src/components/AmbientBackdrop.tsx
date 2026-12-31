@@ -1,55 +1,7 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
-import { isFinePointer, prefersReducedMotion } from '../lib/motion';
+import { clamp, isFinePointer, prefersReducedMotion } from '../lib/motion';
+import { resolveWallpaperConfig } from '../lib/uiHelpers';
 import './AmbientBackdrop.css';
-
-type WallpaperSpeedKey = 'calm' | 'living' | 'fluid' | 'lively' | 'dynamic';
-type WallpaperAmplitudeKey = 'subtle' | 'bold';
-
-const WALLPAPER_SPEEDS: Readonly<Record<WallpaperSpeedKey, number>> = {
-  calm: 0.6,
-  living: 1.0,
-  fluid: 1.5,
-  lively: 1.85,
-  dynamic: 2.2,
-};
-
-const WALLPAPER_AMPLITUDES: Readonly<Record<WallpaperAmplitudeKey, number>> = {
-  subtle: 1,
-  bold: 1.75,
-};
-
-const DEFAULT_WALLPAPER_SPEED: WallpaperSpeedKey = 'lively';
-const DEFAULT_WALLPAPER_AMPLITUDE: WallpaperAmplitudeKey = 'subtle';
-
-interface WallpaperConfig {
-  readonly speedKey: WallpaperSpeedKey;
-  readonly ampKey: WallpaperAmplitudeKey;
-  readonly speed: number;
-  readonly amp: number;
-}
-
-function resolveWallpaperConfig(search: string): WallpaperConfig {
-  const raw = new URLSearchParams(search).get('wallpaper')?.trim().toLowerCase() ?? '';
-  const parts = raw.split(/[-_,]/).filter(Boolean);
-
-  let speedKey: WallpaperSpeedKey = DEFAULT_WALLPAPER_SPEED;
-  let ampKey: WallpaperAmplitudeKey = DEFAULT_WALLPAPER_AMPLITUDE;
-
-  for (const part of parts) {
-    if (part in WALLPAPER_SPEEDS) {
-      speedKey = part as WallpaperSpeedKey;
-    } else if (part in WALLPAPER_AMPLITUDES) {
-      ampKey = part as WallpaperAmplitudeKey;
-    }
-  }
-
-  return {
-    speedKey,
-    ampKey,
-    speed: WALLPAPER_SPEEDS[speedKey],
-    amp: WALLPAPER_AMPLITUDES[ampKey],
-  };
-}
 
 interface OrbSpec {
   readonly className: string;
@@ -76,7 +28,7 @@ const ORB_SPECS: readonly OrbSpec[] = [
 export function AmbientBackdrop() {
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const config = useMemo(
-    () => (typeof window === 'undefined' ? resolveWallpaperConfig('') : resolveWallpaperConfig(window.location.search)),
+    () => resolveWallpaperConfig(typeof window === 'undefined' ? '' : window.location.search),
     [],
   );
 
@@ -93,19 +45,17 @@ export function AmbientBackdrop() {
         return;
       }
       const usePointer = isFinePointer();
-      const pointerGain = config.ampKey === 'bold' ? 1.45 : 1;
+      const gain = config.ampKey === 'bold' ? 1.45 : 1;
       let moving = false;
 
       for (let i = 0; i < state.length; i += 1) {
         const entry = state[i];
         const el = layerRefs.current[i];
         if (!entry || !el) continue;
-
         const { spec } = entry;
-        const rawScroll = (targetScrollY - spec.scrollOrigin) * spec.scrollRate;
-        const scrollShift = Math.max(-spec.scrollClamp, Math.min(spec.scrollClamp, rawScroll));
-        const tx = usePointer ? pointerNX * spec.pointerX * pointerGain : 0;
-        const ty = scrollShift + (usePointer ? pointerNY * spec.pointerY * pointerGain : 0);
+        const scrollShift = clamp((targetScrollY - spec.scrollOrigin) * spec.scrollRate, -spec.scrollClamp, spec.scrollClamp);
+        const tx = usePointer ? pointerNX * spec.pointerX * gain : 0;
+        const ty = scrollShift + (usePointer ? pointerNY * spec.pointerY * gain : 0);
 
         entry.curX += (tx - entry.curX) * 0.085;
         entry.curY += (ty - entry.curY) * 0.085;
@@ -116,34 +66,26 @@ export function AmbientBackdrop() {
           entry.curX = tx;
           entry.curY = ty;
         }
-
         el.style.translate = `${entry.curX.toFixed(2)}px ${entry.curY.toFixed(2)}px`;
       }
 
-      if (moving) {
-        rafId = window.requestAnimationFrame(step);
-      } else {
-        rafId = 0;
-      }
+      rafId = moving ? window.requestAnimationFrame(step) : 0;
     };
 
     const schedule = () => {
-      if (prefersReducedMotion() || rafId) return;
-      rafId = window.requestAnimationFrame(step);
+      if (!prefersReducedMotion() && !rafId) rafId = window.requestAnimationFrame(step);
     };
 
     const onScroll = () => {
       targetScrollY = window.scrollY || 0;
       schedule();
     };
-
     const onPointerMove = (e: PointerEvent) => {
       if (prefersReducedMotion() || !isFinePointer()) return;
       pointerNX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
       pointerNY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
       schedule();
     };
-
     const onPointerLeave = () => {
       pointerNX = 0;
       pointerNY = 0;
@@ -163,10 +105,7 @@ export function AmbientBackdrop() {
     };
   }, [config.ampKey]);
 
-  const stageStyle = {
-    '--wp-speed': String(config.speed),
-    '--wp-amp': String(config.amp),
-  } as CSSProperties;
+  const stageStyle = { '--wp-speed': String(config.speed), '--wp-amp': String(config.amp) } as CSSProperties;
 
   return (
     <div
