@@ -162,18 +162,25 @@ function CredentialMiniCard({ cred }: { readonly cred: CredentialItem }) {
     el.style.setProperty('--cred-lift', '-1px');
   };
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    if (prefersReducedMotion() || !isFinePointer()) return;
-    applyHover(e.currentTarget, e.clientX, e.clientY);
-  };
-
-  const handlePointerLeave = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    const el = e.currentTarget;
+  const resetCard = (el: HTMLAnchorElement) => {
     el.classList.remove('is-tilting', 'is-active');
     el.style.setProperty('--cred-scale', '1');
     el.style.setProperty('--cred-lift', '0px');
     el.style.setProperty('--cred-tx', '0deg');
     el.style.setProperty('--cred-ty', '0deg');
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (prefersReducedMotion()) return;
+    if (isFinePointer()) {
+      applyHover(e.currentTarget, e.clientX, e.clientY);
+      return;
+    }
+    resetCard(e.currentTarget);
+  };
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    resetCard(e.currentTarget);
   };
 
   return (
@@ -187,6 +194,7 @@ function CredentialMiniCard({ cred }: { readonly cred: CredentialItem }) {
       onPointerMove={handlePointerMove}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerLeave}
       onPointerLeave={handlePointerLeave}
     >
       <div className="cred-mini-top">

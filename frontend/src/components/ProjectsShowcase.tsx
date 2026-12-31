@@ -240,6 +240,7 @@ function HapticProjectCard({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
+      onContextMenu={(e) => e.preventDefault()}
       onKeyDown={handleKeyDown}
     >
       <div
@@ -255,6 +256,7 @@ function HapticProjectCard({
             alt=""
             aria-hidden="true"
             decoding="async"
+            draggable={false}
           />
         ) : (
           <svg className="device-svg" viewBox="0 0 340 410" aria-hidden="true">
@@ -327,10 +329,11 @@ export function ProjectsShowcase({ onOpenProject, onAnnounce }: ProjectsShowcase
   return (
     <section className="projects-section" id="projects" aria-labelledby="heading-projects">
       <div className="section-inner">
-        <div className="reveal">
+        <div className="projects-header reveal">
           <h2 className="section-title" id="heading-projects" aria-label="projects">
             <KineticText text="projects" maxHop={16} radius={150} />
           </h2>
+          <p className="projects-hint">hold an app for more details</p>
         </div>
 
         <div className="projects-showcase frosted-glass reveal">

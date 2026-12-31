@@ -1,6 +1,6 @@
 .nav-sticky-shell {
   position: sticky;
-  top: 20px;
+  top: calc(20px + env(safe-area-inset-top));
   z-index: 80;
   display: flex;
   justify-content: center;
@@ -111,7 +111,7 @@
 
 @media (max-width: 640px) {
   .nav-sticky-shell {
-    top: 14px;
+    top: calc(12px + env(safe-area-inset-top));
     padding: 0 var(--gutter-mobile);
   }
 

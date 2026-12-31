@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 16px;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
   overflow-y: auto;
 }
 
@@ -797,7 +797,8 @@
 
 @media (max-width: 640px) {
   .modal-backdrop {
-    padding: 12px;
+    padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+    overflow-y: hidden;
   }
 
   .frame2-coral-bar.has-shot {
@@ -805,41 +806,84 @@
   }
 
   .project-modal {
-    height: auto;
-    max-height: calc(100svh - 24px);
-    overflow-y: auto;
+    height: min(
+      calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),
+      760px
+    );
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: hidden;
     border-radius: 28px;
-    padding: 22px 18px;
+    padding: 18px 16px 14px;
   }
 
   .modal-inner-content {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   .modal-slides-viewport {
-    flex: 0 0 auto;
-    margin: 10px -10px -6px;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 8px -10px -4px;
   }
 
   .modal-slide {
-    height: auto;
-    overflow-y: visible;
-    padding: 10px 10px 14px;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 10px 12px;
+  }
+
+  .modal-overview-body {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .modal-hero-well {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .modal-metric-val {
+    font-size: 21px;
+  }
+
+  .modal-desc {
+    font-size: 15.5px;
+    line-height: 1.45;
   }
 
   .frame2-tile-shot,
   .frame2-shot-img {
-    max-height: none;
+    max-height: 210px;
   }
 
   .frame2-tile-shot.is-portrait {
-    width: 100%;
-    max-height: none;
+    width: auto;
+    max-width: 100%;
+    max-height: 260px;
   }
 
-  .modal-hero-well,
   .modal-pager {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .modal-step-btn {
+    min-height: 52px;
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .modal-step-kicker {
+    font-size: 11px;
+  }
+
+  .modal-step-name {
+    font-size: 14px;
   }
 
   .modal-ext-link,

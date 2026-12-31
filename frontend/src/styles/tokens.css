@@ -109,6 +109,7 @@
   --blur-modal-backdrop: blur(18px) saturate(145%);
   --surface-hold-backdrop: rgba(18, 17, 14, 0.34);
   --blur-hold-backdrop: blur(10px) saturate(125%);
+  --blur-frosted-mobile: blur(16px) saturate(165%);
   --surface-modal: linear-gradient(
     165deg,
     rgba(74, 58, 54, 0.86) 0%,

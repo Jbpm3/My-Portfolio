@@ -472,14 +472,30 @@
     padding: 72px var(--gutter-mobile);
   }
 
+  .bento-stack {
+    margin-top: 24px;
+    gap: 14px;
+  }
+
   .bento-row-1,
   .bento-row-2 {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+    gap: 14px;
   }
 
   .bento-card {
-    padding: 20px;
+    padding: 18px 20px;
+  }
+
+  .stack-items {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  .stack-items-hero {
+    margin-top: 14px;
+    font-size: 24px;
   }
 
   .bento-folder {
