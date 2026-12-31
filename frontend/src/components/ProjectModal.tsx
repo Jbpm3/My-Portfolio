@@ -305,10 +305,12 @@ function ModalDividerRow({ toSlide, repoUrl, onToggle }: { readonly toSlide: 0 |
         )}
       </button>
       {toSlide === 0 && <span className="modal-shot-hint">hold a screenshot to expand</span>}
-      <a className="modal-repo-link" href={repoUrl} target="_blank" rel="noopener noreferrer">
-        <span>view repository</span>
-        <ForwardIcon />
-      </a>
+      {repoUrl.trim() ? (
+        <a className="modal-repo-link" href={repoUrl} target="_blank" rel="noopener noreferrer">
+          <span>view repository</span>
+          <ForwardIcon />
+        </a>
+      ) : null}
     </div>
   );
 }
@@ -774,11 +776,11 @@ export function ProjectModal({ activeIndex, originRect, onClose, onSelectIndex }
             </div>
 
             <div className="modal-actions">
-              {project.liveUrl && project.liveLabel && (
+              {project.liveUrl?.trim() && project.liveLabel ? (
                 <a className="modal-ext-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                   <span>{project.liveLabel}</span><ExternalArrowIcon size={20} />
                 </a>
-              )}
+              ) : null}
               <button
                 ref={closeBtnRef}
                 type="button"

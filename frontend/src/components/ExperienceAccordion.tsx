@@ -24,7 +24,7 @@ function ExpTagPill({ tag, index }: { readonly tag: string; readonly index: numb
   );
 
   const resetPill = () => { ch.x.target = 0; ch.y.target = 0; ch.s.target = 1; runner.kick(); };
-  const tagStyle: TagStyle = { '--tag-delay': `${index * 48}ms` };
+  const tagStyle: TagStyle = { '--tag-delay': `${index * 24}ms` };
 
   return (
     <button
@@ -171,11 +171,11 @@ export function ExperienceAccordion() {
                 next.add(item.id);
                 return next;
               });
-            }, 140 + idx * 180),
+            }, 40 + idx * 90),
           );
         });
       },
-      { threshold: 0.15 },
+      { rootMargin: '0px 0px 220px 0px', threshold: 0.01 },
     );
     io.observe(el);
     return () => {

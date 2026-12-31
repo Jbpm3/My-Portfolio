@@ -55,6 +55,7 @@ export function GitHubContributions() {
   const cancelTitleWaveRef = useRef<(() => void) | null>(null);
   const beatTurnRef = useRef<'chart' | 'title'>('chart');
   const lastFetchedRef = useRef(0);
+  const userScrolledRef = useRef(false);
   const popTimersRef = useRef<Map<number, number>>(new Map());
 
   const fetchLatest = useCallback((signal: AbortSignal, background: boolean) => {
@@ -112,15 +113,29 @@ export function GitHubContributions() {
     };
   }, [attempt, fetchLatest]);
 
+  const scrollToRecent = useCallback(() => {
+    const scroller = scrollRef.current;
+    if (!scroller || userScrolledRef.current) return;
+    if (scroller.scrollWidth > scroller.clientWidth) {
+      scroller.scrollLeft = scroller.scrollWidth;
+    }
+  }, []);
+
   useEffect(() => {
     if (state.status !== 'loaded') return;
-    const scroller = scrollRef.current;
-    if (!scroller || window.innerWidth > 640) return;
-    const raf = window.requestAnimationFrame(() => {
-      scroller.scrollLeft = scroller.scrollWidth;
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      scrollToRecent();
+      raf2 = window.requestAnimationFrame(scrollToRecent);
     });
-    return () => window.cancelAnimationFrame(raf);
-  }, [state]);
+    const onResize = () => scrollToRecent();
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [state.status, scrollToRecent]);
 
   const clearChartWave = useCallback(() => {
     if (waveRafRef.current) {
@@ -234,12 +249,14 @@ export function GitHubContributions() {
       (entries) => {
         const entry = entries[0];
         visibleRef.current = Boolean(entry?.isIntersecting);
-        if (!visibleRef.current) {
+        if (visibleRef.current) {
+          scrollToRecent();
+        } else {
           clearChartWave();
           stopTitleWave(true);
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.05 },
     );
     observer.observe(sectionEl);
 
@@ -262,7 +279,7 @@ export function GitHubContributions() {
       clearChartWave();
       stopTitleWave(true);
     };
-  }, [state.status, loadedWeeks, clearChartWave, stopTitleWave]);
+  }, [state.status, loadedWeeks, clearChartWave, stopTitleWave, scrollToRecent]);
 
   useEffect(() => {
     const timers = popTimersRef.current;
@@ -379,7 +396,12 @@ export function GitHubContributions() {
 
         {state.status === 'loaded' && (
           <>
-            <div ref={scrollRef} className="contrib-scroll">
+            <div
+              ref={scrollRef}
+              className="contrib-scroll"
+              onPointerDown={() => { userScrolledRef.current = true; }}
+              onTouchStart={() => { userScrolledRef.current = true; }}
+            >
               <div className="contrib-canvas" style={{ '--contrib-weeks': state.data.weeks } as WeeksStyle}>
                 <div className="contrib-months" aria-hidden="true">
                   {state.data.monthMarks.map((m) => (

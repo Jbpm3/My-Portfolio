@@ -55,26 +55,61 @@ export function App() {
 
   // React-safe scroll reveal via data-revealed attribute (O-14)
   useEffect(() => {
-    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+    const remaining = new Set(Array.from(document.querySelectorAll<HTMLElement>('.reveal')));
+    const revealNow = (el: HTMLElement) => {
+      el.dataset.revealed = 'true';
+      remaining.delete(el);
+    };
+
     if (!('IntersectionObserver' in window)) {
-      for (const el of revealEls) el.dataset.revealed = 'true';
+      for (const el of remaining) revealNow(el);
       return;
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting && entry.target instanceof HTMLElement) {
-            entry.target.dataset.revealed = 'true';
+            revealNow(entry.target);
             observer.unobserve(entry.target);
           }
         }
       },
-      { rootMargin: '0px 0px 140px 0px', threshold: 0.01 },
+      { rootMargin: '120px 0px 320px 0px', threshold: 0 },
     );
-    for (const el of revealEls) {
-      if (el.dataset.revealed !== 'true') observer.observe(el);
-    }
-    return () => observer.disconnect();
+
+    const sweep = () => {
+      const limit = window.innerHeight + 320;
+      for (const el of remaining) {
+        if (el.dataset.revealed === 'true') {
+          remaining.delete(el);
+          observer.unobserve(el);
+        } else if (el.getBoundingClientRect().top <= limit) {
+          revealNow(el);
+          observer.unobserve(el);
+        }
+      }
+      if (remaining.size === 0) window.removeEventListener('scroll', onScroll);
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId || remaining.size === 0) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        sweep();
+      });
+    };
+
+    sweep();
+    for (const el of remaining) observer.observe(el);
+    if (remaining.size > 0) window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Mobile touch + wheel + PageNavDots top/bottom rubber-band bounce (O-17, O-25, O-33)
