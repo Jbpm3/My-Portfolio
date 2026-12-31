@@ -76,6 +76,11 @@ export interface ExperienceItem {
   readonly tags: readonly string[];
   readonly delayMs: number;
 }
+export interface AboutBriefItem {
+  readonly id: string;
+  readonly key: string;
+  readonly sub: string;
+}
 
 export const PROFILE = {
   firstNameLine: 'josh bernard',
@@ -86,15 +91,16 @@ export const PROFILE = {
   discordHandle: '_joexd_',
   linkedinUrl: 'https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1',
   githubUrl: 'https://github.com/Jbpm3',
+  githubHandle: '@jbpm3',
+  githubContributionsUrl: 'https://github-contributions-api.jogruber.de/v4/Jbpm3?y=last',
   resumeUrl: '/resume.pdf',
   aboutHeading: 'about',
-  aboutIntro: {
-    lead: '3rd-year BS Computer Science student at the ',
-    school: 'University of San Carlos',
-    mid: ' in Cebu (graduating June 2027). I build full-stack web apps and PostgreSQL/Python data pipelines, and I\u2019m currently seeking a ',
-    goal: 'software, full-stack, or data engineering OJT internship',
-    end: '.',
-  },
+  aboutBrief: [
+    { id: 'degree', key: 'bs computer science', sub: ' — usc cebu (jun 2027)' },
+    { id: 'apps', key: 'full-stack web & mobile apps', sub: '' },
+    { id: 'data', key: 'python & postgresql data pipelines', sub: '' },
+    { id: 'ojt', key: 'seeking software / full-stack / data ojt', sub: '' },
+  ] satisfies readonly AboutBriefItem[],
   copyright: '2026 © — Josh Bernard Magsipoc',
 } as const;
 
