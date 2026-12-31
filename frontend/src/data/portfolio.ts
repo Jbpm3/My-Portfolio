@@ -80,7 +80,7 @@ export interface ExperienceItem {
 export const PROFILE = {
   firstNameLine: 'josh bernard',
   lastNameLine: 'magsipoc',
-  workTitles: ['full-stack engineer', 'data engineer', 'ai engineer'] as const,
+  workTitles: ['full-stack engineer', 'data engineer', 'ai engineer', 'prompt engineer'] as const,
   contactLabel: "let's talk",
   email: 'joshmags12@gmail.com',
   discordHandle: '_joexd_',
