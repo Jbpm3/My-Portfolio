@@ -131,12 +131,6 @@ export function IssuerLogo({ issuer }: { readonly issuer: CredentialIssuer }) {
           <circle cx="20.5" cy="17.5" r="1.3" fill="var(--accent-300)" />
         </svg>
       );
-    case 'accenture':
-      return (
-        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M8.5 7.5 19.5 14 8.5 20.5" stroke="var(--accent-400)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
     default: {
       const _exhaustive: never = issuer;
       return _exhaustive;

@@ -140,8 +140,8 @@ describe('Static architecture, accessibility, asset & content invariants (O-01..
     expect(railTsx).not.toMatch(/window\.scrollTo\(\{[^}]*behavior:\s*'auto'/);
   });
 
-  it('retains all 7 verified LinkedIn credentials and zero placeholders/jargon (O-24, O-35, QA-05)', () => {
-    expect(CREDENTIALS.items).toHaveLength(7);
+  it('retains all 6 verified LinkedIn credentials and zero placeholders/jargon (O-24, O-35, O-63, QA-05)', () => {
+    expect(CREDENTIALS.items).toHaveLength(6);
     for (const c of CREDENTIALS.items) {
       expect(c.url).toMatch(/^https:\/\//);
       expect(c.title.length).toBeGreaterThan(3);

@@ -69,6 +69,7 @@ function ProjectCard({ project, index, delayMs, onOpenProject }: ProjectCardProp
       ref={buttonRef}
       type="button"
       className="project-card reveal"
+      aria-label={project.name}
       style={delayStyle}
       onPointerEnter={() => {
         hoveredRef.current = true;
@@ -96,8 +97,7 @@ function ProjectCard({ project, index, delayMs, onOpenProject }: ProjectCardProp
           src={project.logoUrl}
           width={project.logoWidth}
           height={project.logoHeight}
-          alt=""
-          aria-hidden="true"
+          alt={`${project.name} logo`}
           loading="lazy"
           decoding="async"
           draggable={false}

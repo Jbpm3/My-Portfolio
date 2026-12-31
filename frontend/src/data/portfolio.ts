@@ -1,6 +1,6 @@
 export type SectionId = 'home' | 'projects' | 'about' | 'contact';
 export type StackTileSurface = 'glass' | 'cream' | 'coral';
-export type CredentialIssuer = 'cisco' | 'nasa' | 'datacamp' | 'accenture';
+export type CredentialIssuer = 'cisco' | 'nasa' | 'datacamp';
 
 export interface NavItem { readonly id: SectionId; readonly label: string; readonly href: `#${SectionId}` }
 export interface ProjectMetric { readonly value: string; readonly label: string }
@@ -37,8 +37,8 @@ export interface ProjectItem {
   readonly toneClass: 'tone-1' | 'tone-2' | 'tone-3' | 'tone-4';
   readonly category: string;
   readonly name: string;
-  readonly liveUrl: string;
-  readonly liveLabel: 'site' | 'repo';
+  readonly liveUrl?: string;
+  readonly liveLabel?: 'site' | 'repo';
   readonly repoUrl: string;
   readonly logoUrl: string;
   readonly logoWidth: number;
@@ -232,7 +232,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: 'dailydish', toneClass: 'tone-4', category: 'mobile meal & ai nutrition app', name: 'dailydish',
-    liveUrl: 'https://github.com/Jbpm3/DailyDish', liveLabel: 'repo', repoUrl: 'https://github.com/Jbpm3/DailyDish',
+    repoUrl: 'https://github.com/Jbpm3/DailyDish',
     logoUrl: '/logos/dailydish.png', logoWidth: 894, logoHeight: 348,
     metrics: [
       { value: 'ai nutrition', label: 'Instant calorie & macro estimates' },
@@ -279,7 +279,7 @@ export const PROJECTS: readonly ProjectItem[] = [
 ] as const;
 
 export const STACK_TILES: readonly StackTile[] = [
-  { id: 'languages', label: 'languages', items: 'python / sql / ts', surface: 'glass', row: 1, hero: false, delayMs: 0 },
+  { id: 'languages', label: 'languages', items: 'python / sql / typescript', surface: 'glass', row: 1, hero: false, delayMs: 0 },
   { id: 'data', label: 'data', items: 'postgresql / psycopg / pandas / hdf5', surface: 'cream', row: 1, hero: false, delayMs: 70 },
   { id: 'backend', label: 'backend', items: 'fastapi / node.js / rest / pytest', surface: 'coral', row: 1, hero: false, delayMs: 140 },
   { id: 'interface', label: 'interface', items: 'react / typescript / vite / streamlit', surface: 'coral', row: 2, hero: true, delayMs: 40 },
@@ -296,7 +296,6 @@ export const CREDENTIALS = {
     { id: 'cisco-intro-cyber', title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', issuerKey: 'cisco', date: 'Aug 2026', url: 'https://www.credly.com/badges/d3c5aff1-6706-4f51-9407-e8489579becb' },
     { id: 'cisco-ccna-srwe', title: 'CCNA: Switching, Routing, and Wireless Essentials', issuer: 'Cisco Networking Academy', issuerKey: 'cisco', date: 'Jan 2026', url: 'https://www.credly.com/badges/5d187ea3-7a94-40d0-ac38-0558e02fd235' },
     { id: 'cisco-ccna-itn', title: 'CCNA: Introduction to Networks', issuer: 'Cisco Networking Academy', issuerKey: 'cisco', date: 'May 2025', url: 'https://www.credly.com/badges/62f95328-cf60-4dfb-b381-94a02509d6a7' },
-    { id: 'accenture-s2s', title: 'Skills To Succeed Academy', issuer: 'Accenture', issuerKey: 'accenture', date: 'May 2025', url: 'https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1/overlay/Certifications/761648430/treasury/?profileId=ACoAAEsLMDMBHJhJf5df9v4UOyKUH3gIwOtsIUM' },
   ] satisfies readonly CredentialItem[],
 } as const;
 

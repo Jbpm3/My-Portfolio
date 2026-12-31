@@ -69,7 +69,7 @@ export function App() {
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px 140px 0px', threshold: 0.01 },
     );
     for (const el of revealEls) {
       if (el.dataset.revealed !== 'true') observer.observe(el);
@@ -237,7 +237,7 @@ export function App() {
             <StackBento />
             <ExperienceAccordion />
           </main>
-          <ContactFooter />
+          <ContactFooter onAnnounce={announce} />
         </div>
         <PageNavDots
           activeIndex={activeSectionIndex}

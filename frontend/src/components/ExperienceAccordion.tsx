@@ -112,8 +112,8 @@ function ExpCard({ item, isOpen, onToggle }: { readonly item: ExperienceItem; re
         onClick={() => onToggle(item.id)}
       >
         <span className="exp-identity">
-          <span className="exp-badge-mark" aria-hidden="true">
-            <img className="exp-badge-logo" src={item.logoUrl} alt="" width={60} height={60} loading="lazy" decoding="async" />
+          <span className="exp-badge-mark">
+            <img className="exp-badge-logo" src={item.logoUrl} alt={`${item.organization} logo`} width={60} height={60} loading="lazy" decoding="async" />
           </span>
           <span className="exp-title-group">
             <span className="exp-org">{item.organization}</span>

@@ -40,7 +40,7 @@
 .stack-items { margin: 18px 0 0; font-size: clamp(16px, 7.1cqi, 26px); font-weight: 500; line-height: 1.28; letter-spacing: -0.02em; text-transform: lowercase; overflow-wrap: break-word; }
 .stack-items-hero { margin: 24px 0 0; font-size: clamp(22px, 6.8cqi, 46px); font-weight: 500; line-height: 1.14; letter-spacing: -0.025em; text-transform: lowercase; max-width: 16ch; overflow-wrap: break-word; }
 
-/* Row 3: iOS App-Folder container for 7 mini certificate cards (O-24, O-36) */
+/* Row 3: iOS App-Folder container for 6 mini certificate cards (3x2 desktop / 2x3 mobile) */
 .bento-folder { --mx: 50%; --my: 50%; border-radius: 26px; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: visible; }
 .bento-folder-sheen, .cred-well-sheen { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 260ms var(--ease-apple); }
 .bento-folder-sheen { background: radial-gradient(460px circle at var(--mx) var(--my), var(--liquid-sheen-glass), transparent 68%); }
@@ -55,7 +55,7 @@
 .bento-wide-heading { margin: 0; font-size: 33px; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; text-transform: lowercase; color: var(--primary-50); }
 .bento-wide-meta { margin: 0; font-size: 16px; font-weight: 400; text-transform: lowercase; color: var(--primary-100); }
 .cred-folder-well { --mx: 50%; --my: 50%; position: relative; z-index: 1; border-radius: 20px; background: var(--surface-folder-well); border: 1px solid var(--hairline-light); padding: 18px; overflow: visible; }
-.cred-folder-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; overflow: visible; }
+.cred-folder-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; overflow: visible; }
 
 .cred-mini-card {
   --mx: 50%; --my: 50%; --cred-scale: 1; --cred-lift: 0px; --cred-tx: 0deg; --cred-ty: 0deg;
@@ -84,13 +84,11 @@
 .cred-squircle.issuer-cisco { background: var(--surface-cred-squircle-cisco); }
 .cred-squircle.issuer-nasa { background: var(--surface-cred-squircle-nasa); }
 .cred-squircle.issuer-datacamp { background: var(--surface-cred-squircle-datacamp); }
-.cred-squircle.issuer-accenture { background: var(--surface-cred-squircle-accenture); }
 .cred-ext-arrow { width: 16px; height: 16px; color: var(--primary-700); flex-shrink: 0; transition: color 180ms var(--ease-apple), transform 320ms var(--ease-spring-lively); }
 .cred-mini-body { display: flex; flex-direction: column; gap: 4px; }
 .cred-title { font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: var(--primary-900); }
 .cred-meta { font-size: 12px; font-weight: 400; line-height: 1.3; color: var(--primary-700); }
 
-@media (max-width: 1080px) { .cred-folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 980px) {
   .about-header-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .bento-row-1, .bento-row-2 { grid-template-columns: minmax(0, 1fr); }

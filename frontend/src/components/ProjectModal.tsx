@@ -774,9 +774,11 @@ export function ProjectModal({ activeIndex, originRect, onClose, onSelectIndex }
             </div>
 
             <div className="modal-actions">
-              <a className="modal-ext-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                <span>{project.liveLabel}</span><ExternalArrowIcon size={20} />
-              </a>
+              {project.liveUrl && project.liveLabel && (
+                <a className="modal-ext-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  <span>{project.liveLabel}</span><ExternalArrowIcon size={20} />
+                </a>
+              )}
               <button
                 ref={closeBtnRef}
                 type="button"

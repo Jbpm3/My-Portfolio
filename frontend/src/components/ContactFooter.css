@@ -1,12 +1,14 @@
 .footer-section { max-width: var(--canvas-desktop); margin: 0 auto; min-height: 88svh; display: flex; flex-direction: column; justify-content: center; padding: 220px var(--gutter-desktop) 96px; text-align: center; scroll-margin-top: 90px; }
 .footer-headline { margin: 0; font-size: clamp(54px, 11.11vw, 160px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; text-transform: lowercase; color: var(--primary-800); }
-.footer-links { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; font-size: clamp(18px, 2.5vw, 36px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--primary-900); }
+.footer-links { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; font-size: clamp(18px, 2.25vw, 32px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--primary-900); }
+.footer-link-group { display: contents; }
 .footer-bracket-link {
   --fl-x: 0px; --fl-y: 0px; --fl-s: 1;
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--primary-900); text-decoration: none; text-transform: lowercase; border-radius: 8px;
   will-change: transform; transform: translate3d(var(--fl-x), var(--fl-y), 0) scale(var(--fl-s));
   transition: color 180ms var(--ease-apple), transform 420ms var(--ease-spring-lively);
 }
+.footer-bracket-btn { appearance: none; border: 0; background: transparent; margin: 0; font: inherit; letter-spacing: inherit; cursor: pointer; }
 .footer-bracket-link:hover { color: var(--primary-600); }
 .footer-bracket-link:focus-visible { outline: 2px solid var(--accent-500); outline-offset: 3px; }
 .footer-slash { color: var(--primary-800); user-select: none; }
@@ -16,6 +18,8 @@
 @media (max-width: 640px) {
   .footer-section { min-height: 0; padding: 112px var(--gutter-mobile) calc(72px + env(safe-area-inset-bottom)); }
   .footer-headline { font-size: clamp(42px, 12.5vw, 56px); }
-  .footer-links { font-size: 17px; gap: 8px 10px; }
+  .footer-links { flex-direction: column; gap: 2px; font-size: 16.5px; }
+  .footer-link-group { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px; }
+  .footer-slash-break { display: none; }
   .footer-copyright { margin-top: 64px; }
 }
