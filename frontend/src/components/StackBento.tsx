@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useRef } from 'react';
-import { CREDENTIALS, STACK_TILES, type CredentialItem, type StackTile, type StackTileSurface } from '../data/portfolio';
+import { CREDENTIALS, PROFILE, STACK_TILES, type CredentialItem, type StackTile, type StackTileSurface } from '../data/portfolio';
 import { clamp, hapticTap, isFinePointer, prefersReducedMotion, setVars } from '../lib/motion';
 import { createSurfaceMotion, normalizePointer } from '../lib/pointerEffects';
 import { applyStackClickImpulse, createStackTileChannels, useSpring } from '../lib/spring';
@@ -155,9 +155,20 @@ export function StackBento() {
   return (
     <section className="stack-section" id="about" aria-labelledby="heading-stack">
       <div className="section-inner">
-        <h2 className="section-title stack-heading reveal" id="heading-stack" aria-label="my stack">
-          <KineticText text="my stack" maxHop={16} radius={150} />
-        </h2>
+        <div className="about-header-split">
+          <h2 className="section-title stack-heading reveal" id="heading-stack" aria-label={PROFILE.aboutHeading}>
+            <KineticText text={PROFILE.aboutHeading} maxHop={16} radius={150} />
+          </h2>
+          <div className="about-intro-card frosted-glass reveal" style={{ '--delay': '60ms' } as DelayStyle}>
+            <p className="about-intro-copy">
+              {PROFILE.aboutIntro.lead}
+              <span className="about-intro-accent">{PROFILE.aboutIntro.school}</span>
+              {PROFILE.aboutIntro.mid}
+              <span className="about-intro-accent">{PROFILE.aboutIntro.goal}</span>
+              {PROFILE.aboutIntro.end}
+            </p>
+          </div>
+        </div>
 
         <div className="bento-stack">
           <div className="bento-widgets">

@@ -87,6 +87,14 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1',
   githubUrl: 'https://github.com/Jbpm3',
   resumeUrl: '/resume.pdf',
+  aboutHeading: 'about',
+  aboutIntro: {
+    lead: '3rd-year BS Computer Science student at the ',
+    school: 'University of San Carlos',
+    mid: ' in Cebu (graduating June 2027). I build full-stack web apps and PostgreSQL/Python data pipelines, and I\u2019m currently seeking a ',
+    goal: 'software, full-stack, or data engineering OJT internship',
+    end: '.',
+  },
   copyright: '2026 © — Josh Bernard Magsipoc',
 } as const;
 

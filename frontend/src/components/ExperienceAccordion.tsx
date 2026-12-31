@@ -1,4 +1,4 @@
-import { type CSSProperties, useCallback, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { EXPERIENCE, type ExperienceItem } from '../data/portfolio';
 import { isFinePointer, prefersReducedMotion, setVars } from '../lib/motion';
 import { normalizePointer } from '../lib/pointerEffects';
@@ -58,6 +58,7 @@ function ExpTagPill({ tag, index }: { readonly tag: string; readonly index: numb
 
 function ExpCard({ item, isOpen, onToggle }: { readonly item: ExperienceItem; readonly isOpen: boolean; readonly onToggle: (id: string) => void }) {
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const prevOpenRef = useRef(isOpen);
   const { ch, runner } = useSpring(
     () => ({
       x: createChannel(0, SPRING_PRESETS.expCardPos, 0.05, 0.25),
@@ -67,6 +68,16 @@ function ExpCard({ item, isOpen, onToggle }: { readonly item: ExperienceItem; re
     ({ x, y, s }) => setVars(cardRef.current, { '--exp-x': `${x.v.toFixed(2)}px`, '--exp-y': `${y.v.toFixed(2)}px`, '--exp-scale': s.v.toFixed(4) }),
     [0, 0, 1],
   );
+
+  useEffect(() => {
+    const wasOpen = prevOpenRef.current;
+    prevOpenRef.current = isOpen;
+    if (wasOpen === isOpen || prefersReducedMotion()) return;
+    ch.s.v = isOpen ? 0.972 : 1.022;
+    ch.s.vel = isOpen ? 1.35 : -1.45;
+    ch.y.vel = isOpen ? -125 : 118;
+    runner.kick();
+  }, [ch, isOpen, runner]);
 
   const panelId = `exp-panel-${item.id}`;
   const buttonId = `exp-btn-${item.id}`;
@@ -98,16 +109,7 @@ function ExpCard({ item, isOpen, onToggle }: { readonly item: ExperienceItem; re
         aria-expanded={isOpen}
         aria-controls={panelId}
         id={buttonId}
-        onClick={() => {
-          const willOpen = !isOpen;
-          onToggle(item.id);
-          if (!prefersReducedMotion()) {
-            ch.s.v = willOpen ? 0.972 : 1.022;
-            ch.s.vel = willOpen ? 1.35 : -1.45;
-            ch.y.vel = willOpen ? -125 : 118;
-            runner.kick();
-          }
-        }}
+        onClick={() => onToggle(item.id)}
       >
         <span className="exp-identity">
           <span className="exp-badge-mark" aria-hidden="true">
@@ -141,8 +143,49 @@ function ExpCard({ item, isOpen, onToggle }: { readonly item: ExperienceItem; re
 }
 
 export function ExperienceAccordion() {
-  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set());
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const userTouchedRef = useRef<Set<string>>(new Set());
+  const autoOpenedRef = useRef(false);
+  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() =>
+    prefersReducedMotion() || typeof IntersectionObserver === 'undefined'
+      ? new Set(EXPERIENCE.map((item) => item.id))
+      : new Set(),
+  );
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || autoOpenedRef.current || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
+    const timers: number[] = [];
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (autoOpenedRef.current || !entries.some((entry) => entry.isIntersecting)) return;
+        autoOpenedRef.current = true;
+        io.disconnect();
+        EXPERIENCE.forEach((item, idx) => {
+          timers.push(
+            window.setTimeout(() => {
+              if (userTouchedRef.current.has(item.id)) return;
+              setOpenIds((prev) => {
+                if (prev.has(item.id)) return prev;
+                const next = new Set(prev);
+                next.add(item.id);
+                return next;
+              });
+            }, 140 + idx * 180),
+          );
+        });
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      for (const id of timers) window.clearTimeout(id);
+    };
+  }, []);
+
   const toggleItem = useCallback((id: string) => {
+    userTouchedRef.current.add(id);
     setOpenIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id); else next.add(id);
@@ -151,7 +194,7 @@ export function ExperienceAccordion() {
   }, []);
 
   return (
-    <section className="experience-section" id="experience" aria-labelledby="heading-experience">
+    <section ref={sectionRef} className="experience-section" id="experience" aria-labelledby="heading-experience">
       <div className="section-inner experience-layout">
         <h2 className="section-title experience-heading reveal" id="heading-experience" aria-label="experience and background">
           <KineticText text="experience and background" maxHop={16} radius={150} />

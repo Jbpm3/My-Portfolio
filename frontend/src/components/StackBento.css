@@ -1,6 +1,10 @@
 .stack-section { max-width: var(--canvas-desktop); margin: 0 auto; min-height: 100svh; padding: 132px var(--gutter-desktop) 112px; scroll-margin-top: 90px; }
+.about-header-split { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
 .stack-heading { --hero-ink: var(--ink-display-light); --hero-lit-ink: var(--accent-500); --hero-lit-halo: var(--accent-400); position: relative; display: inline-block; color: var(--ink-display-light); text-shadow: var(--shadow-heading-halo); }
-.bento-stack { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; overflow: visible; }
+.about-intro-card { border-radius: 20px; padding: 22px 26px; background: var(--surface-glass-bento); border: 1px solid var(--hairline-strong); color: var(--primary-50); }
+.about-intro-copy { margin: 0; font-size: 17px; font-weight: 400; line-height: 1.55; letter-spacing: -0.01em; color: var(--primary-50); max-width: 68ch; }
+.about-intro-accent { color: var(--accent-400); font-weight: 500; }
+.bento-stack { margin-top: 30px; display: flex; flex-direction: column; gap: 20px; overflow: visible; }
 .bento-widgets { display: contents; }
 .bento-row-1 { display: grid; grid-template-columns: 280fr 396fr 502fr; gap: 20px; min-height: 223px; overflow: visible; }
 .bento-row-2 { display: grid; grid-template-columns: 696fr 502fr; gap: 20px; min-height: 381px; overflow: visible; }
@@ -87,12 +91,18 @@
 .cred-meta { font-size: 12px; font-weight: 400; line-height: 1.3; color: var(--primary-700); }
 
 @media (max-width: 1080px) { .cred-folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 980px) { .bento-row-1, .bento-row-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 980px) {
+  .about-header-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .bento-row-1, .bento-row-2 { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Mobile 2-column iOS widget grid + infra full-width medium widget (O-54) */
 @media (max-width: 640px) {
   .stack-section { min-height: 0; padding: 64px var(--gutter-mobile); }
-  .bento-stack { margin-top: 22px; gap: 14px; }
+  .about-header-split { gap: 14px; }
+  .about-intro-card { padding: 16px 18px; border-radius: 18px; }
+  .about-intro-copy { font-size: 14.5px; line-height: 1.5; }
+  .bento-stack { margin-top: 18px; gap: 14px; }
   .bento-widgets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .bento-row-1, .bento-row-2 { display: contents; }
   .bento-card { padding: 14px; border-radius: 18px; min-height: 118px; }
