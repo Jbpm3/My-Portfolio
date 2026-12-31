@@ -71,7 +71,7 @@
 .modal-more-btn { appearance: none; border: 0; cursor: pointer; font-family: var(--font-sans); }
 .modal-desc { margin: 0; font-size: 18px; line-height: 1.5; color: var(--primary-50); max-width: 64ch; }
 
-.frame2-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.frame2-grid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .frame2-left, .frame2-right { display: flex; flex-direction: column; gap: 10px; }
 .frame2-glass-2x2, .frame2-coral-tall-row, .frame2-coral-mid-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
@@ -162,7 +162,7 @@
 .frame2-coral-bar { min-height: 64px; background: var(--accent-500); border: 1px solid var(--hairline-light); color: var(--primary-900); box-shadow: var(--shadow-well-inset); }
 
 .frame2-shot-wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; position: relative; z-index: 2; }
-.frame2-shot-img { width: 100%; height: auto; max-height: 205px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 10px; display: block; border: 1px solid var(--hairline-light); }
+.frame2-shot-img { width: 100%; height: auto; max-height: 175px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 10px; display: block; border: 1px solid var(--hairline-light); }
 .frame2-shot-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .frame2-tile-copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 3px; }
 .frame2-tile-shot { position: relative; z-index: 2; width: 100%; height: auto; max-height: 112px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 9px; display: block; border: 1px solid var(--hairline-light); }

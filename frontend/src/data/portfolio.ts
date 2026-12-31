@@ -80,12 +80,13 @@ export interface ExperienceItem {
 export const PROFILE = {
   firstNameLine: 'josh bernard',
   lastNameLine: 'magsipoc',
-  workTitles: ['full-stack engineer', 'data engineer', 'ai engineer', 'prompt engineer'] as const,
+  workTitles: ['full-stack engineer', 'data engineer', 'software engineer'] as const,
   contactLabel: "let's talk",
   email: 'joshmags12@gmail.com',
   discordHandle: '_joexd_',
   linkedinUrl: 'https://www.linkedin.com/in/josh-bernard-magsipoc-12b78a2b1',
   githubUrl: 'https://github.com/Jbpm3',
+  resumeUrl: '/resume.pdf',
   copyright: '2026 © — Josh Bernard Magsipoc',
 } as const;
 

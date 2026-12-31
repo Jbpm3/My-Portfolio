@@ -84,7 +84,7 @@ describe('Static architecture, accessibility, asset & content invariants (O-01..
     }
     expect(imgCount).toBeGreaterThanOrEqual(5);
 
-    const referencedPaths: string[] = [];
+    const referencedPaths: string[] = [PROFILE.resumeUrl];
     for (const p of PROJECTS) {
       referencedPaths.push(p.logoUrl);
       if (p.frame2.leftShowcase.imageUrl) referencedPaths.push(p.frame2.leftShowcase.imageUrl);

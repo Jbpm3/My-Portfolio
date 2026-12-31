@@ -237,7 +237,7 @@ export function App() {
             <StackBento />
             <ExperienceAccordion />
           </main>
-          <ContactFooter onResumeClick={() => announce('Resume PDF link pending owner confirmation')} />
+          <ContactFooter />
         </div>
         <PageNavDots
           activeIndex={activeSectionIndex}

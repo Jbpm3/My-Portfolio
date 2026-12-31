@@ -3,10 +3,6 @@ import { createSurfaceMotion } from '../lib/pointerEffects';
 import { KineticText } from './KineticText';
 import './ContactFooter.css';
 
-interface ContactFooterProps {
-  readonly onResumeClick: () => void;
-}
-
 const footerLinkMotion = createSurfaceMotion<HTMLAnchorElement>({
   scaleVar: '--fl-s',
   xVar: '--fl-x',
@@ -18,7 +14,7 @@ const footerLinkMotion = createSurfaceMotion<HTMLAnchorElement>({
   pressScale: 0.93,
 });
 
-export function ContactFooter({ onResumeClick }: ContactFooterProps) {
+export function ContactFooter() {
   return (
     <footer className="footer-section" id="contact" aria-labelledby="heading-contact">
       <div className="section-inner reveal">
@@ -33,12 +29,10 @@ export function ContactFooter({ onResumeClick }: ContactFooterProps) {
           <span className="footer-slash" aria-hidden="true">/</span>
           <a
             className="footer-bracket-link"
-            href="#contact"
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             {...footerLinkMotion}
-            onClick={(e) => {
-              e.preventDefault();
-              onResumeClick();
-            }}
           >
             [ resume ]
           </a>

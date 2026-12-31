@@ -345,17 +345,29 @@ export function HeroSection({ onAnnounce }: { readonly onAnnounce: (message: str
               <KineticText text={PROFILE.contactLabel} maxHop={8} radius={110} />
             </p>
             <div className="contact-links">
-              <a className="contact-email" href={`mailto:${PROFILE.email}`} aria-label={PROFILE.email}>
-                <KineticText text={PROFILE.email} maxHop={7} radius={115} />
-              </a>
-              <span className="contact-sep" aria-hidden="true">/</span>
-              <button type="button" className="contact-email contact-link-btn" aria-label={`Copy Discord username ${PROFILE.discordHandle}`} onClick={handleDiscordClick}>
-                <KineticText text={`discord: ${PROFILE.discordHandle}`} maxHop={7} radius={115} />
-              </button>
-              <span className="contact-sep" aria-hidden="true">/</span>
-              <a className="contact-email" href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                <KineticText text="linkedin" maxHop={7} radius={115} />
-              </a>
+              <span className="contact-group">
+                <a className="contact-email" href={`mailto:${PROFILE.email}`} aria-label={PROFILE.email}>
+                  <KineticText text={PROFILE.email} maxHop={7} radius={115} />
+                </a>
+                <span className="contact-sep" aria-hidden="true">/</span>
+                <a className="contact-email" href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                  <KineticText text="github" maxHop={7} radius={115} />
+                </a>
+              </span>
+              <span className="contact-sep contact-sep-break" aria-hidden="true">/</span>
+              <span className="contact-group">
+                <a className="contact-email" href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                  <KineticText text="linkedin" maxHop={7} radius={115} />
+                </a>
+                <span className="contact-sep" aria-hidden="true">/</span>
+                <a className="contact-email" href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Resume PDF">
+                  <KineticText text="resume" maxHop={7} radius={115} />
+                </a>
+                <span className="contact-sep" aria-hidden="true">/</span>
+                <button type="button" className="contact-email contact-link-btn" aria-label={`Copy Discord username ${PROFILE.discordHandle}`} onClick={handleDiscordClick}>
+                  <KineticText text={`discord: ${PROFILE.discordHandle}`} maxHop={7} radius={115} />
+                </button>
+              </span>
             </div>
           </div>
         </div>
