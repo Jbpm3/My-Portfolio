@@ -53,6 +53,17 @@ export function ContactFooter({ onResumeClick }: ContactFooterProps) {
             [ linkedin ]
           </a>
           <span className="footer-slash" aria-hidden="true">/</span>
+           <span className="footer-slash" aria-hidden="true">/</span>
+          <a
+            className="footer-bracket-link"
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...footerLinkMotion}
+          >
+            [ discord ]
+          </a>
+          <span className="footer-slash" aria-hidden="true">/</span>
           <a
             className="footer-bracket-link"
             href={PROFILE.githubUrl}
