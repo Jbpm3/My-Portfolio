@@ -134,7 +134,7 @@ export const PROJECTS: readonly ProjectItem[] = [
         { kicker: 'tracking', title: 'hero trend charts' },
       ],
       leftShowcase: {
-        imageUrl: '/projects/roshanpit.jpg',
+        imageUrl: '/projects/roshanpit.jpg', imageWidth: 1270, imageHeight: 1265,
         imageAlt: 'Roshan Pit live web interface showing player search and analytics views',
         kicker: 'live app', title: 'roshanpit.vercel.app',
         detail: 'Explore player stats across Overview, Heroes, Matches, and Insights',
@@ -143,20 +143,20 @@ export const PROJECTS: readonly ProjectItem[] = [
         {
           kicker: 'heroes view', title: 'hero & win tracking',
           detail: 'Compare favorite heroes, games played, and win-rate trends over 90 days',
-          imageUrl: '/projects/roshanpit-heroes.jpg',
+          imageUrl: '/projects/roshanpit-heroes.jpg', imageWidth: 1270, imageHeight: 4235,
           imageAlt: 'Roshan Pit Heroes view displaying hero performance and win rates',
         },
         {
           kicker: 'matches view', title: 'recent match log',
           detail: 'Browse recent Dota 2 games automatically synced from OpenDota',
-          imageUrl: '/projects/roshanpit-matches.jpg',
+          imageUrl: '/projects/roshanpit-matches.jpg', imageWidth: 1270, imageHeight: 2017,
           imageAlt: 'Roshan Pit Matches view listing recent Dota 2 matches and results',
         },
       ],
       rightMid: [{ kicker: 'experience', title: 'clean web ui' }, { kicker: 'access', title: 'open in browser' }],
       rightBar: {
         kicker: 'insights view', title: 'performance trends & match telemetry',
-        imageUrl: '/projects/roshanpit-insights.jpg',
+        imageUrl: '/projects/roshanpit-insights.jpg', imageWidth: 1270, imageHeight: 1817,
         imageAlt: 'Roshan Pit Insights view highlighting match trends and performance charts',
       },
     },
@@ -181,7 +181,7 @@ export const PROJECTS: readonly ProjectItem[] = [
         { kicker: 'filters', title: 'interactive views' },
       ],
       leftShowcase: {
-        imageUrl: '/projects/olist.jpg',
+        imageUrl: '/projects/olist.jpg', imageWidth: 1280, imageHeight: 1800,
         imageAlt: 'Olist Shipment Delay Analysis live dashboard showing 99,441 orders and 6.77% late-delivery metrics',
         kicker: 'live dashboard', title: 'brazilian e-commerce delay map',
         detail: 'Pinpoints where and why shipments arrive late across 96,470 delivered orders in 27 states',
@@ -190,13 +190,13 @@ export const PROJECTS: readonly ProjectItem[] = [
         {
           kicker: 'regional map', title: `${OLIST_LATE_RATE_PCT}% arrived late`,
           detail: 'Highlights the exact states and shipping routes with the highest delivery delays',
-          imageUrl: '/projects/olist-regional.jpg',
+          imageUrl: '/projects/olist-regional.jpg', imageWidth: 1280, imageHeight: 1221,
           imageAlt: 'Olist regional delay breakdown comparing late deliveries across 27 Brazilian states',
         },
         {
           kicker: 'delay trends', title: 'visual time filters',
           detail: 'Lets teams slice late orders by region and timeframe at a glance',
-          imageUrl: '/projects/olist-trends.jpg',
+          imageUrl: '/projects/olist-trends.jpg', imageWidth: 1280, imageHeight: 752,
           imageAlt: 'Olist shipment delay trend charts over time with interactive filters',
         },
       ],
@@ -223,7 +223,7 @@ export const PROJECTS: readonly ProjectItem[] = [
         { kicker: 'challenge', title: 'nasa space apps' },
       ],
       leftShowcase: {
-        imageUrl: '/projects/hubas.jpg',
+        imageUrl: '/projects/hubas.jpg', imageWidth: 1280, imageHeight: 980,
         imageAlt: 'Hubas live web interface displaying satellite soil water visualization',
         kicker: 'live app', title: 'hubas.vercel.app',
         detail: 'Interactive map comparing soil moisture, dam levels, and farmland water conditions',

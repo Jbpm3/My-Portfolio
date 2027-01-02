@@ -122,11 +122,15 @@
   position: relative; z-index: 2; flex: 1 1 auto; min-height: 0; width: 100%; max-width: 920px;
   display: flex; align-items: center; justify-content: center; will-change: transform;
 }
+.shot-preview-media-wrap.is-fullpage {
+  align-items: flex-start; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 0 2px;
+}
 .shot-preview-media {
   max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
   border-radius: 16px; border: 1px solid var(--hairline-specular); box-shadow: var(--shadow-panel);
   display: block; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
+.shot-preview-media-wrap.is-fullpage .shot-preview-media { width: 100%; max-height: none; height: auto; }
 .shot-preview-media-btn {
   appearance: none; border: 0; background: transparent; padding: 0; margin: 0;
   max-width: 100%; max-height: 100%; display: flex; align-items: center; justify-content: center;
@@ -166,10 +170,11 @@
 .frame2-shot-img { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 10px; display: block; border: 1px solid var(--hairline-light); }
 .frame2-shot-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
 .frame2-tile-copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
-.frame2-tile-shot { position: relative; z-index: 2; flex: 1 1 0; min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 9px; display: block; border: 1px solid var(--hairline-light); }
+.frame2-tile-shot { position: relative; z-index: 2; flex: 1 1 0; min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 9px; display: block; border: 1px solid var(--hairline-light); }
 .frame2-tile-shot.is-portrait { object-position: center; }
+.frame2-tile-shot.is-fullpage { object-position: top center; }
 .frame2-coral-bar.has-shot { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; gap: 10px; }
-.frame2-coral-bar.has-shot .frame2-tile-shot { flex: none; width: 100%; height: 56px; max-height: 64px; object-position: center; }
+.frame2-coral-bar.has-shot .frame2-tile-shot { flex: none; width: 100%; height: 56px; max-height: 64px; object-position: top center; }
 .frame2-coral-tall.has-shot { gap: 8px; }
 .frame2-kicker { position: relative; z-index: 2; font-size: 11.5px; font-weight: 500; line-height: 1.2; text-transform: lowercase; opacity: 0.82; }
 .frame2-title { position: relative; z-index: 2; font-size: 14.5px; font-weight: 600; line-height: 1.18; letter-spacing: -0.015em; text-transform: lowercase; }
@@ -212,6 +217,7 @@
   .frame2-shot-img { flex: 0 0 auto; height: auto; aspect-ratio: 16 / 10; max-height: 220px; }
   .frame2-tile-shot { flex: 0 0 auto; height: auto; aspect-ratio: 16 / 10; max-height: 170px; }
   .frame2-tile-shot.is-portrait { aspect-ratio: 4 / 5; max-height: 220px; }
+  .frame2-tile-shot.is-fullpage { aspect-ratio: 16 / 10; max-height: 190px; }
 }
 
 /* Compact near-square floating mobile ProjectModal with pinned top-right X (O-53) */

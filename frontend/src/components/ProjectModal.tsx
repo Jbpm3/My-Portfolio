@@ -247,10 +247,11 @@ function Frame2Card({
 }) {
   const w = tile.imageWidth ?? 1280;
   const h = tile.imageHeight ?? 800;
+  const isFullPage = w >= 1000 && h >= w * 0.95;
   const inner = (
     <>
       {tile.imageUrl && (
-        <img className={`frame2-tile-shot${isPortraitShot(w, h) ? ' is-portrait' : ''}`} src={tile.imageUrl} alt={tile.imageAlt ?? tile.title} width={w} height={h} loading="lazy" decoding="async" draggable={false} />
+        <img className={`frame2-tile-shot${isPortraitShot(w, h) ? ' is-portrait' : ''}${isFullPage ? ' is-fullpage' : ''}`} src={tile.imageUrl} alt={tile.imageAlt ?? tile.title} width={w} height={h} loading="lazy" decoding="async" draggable={false} />
       )}
       <div className="frame2-tile-copy">
         <span className="frame2-kicker">{tile.kicker}</span>
@@ -948,7 +949,7 @@ export function ProjectModal({ activeIndex, originRect, onClose, onSelectIndex }
               <CloseIcon size={18} />
             </button>
 
-            <div ref={previewMediaWrapRef} className="shot-preview-media-wrap">
+            <div ref={previewMediaWrapRef} className={`shot-preview-media-wrap${expandedShot.width >= 1000 && expandedShot.height >= expandedShot.width * 0.95 ? ' is-fullpage' : ''}`}>
               {expandedKind !== 'static' && !motionPlaying ? (
                 <button
                   type="button"
